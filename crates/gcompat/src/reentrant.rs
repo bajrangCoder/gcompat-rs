@@ -10,13 +10,13 @@ const EIO: c_int = 5;
 const ERANGE: c_int = 34;
 
 /// Hands out pieces of the caller's buffer.
-struct Arena {
-	at: *mut u8,
-	left: usize,
+pub struct Arena {
+	pub at: *mut u8,
+	pub left: usize,
 }
 
 impl Arena {
-	fn take(&mut self, n: usize, align: usize) -> Option<*mut u8> {
+	pub fn take(&mut self, n: usize, align: usize) -> Option<*mut u8> {
 		let pad = (self.at as usize).wrapping_neg() & (align - 1);
 		if self.left < pad + n {
 			return None;
@@ -30,7 +30,7 @@ impl Arena {
 		}
 	}
 	/// A copy of a C string; null stays null.
-	unsafe fn string(&mut self, s: *const c_char) -> Option<*mut c_char> {
+	pub unsafe fn string(&mut self, s: *const c_char) -> Option<*mut c_char> {
 		if s.is_null() {
 			return Some(core::ptr::null_mut());
 		}
@@ -43,7 +43,7 @@ impl Arena {
 		}
 	}
 	/// A copy of a null-terminated list of C strings.
-	unsafe fn list(&mut self, l: *const *mut c_char) -> Option<*mut *mut c_char> {
+	pub unsafe fn list(&mut self, l: *const *mut c_char) -> Option<*mut *mut c_char> {
 		// SAFETY: as described.
 		unsafe {
 			let mut n = 0;
@@ -61,7 +61,7 @@ impl Arena {
 }
 
 /// A record whose strings can move into a caller's buffer.
-trait Record: Copy {
+pub trait Record: Copy {
 	unsafe fn store(&self, a: &mut Arena) -> Option<Self>;
 }
 
@@ -69,41 +69,42 @@ macro_rules! record {
 	($n:ident = $c:literal { $($f:ident: $t:tt),* }) => {
 		#[repr(C)]
 		#[derive(Clone, Copy)]
-		pub struct $n { $($f: record!(@type $t)),* }
+		pub struct $n { $(pub $f: $crate::reentrant::record!(@type $t)),* }
 		crate::abi::layout! { $n = $c {}; }
-		impl Record for $n {
-			unsafe fn store(&self, a: &mut Arena) -> Option<$n> {
+		impl $crate::reentrant::Record for $n {
+			unsafe fn store(&self, a: &mut $crate::reentrant::Arena) -> Option<$n> {
 				// SAFETY: the fields come from musl and are valid strings.
-				unsafe { Some($n { $($f: record!(@copy a, self.$f, $t)),* }) }
+				unsafe { Some($n { $($f: $crate::reentrant::record!(@copy a, self.$f, $t)),* }) }
 			}
 		}
 	};
-	(@type str) => { *mut c_char };
-	(@type list) => { *mut *mut c_char };
+	(@type str) => { *mut core::ffi::c_char };
+	(@type list) => { *mut *mut core::ffi::c_char };
 	(@type $t:tt) => { $t };
 	(@copy $a:ident, $v:expr, str) => { $a.string($v)? };
 	(@copy $a:ident, $v:expr, list) => { $a.list($v)? };
 	(@copy $a:ident, $v:expr, $t:tt) => { $v };
 }
 
+pub(crate) use record;
+
 type Long = core::ffi::c_long;
 record!(Passwd = "struct passwd" { name: str, passwd: str, uid: u32, gid: u32, gecos: str, dir: str, shell: str });
 record!(Group = "struct group" { name: str, passwd: str, gid: u32, mem: list });
 record!(Spwd = "struct spwd" { name: str, pwdp: str, lstchg: Long, min: Long, max: Long, warn: Long, inact: Long, expire: Long, flag: Long });
 record!(Protoent = "struct protoent" { name: str, aliases: list, proto: c_int });
-record!(Servent = "struct servent" { name: str, aliases: list, port: c_int, proto: str });
 
 /// The four trailing arguments every `_r` function has.
-struct Out<T> {
-	record: *mut T,
-	buf: *mut c_char,
-	len: usize,
-	result: *mut *mut T,
+pub struct Out<T> {
+	pub record: *mut T,
+	pub buf: *mut c_char,
+	pub len: usize,
+	pub result: *mut *mut T,
 }
 
 impl<T: Record> Out<T> {
 	/// Copies the record out; false when the buffer is too small.
-	unsafe fn put(&self, r: &T) -> bool {
+	pub unsafe fn put(&self, r: &T) -> bool {
 		let mut a = Arena { at: self.buf.cast(), left: self.len };
 		// SAFETY: the caller of the `_r` function passed valid memory.
 		unsafe {
@@ -117,7 +118,7 @@ impl<T: Record> Out<T> {
 			}
 		}
 	}
-	unsafe fn none(&self) {
+	pub unsafe fn none(&self) {
 		// SAFETY: as above.
 		unsafe { *self.result = core::ptr::null_mut() }
 	}
@@ -161,31 +162,7 @@ macro_rules! walkers {
 walkers! {
 	getpwent_r = musl::getpwent => Passwd;
 	getgrent_r = musl::getgrent => Group;
-	getspent_r = next_shadow => Spwd;
 	getprotoent_r = musl::getprotoent => Protoent;
-}
-
-static SHADOW: AtomicPtr<c_void> = AtomicPtr::new(core::ptr::null_mut());
-
-/// musl's getspent never finds anything, so this reads the file itself. Runs
-/// under the lock of getspent_r.
-unsafe extern "C" fn next_shadow() -> *mut c_void {
-	let mut f = SHADOW.load(Relaxed);
-	// SAFETY: the stream stays open and is only used under the lock.
-	unsafe {
-		if f.is_null() {
-			f = musl::fopen(c"/etc/shadow".as_ptr(), c"re".as_ptr()).cast();
-			if f.is_null() {
-				return f;
-			}
-			SHADOW.store(f, Relaxed);
-		}
-		let r = musl::fgetspent(f.cast());
-		if r.is_null() {
-			musl::fseeko(f.cast(), 0, 0);
-		}
-		r
-	}
 }
 
 macro_rules! from_file {
@@ -254,69 +231,6 @@ unsafe fn found(r: *mut c_void, out: Out<Protoent>) -> c_int {
 		out.none();
 		if r.is_null() || out.put(&*r) { 0 } else { ERANGE }
 	}
-}
-
-/// musl's getservent never finds anything, so this reads /etc/services itself.
-/// The position is shared by the process, as in glibc.
-#[unsafe(no_mangle)]
-unsafe extern "C" fn getservent_r(record: *mut Servent, buf: *mut c_char, len: usize, result: *mut *mut Servent) -> c_int {
-	static LOCK: Lock = Lock::new();
-	static FILE: AtomicPtr<c_void> = AtomicPtr::new(core::ptr::null_mut());
-	let _g = LOCK.lock();
-	let out = Out { record, buf, len, result };
-	let mut line = [0u8; 1024];
-	// SAFETY: the stream is only used under the lock; the line buffer is passed
-	// with its size.
-	unsafe {
-		out.none();
-		let mut f = FILE.load(Relaxed);
-		if f.is_null() {
-			f = musl::fopen(c"/etc/services".as_ptr(), c"re".as_ptr());
-			if f.is_null() {
-				return ENOENT;
-			}
-			FILE.store(f, Relaxed);
-		}
-		loop {
-			let at = musl::ftello(f);
-			if musl::fgets(line.as_mut_ptr().cast(), line.len() as c_int, f).is_null() {
-				// The next call starts over.
-				FILE.store(core::ptr::null_mut(), Relaxed);
-				musl::fclose(f);
-				return ENOENT;
-			}
-			let mut names = [core::ptr::null_mut::<c_char>(); 36];
-			let Some((port, proto)) = service(&mut line, &mut names) else { continue };
-			let s = Servent { name: names[0], aliases: (&raw mut names[1]).cast(), port: (port.to_be()) as c_int, proto };
-			if out.put(&s) {
-				return 0;
-			}
-			musl::fseeko(f, at, 0);
-			return ERANGE;
-		}
-	}
-}
-
-/// `name port/proto alias...`: ends each word with NUL, puts the names first.
-fn service(line: &mut [u8], names: &mut [*mut c_char; 36]) -> Option<(u16, *mut c_char)> {
-	let end = line.iter().position(|&c| matches!(c, 0 | b'\n' | b'#'))?;
-	line[end] = 0;
-	for c in &mut line[..end] {
-		if c.is_ascii_whitespace() {
-			*c = 0;
-		}
-	}
-	let mut words = line[..end].split_mut(|&c| c == 0).filter(|w| !w.is_empty());
-	names[0] = words.next()?.as_mut_ptr().cast();
-	let port = words.next()?;
-	let slash = port.iter().position(|&c| c == b'/')?;
-	let n = core::str::from_utf8(&port[..slash]).ok()?.parse().ok()?;
-	let proto = port[slash + 1..].as_mut_ptr().cast();
-	// The last slot stays null.
-	for (slot, w) in names[1..35].iter_mut().zip(words) {
-		*slot = w.as_mut_ptr().cast();
-	}
-	Some((n, proto))
 }
 
 macro_rules! utmp {
