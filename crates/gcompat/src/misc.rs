@@ -266,14 +266,15 @@ unsafe extern "C" fn __mq_open_2(p: *const c_char, flags: c_int) -> c_int {
 	unsafe { musl::mq_open(p, flags) }
 }
 
-type Spawn = unsafe extern "C" fn(*mut c_int, *const c_char, *const c_void, *const c_void, *const *mut c_char, *const *mut c_char) -> c_int;
+use crate::spawn::{Actions, Attr};
+type Spawn = unsafe extern "C" fn(*mut c_int, *const c_char, *const Actions, *const Attr, *const *mut c_char, *const *mut c_char) -> c_int;
 
 unsafe fn pidfd_spawn_with(
 	f: Spawn,
 	pidfd: *mut c_int,
 	path: *const c_char,
-	acts: *const c_void,
-	attr: *const c_void,
+	acts: *const Actions,
+	attr: *const Attr,
 	argv: *const *mut c_char,
 	envp: *const *mut c_char,
 ) -> c_int {
@@ -299,26 +300,26 @@ unsafe fn pidfd_spawn_with(
 unsafe extern "C" fn pidfd_spawn(
 	fd: *mut c_int,
 	path: *const c_char,
-	acts: *const c_void,
-	attr: *const c_void,
+	acts: *const Actions,
+	attr: *const Attr,
 	argv: *const *mut c_char,
 	envp: *const *mut c_char,
 ) -> c_int {
 	// SAFETY: passed on to the caller.
-	unsafe { pidfd_spawn_with(musl::posix_spawn, fd, path, acts, attr, argv, envp) }
+	unsafe { pidfd_spawn_with(crate::spawn::posix_spawn, fd, path, acts, attr, argv, envp) }
 }
 
 #[unsafe(no_mangle)]
 unsafe extern "C" fn pidfd_spawnp(
 	fd: *mut c_int,
 	path: *const c_char,
-	acts: *const c_void,
-	attr: *const c_void,
+	acts: *const Actions,
+	attr: *const Attr,
 	argv: *const *mut c_char,
 	envp: *const *mut c_char,
 ) -> c_int {
 	// SAFETY: passed on to the caller.
-	unsafe { pidfd_spawn_with(musl::posix_spawnp, fd, path, acts, attr, argv, envp) }
+	unsafe { pidfd_spawn_with(crate::spawn::posix_spawnp, fd, path, acts, attr, argv, envp) }
 }
 
 // ---- Processes and system ---------------------------------------------------

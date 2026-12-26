@@ -50,41 +50,48 @@ unsafe extern "C" fn epoll_pwait2(fd: c_int, events: *mut c_void, max: c_int, ti
 	unsafe { musl::syscall(abi::SYS_EPOLL_PWAIT2, fd, events, max, timeout, mask, KERNEL_SIGSET) as c_int }
 }
 
-/// Closes every descriptor from `first` up. Cannot fail.
+/// Closes every descriptor from `first` up. Cannot fail. Allocates nothing,
+/// because the child of posix_spawn calls it.
 #[unsafe(no_mangle)]
-unsafe extern "C" fn closefrom(first: c_int) {
+pub unsafe extern "C" fn closefrom(first: c_int) {
+	const DIRECTORY: c_int = 0o2000000;
+	const NAME: usize = core::mem::offset_of!(abi::Dirent, name);
 	let first = first.max(0) as c_uint;
-	// SAFETY: closing descriptors touches no memory of ours; the directory
-	// stream is used by this function alone.
+	// SAFETY: closing descriptors touches no memory of ours; the buffer is
+	// passed with its size and holds whole entries.
 	unsafe {
 		if close_range(first, c_uint::MAX, 0) == 0 {
 			return;
 		}
-		// Kernels before 5.9: walk /proc/self/fd until a pass closes nothing.
-		loop {
-			let d = musl::opendir(c"/proc/self/fd".as_ptr());
-			if d.is_null() {
-				util::fatal(format_args!("closefrom: cannot read /proc/self/fd"));
-			}
-			let own = musl::dirfd(d);
-			let mut closed = false;
+		// Kernels before 5.9: read /proc/self/fd until a pass closes nothing.
+		let dir = musl::open(c"/proc/self/fd".as_ptr(), DIRECTORY);
+		if dir < 0 {
+			util::fatal(format_args!("closefrom: cannot read /proc/self/fd"));
+		}
+		let mut closed = true;
+		while closed {
+			closed = false;
+			musl::lseek(dir, 0, 0);
+			let mut buf = [0u64; 128];
 			loop {
-				let e = musl::readdir(d);
-				if e.is_null() {
+				let n = musl::getdents(dir, buf.as_mut_ptr().cast(), size_of_val(&buf));
+				if n <= 0 {
 					break;
 				}
-				let name = util::bytes((&raw const (*e).name).cast());
-				let fd = core::str::from_utf8(name).ok().and_then(|s| s.parse::<c_int>().ok());
-				if let Some(fd) = fd.filter(|&fd| fd != own && fd as c_uint >= first) {
-					musl::close(fd);
-					closed = true;
+				let mut at = 0;
+				while at < n as usize {
+					let e = buf.as_ptr().cast::<u8>().add(at);
+					let name = util::bytes(e.add(NAME).cast());
+					let fd = core::str::from_utf8(name).ok().and_then(|s| s.parse::<c_int>().ok());
+					if let Some(fd) = fd.filter(|&fd| fd != dir && fd as c_uint >= first) {
+						musl::close(fd);
+						closed = true;
+					}
+					at += (*e.cast::<abi::Dirent>()).reclen as usize;
 				}
 			}
-			musl::closedir(d);
-			if !closed {
-				return;
-			}
 		}
+		musl::close(dir);
 	}
 }
 
