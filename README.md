@@ -53,10 +53,10 @@ glibc 2.41.
 | --- | --- | --- | --- |
 | Behaviour tests (`tests/baseline`) | 15 of 28 | 26 of 28 | 28 of 28 |
 | Real-program checks (`tests/programs`) | 3 to 4 of 11 | 11 of 11 | 11 of 11 |
-| Tests of our own functions (`tests/conformance`) | 4 of 74 | 70 of 74, 1 skipped | 71 of 74, 3 skipped |
+| Tests of our own functions (`tests/conformance`) | 4 of 88 | 81 of 88, 4 skipped | 82 of 88, 6 skipped |
 
 Compare by the first two rows. The third set was written around what this library exports, so gcompat is bound to
-do badly there. The skipped test needs a newer glibc.
+do badly there. Skipped tests need x86_64, a newer glibc or a processor with protection keys.
 
 The programs are luau-lsp, Marksman, rust-analyzer, lua-language-server, Node.js, npm, Deno and Dart. Marksman
 hangs on gcompat in some runs and answers in others.
@@ -67,8 +67,8 @@ glibc-only add-ons loaded into Alpine's own node and python (`tests/addons`):
 | --- | --- | --- | --- |
 | 7 `.node` add-ons, 9 Python wheels | 13 of 16 | 15 of 16 | 16 of 16 |
 
-x86_64 passes 67 of the 74 conformance tests under emulation, where real glibc passes 68. Real programs have not
-been tried there. Details are in [docs/porting.md](docs/porting.md).
+x86_64 passes 80 of the 88 conformance tests under emulation, and so does real glibc. Real programs have not been
+tried there. Details are in [docs/porting.md](docs/porting.md).
 
 ## Known limits
 
@@ -81,15 +81,15 @@ These come from musl and cannot be fixed in a layer on top of it:
 - There are 128 thread-specific keys instead of 1,024.
 - Only the C and UTF-8 locales exist, and number parsing ignores the locale.
 - `dlvsym` ignores the version.
-- There is no NSS, so no LDAP or netgroups.
+- There is no NSS. Users, groups, netgroups, aliases and the like come from the files in `/etc`, not from LDAP.
+
+Every public symbol of glibc 2.44 is in musl, in this library or on a list of names left out on purpose. Those are
+184, about half of them internals of glibc's stdio; [symbols.toml](symbols.toml) gives the reason for each. A
+further 243 only serve programs linked against very old versions of glibc. `cargo xtask gap` counts them.
 
 These could be improved:
 
-- Of glibc 2.41's 3,825 public symbols, 273 are in neither musl nor this library: parts of the
-  resolver, databases such as `/etc/aliases`, stdio internals and rarely used functions.
-  `cargo xtask gap data/glibc-2.41-aarch64.txt` lists them. 87 more are left out on purpose, with the reason in
-  [symbols.toml](symbols.toml).
-- The C23 maths functions, long double Bessel functions and, on arm64, `expl`, `logl`, `powl` and similar are
+- The C23 maths functions, long double Bessel functions, on x86_64 everything for `_Float128` and, on arm64, `expl`, `logl`, `powl` and similar are
   accurate but slow: roughly 2 to 25 microseconds a call.
 - Some functions work only in part, for example `getaddrinfo_a`, `register_printf_specifier` and `mallinfo2`. The
   `limits` texts in `symbols.toml` say how.

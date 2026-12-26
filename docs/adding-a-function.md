@@ -35,10 +35,11 @@ It also lists missing *weak* symbols. The loader says nothing about those; the p
 
    It fills in the first glibc version and picks the section. If musl has the same function under another name
    and `abi/differences-*.txt` shows no difference in its types, use `--forward NAME`; then no code is needed.
+   `rust = ["x86_64"]` in a forward says that this architecture needs code all the same, as for `_Float128`.
 
 2. **Write the test first**, in `tests/conformance/TEST.c`, with the macros from `check.h`. Several related
    functions can share a file. `CALL(type, name)` finds a function at run time, so the test compiles with older
-   headers. Extra compiler flags go in a line `// cflags: ...`.
+   headers. `all_types.h` calls a function once per floating type. Extra compiler flags go in a line `// cflags: ...`.
 
 3. **Run it on real glibc.** `tests/run.sh conformance TEST` shows all three setups. For functions newer than
    the reference image:

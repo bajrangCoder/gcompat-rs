@@ -11,19 +11,19 @@ conformance` runs its tests.
 
 ## State of x86_64
 
-67 of 74 conformance tests pass; real glibc passes 68 in the same place, and skips do not count. Of the failures
+80 of 88 conformance tests pass, one is skipped. Real glibc passes 80 in the same place. Of the failures
 
 - 4 (`close_range`, `mount_api`, `pidfd_spawn`, `syscalls`) fail with real glibc too: the emulator lacks the system
   calls. They have to be repeated on a real x86_64 machine. One baseline test, `close_range`, fails for the same
   reason, and `dlvsym` names an arm64 version, so it fails on glibc.
 - 3 (`cancel_unwind`, `constructor_args`, `cxx_streams`) are the accepted ones from arm64.
 
-A `libstdc++.so.6` built for glibc does **not** load yet, so the cure for `cxx_streams` is missing here:
+`cxx_streams` passes with a `libstdc++.so.6` built for glibc, as on arm64. Debian's `libgcc_s.so.1` refers to its
+own `__cpu_model` and `__cpu_indicator_init` under a symbol version that musl does not consider, so this library
+exports both (`cpu.rs`).
 
-- It needs `strtof128`. (`strfromf128` and the `_Float128` maths exist.) On arm64 `long double` has 128 bits and musl's functions do. On x86_64 it
-  has 80, so the two need code of their own.
-- Debian's `libgcc_s.so.1` refers to its own `__cpu_model` and `__cpu_indicator_init` under a hidden symbol version,
-  which musl does not resolve.
+`long double` has 80 bits here and `_Float128` is a type of its own, for which musl has nothing. `math/` serves both
+from the same code.
 
 ## What a new architecture needs
 

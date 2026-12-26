@@ -85,6 +85,5 @@ but not all of it can:
 - `std::ctype` reads character tables whose layout differs. Inlined code in the program reads the wrong ones.
 
 This is the same under gcompat. The cure is a `libstdc++.so.6` (and `libgcc_s.so.1`) built for glibc, for example
-from Debian's packages, in `/usr/lib/gcompat-rs`. Only programs started by our loader look there. This works on
-arm64; on x86_64 such a library does not load yet ([porting.md](porting.md)). Many programs link libstdc++
-statically and are not affected.
+from Debian's packages, in `/usr/lib/gcompat-rs`. Only programs started by our loader look there. Many
+programs link libstdc++ statically and are not affected.
