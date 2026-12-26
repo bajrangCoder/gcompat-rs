@@ -9,7 +9,29 @@
 #include <shadow.h>
 #include <sys/socket.h>
 #include <unistd.h>
+// Other tests need /etc/hosts as it was, so every file is put back at the end.
+static struct { const char *path; char text[65536]; long size; } old[16];
+static void restore(void) {
+	for (int i = 0; old[i].path; i++) {
+		if (old[i].size < 0) {
+			unlink(old[i].path);
+			continue;
+		}
+		FILE *f = fopen(old[i].path, "w");
+		fwrite(old[i].text, 1, old[i].size, f);
+		fclose(f);
+	}
+}
 static void put(const char *path, const char *text) {
+	int i = 0;
+	while (old[i].path && strcmp(old[i].path, path)) i++;
+	if (!old[i].path) {
+		FILE *f = fopen(path, "r");
+		old[i].size = f ? (long)fread(old[i].text, 1, sizeof old[i].text, f) : -1;
+		if (f) fclose(f);
+		if (i == 0) atexit(restore);
+		old[i].path = path;
+	}
 	FILE *f = fopen(path, "w");
 	if (!f) SKIP("needs a writable /etc");
 	fputs(text, f);
