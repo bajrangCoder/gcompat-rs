@@ -1,0 +1,15 @@
+[alias]
+xtask = "run --quiet --package xtask --"
+
+# The library and loader are linked by the lld that ships with rustc, so no
+# cross C compiler is needed. `xtask build` adds the remaining link arguments.
+[target.'cfg(target_env = "musl")']
+linker = "rust-lld"
+rustflags = [
+	"-Clinker-flavor=ld.lld",
+	"-Clink-self-contained=no",
+	"-Ctarget-feature=-crt-static",
+	"-Crelocation-model=pic",
+	# backtrace() walks through our own frames.
+	"-Cforce-unwind-tables=yes",
+]
