@@ -1993,43 +1993,156 @@ pthread_mutexattr_setprioceiling = { since = "2.17", test = "thread_attributes",
 _IO_2_1_stderr_ = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 _IO_2_1_stdin_ = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 _IO_2_1_stdout_ = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_adjust_column = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_adjust_wcolumn = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_default_doallocate = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_default_finish = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_default_pbackfail = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 _IO_default_uflow = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_default_xsgetn = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_default_xsputn = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 _IO_do_write = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_doallocbuf = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_file_attach = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_file_close = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_file_close_it = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_file_doallocate = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_file_finish = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_file_fopen = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_file_init = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 _IO_file_jumps = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 _IO_file_open = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 _IO_file_overflow = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_file_read = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_file_seek = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_file_seekoff = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_file_setbuf = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_file_stat = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_file_sync = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 _IO_file_underflow = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_file_write = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_file_xsputn = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_flush_all = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_flush_all_linebuffered = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_free_backup_area = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_free_wbackup_area = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 _IO_getline = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_getline_info = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 _IO_init = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_init_marker = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_init_wmarker = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_iter_begin = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_iter_end = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_iter_file = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_iter_next = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_least_wmarker = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 _IO_link_in = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 _IO_list_all = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_list_lock = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_list_resetlock = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_list_unlock = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_marker_delta = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_marker_difference = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 _IO_padn = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_peekc_locked = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_proc_close = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_proc_open = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_remove_marker = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_seekmark = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 _IO_seekoff = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 _IO_seekpos = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_seekwmark = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_setb = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 _IO_sgetn = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_sputbackc = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_sputbackwc = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_str_init_readonly = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_str_init_static = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_str_overflow = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_str_pbackfail = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_str_seekoff = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_str_underflow = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_sungetc = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_sungetwc = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 _IO_switch_to_get_mode = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_switch_to_main_wget_area = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_switch_to_wbackup_area = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_switch_to_wget_mode = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 _IO_un_link = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_unsave_markers = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_unsave_wmarkers = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_wdefault_doallocate = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_wdefault_finish = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_wdefault_pbackfail = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_wdefault_uflow = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_wdefault_xsgetn = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_wdefault_xsputn = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_wdo_write = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_wdoallocbuf = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 _IO_wfile_jumps = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_wfile_overflow = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_wfile_seekoff = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_wfile_sync = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_wfile_underflow = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_wfile_xsputn = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_wmarker_delta = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_IO_wsetb = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+___brk_addr = { since = "2.17", why = "an internal of glibc's start, heap or loader that musl keeps to itself" }
+__check_rhosts_file = { since = "2.17", why = "rsh and rlogin send passwords in the clear" }
+__curbrk = { since = "2.17", why = "an internal of glibc's start, heap or loader that musl keeps to itself" }
+__fp_nquery = { since = "2.17", why = "prints or parses resolver internals for debugging; ns_sprintrr shows records" }
+__fp_query = { since = "2.17", why = "prints or parses resolver internals for debugging; ns_sprintrr shows records" }
+__fp_resstat = { since = "2.17", why = "prints or parses resolver internals for debugging; ns_sprintrr shows records" }
 __free_hook = { since = "2.17", why = "needs hooks inside musl's allocator" }
+__libc_allocate_rtsig = { since = "2.17", why = "an internal of glibc's start, heap or loader that musl keeps to itself" }
+__libc_init_first = { since = "2.17", why = "an internal of glibc's start, heap or loader that musl keeps to itself" }
+__loc_aton = { since = "2.17", why = "prints or parses resolver internals for debugging; ns_sprintrr shows records" }
+__loc_ntoa = { since = "2.17", why = "prints or parses resolver internals for debugging; ns_sprintrr shows records" }
 __malloc_hook = { since = "2.17", why = "needs hooks inside musl's allocator" }
 __memalign_hook = { since = "2.17", why = "needs hooks inside musl's allocator" }
 __monstartup = { since = "2.17", why = "needs profiling support in the C library" }
 __nss_configure_lookup = { since = "2.17", why = "musl has no NSS and no netgroup, alias or shadow group database" }
 __nss_database_lookup = { since = "2.17", why = "musl has no NSS and no netgroup, alias or shadow group database" }
+__nss_hostname_digits_dots = { since = "2.17", why = "an internal of glibc's name lookup; musl does the lookup here" }
+__p_cdname = { since = "2.17", why = "prints or parses resolver internals for debugging; ns_sprintrr shows records" }
+__p_cdnname = { since = "2.17", why = "prints or parses resolver internals for debugging; ns_sprintrr shows records" }
+__p_class_syms = { since = "2.17", why = "prints or parses resolver internals for debugging; ns_sprintrr shows records" }
+__p_fqname = { since = "2.17", why = "prints or parses resolver internals for debugging; ns_sprintrr shows records" }
+__p_fqnname = { since = "2.17", why = "prints or parses resolver internals for debugging; ns_sprintrr shows records" }
+__p_query = { since = "2.17", why = "prints or parses resolver internals for debugging; ns_sprintrr shows records" }
+__p_type_syms = { since = "2.17", why = "prints or parses resolver internals for debugging; ns_sprintrr shows records" }
+__printf_fp = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+__profile_frequency = { since = "2.17", why = "writes profiles for gprof and sprof, which need glibc's own loader" }
+__rcmd_errstr = { since = "2.17", why = "rsh and rlogin send passwords in the clear" }
 __realloc_hook = { since = "2.17", why = "needs hooks inside musl's allocator" }
 __rseq_flags = { since = "2.35", why = "musl's loader has no audit or restartable-sequence area" }
 __rseq_offset = { since = "2.35", why = "musl's loader has no audit or restartable-sequence area" }
 __rseq_size = { since = "2.35", why = "musl's loader has no audit or restartable-sequence area" }
+__sym_ntop = { since = "2.17", why = "prints or parses resolver internals for debugging; ns_sprintrr shows records" }
+__sym_ntos = { since = "2.17", why = "prints or parses resolver internals for debugging; ns_sprintrr shows records" }
+__sym_ston = { since = "2.17", why = "prints or parses resolver internals for debugging; ns_sprintrr shows records" }
 __underflow = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 __woverflow = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 __wuflow = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 __wunderflow = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
+_dl_mcount = { since = "2.17", why = "writes profiles for gprof and sprof, which need glibc's own loader" }
+_dl_mcount_wrapper_check = { since = "2.17", why = "writes profiles for gprof and sprof, which need glibc's own loader" }
 _mcleanup = { since = "2.17", why = "needs profiling support in the C library" }
+_mcount = { since = "2.18", why = "writes profiles for gprof and sprof, which need glibc's own loader" }
+_nl_domain_bindings = { since = "2.17", why = "an internal of glibc's start, heap or loader that musl keeps to itself" }
+_r_debug = { since = "2.17", why = "an internal of glibc's start, heap or loader that musl keeps to itself" }
+_res_hconf = { since = "2.17", why = "an internal of glibc's name lookup; musl does the lookup here" }
 callrpc = { since = "2.17", why = "ONC RPC left glibc in 2.32; use libtirpc" }
 clnt_create = { since = "2.17", why = "ONC RPC left glibc in 2.32; use libtirpc" }
 clnt_sperror = { since = "2.17", why = "ONC RPC left glibc in 2.32; use libtirpc" }
+endttyent = { since = "2.17", why = "reads /etc/ttys, a file that Linux systems do not have" }
+getttyent = { since = "2.17", why = "reads /etc/ttys, a file that Linux systems do not have" }
+getttynam = { since = "2.17", why = "reads /etc/ttys, a file that Linux systems do not have" }
 iruserok = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
 iruserok_af = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
+login = { since = "2.17", why = "musl keeps no record of logins" }
+logout = { since = "2.17", why = "musl keeps no record of logins" }
+logwtmp = { since = "2.17", why = "musl keeps no record of logins" }
 malloc_info = { since = "2.17", why = "needs hooks inside musl's allocator" }
 malloc_stats = { since = "2.17", why = "needs hooks inside musl's allocator" }
 mcheck = { since = "2.17", why = "needs hooks inside musl's allocator" }
@@ -2042,16 +2155,22 @@ pmap_getport = { since = "2.17", why = "ONC RPC left glibc in 2.32; use libtirpc
 profil = { since = "2.17", why = "needs profiling support in the C library" }
 rcmd = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
 rcmd_af = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
+register_printf_modifier = { since = "2.17", why = "new sizes and types for printf would need a printf of our own for every call" }
+register_printf_type = { since = "2.17", why = "new sizes and types for printf would need a printf of our own for every call" }
 rexec = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
 rexec_af = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
+rexecoptions = { since = "2.17", why = "rsh and rlogin send passwords in the clear" }
 rresvport = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
 rresvport_af = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
 ruserok = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
 ruserok_af = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
 ruserpass = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
+setttyent = { since = "2.17", why = "reads /etc/ttys, a file that Linux systems do not have" }
+sigstack = { since = "2.17", why = "replaced by sigaltstack; it cannot say how large the stack is" }
 sprofil = { since = "2.17", why = "needs profiling support in the C library" }
 svc_register = { since = "2.17", why = "ONC RPC left glibc in 2.32; use libtirpc" }
 svc_run = { since = "2.17", why = "ONC RPC left glibc in 2.32; use libtirpc" }
+ttyslot = { since = "2.17", why = "reads /etc/ttys, a file that Linux systems do not have" }
 xdr_int = { since = "2.17", why = "ONC RPC left glibc in 2.32; use libtirpc" }
 xdr_string = { since = "2.17", why = "ONC RPC left glibc in 2.32; use libtirpc" }
 xdr_void = { since = "2.17", why = "ONC RPC left glibc in 2.32; use libtirpc" }
