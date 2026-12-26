@@ -1,0 +1,7 @@
+# Tests that fail on gcompat-rs for a known reason. tests/run.sh reports any
+# other failure, and a listed test that passes, as an error.
+baseline/dlclose_dtor        musl never unloads a library
+baseline/dlmopen             musl has one namespace; asking for a new one fails instead of pretending
+conformance/constructor_args musl calls constructors without arguments
+conformance/cancel_unwind    musl ends a cancelled thread itself and has no unwind tables to start from
+conformance/cxx_streams      Alpine's libstdc++ is built for musl's types; passes with a glibc-built one in /usr/lib/gcompat-rs
