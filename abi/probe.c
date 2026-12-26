@@ -10,6 +10,7 @@
 #include <elf.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <fenv.h>
 #include <fnmatch.h>
 #include <ftw.h>
 #include <getopt.h>
@@ -79,10 +80,16 @@
 #include <wctype.h>
 
 #ifdef __GLIBC__
+#include <aliases.h>
 #include <argp.h>
+#include <arpa/nameser.h>
+#include <fstab.h>
 #include <fts.h>
+#include <gshadow.h>
 #include <obstack.h>
 #include <printf.h>
+#include <rpc/netdb.h>
+#include <ttyent.h>
 #endif
 
 #define T(t) printf("size " #t " %zu align %zu\n", sizeof(t), _Alignof(t))
@@ -99,7 +106,7 @@ int main(void)
 	T(pthread_t); T(pthread_attr_t); T(pthread_mutex_t); T(pthread_mutexattr_t); T(pthread_cond_t);
 	T(pthread_condattr_t); T(pthread_rwlock_t); T(pthread_rwlockattr_t); T(pthread_barrier_t);
 	T(pthread_barrierattr_t); T(pthread_spinlock_t); T(pthread_once_t); T(pthread_key_t); T(sem_t);
-	T(cpu_set_t); T(sigset_t); T(jmp_buf); T(sigjmp_buf); T(fpos_t); T(mbstate_t); T(wctype_t); T(wctrans_t);
+	T(cpu_set_t); T(sigset_t); T(jmp_buf); T(sigjmp_buf); T(fpos_t); T(fenv_t); T(fexcept_t); T(mbstate_t); T(wctype_t); T(wctrans_t);
 	T(posix_spawnattr_t); T(posix_spawn_file_actions_t); T(struct sched_param);
 	T(regoff_t); T(regmatch_t); F(regmatch_t, rm_so); F(regmatch_t, rm_eo);
 	T(regex_t); F(regex_t, re_nsub);
@@ -164,7 +171,13 @@ int main(void)
 	C(MSG_NOSIGNAL); C(MSG_CMSG_CLOEXEC); C(SOCK_CLOEXEC); C(SOCK_NONBLOCK); C(SO_REUSEPORT); C(SO_PEERCRED); C(SO_RCVTIMEO);
 	 C(RUSAGE_THREAD); C(RLIM_INFINITY); C(RLIMIT_NOFILE); C(RLIMIT_RTPRIO); C(EMPTY); C(USER_PROCESS); C(LOGIN_PROCESS); C(DEAD_PROCESS);
 	C(IPC_STAT); C(TCSAFLUSH); C(NCCS); C(B115200); C(B4000000); C(VMIN); C(VTIME); C(RES_INIT); C(RES_USEVC); C(RES_DEFAULT);
+	C(FP_ILOGB0); C(FP_ILOGBNAN); C(FP_SUBNORMAL); C(FP_NORMAL);
 #ifdef __GLIBC__
+	T(femode_t); C(FP_LLOGB0); C(FP_LLOGBNAN); C(FP_INT_UPWARD); C(FP_INT_DOWNWARD); C(FP_INT_TOWARDZERO); C(FP_INT_TONEARESTFROMZERO); C(FP_INT_TONEAREST);
+	T(struct aliasent); F(struct aliasent, alias_members); F(struct aliasent, alias_local); T(struct rpcent); F(struct rpcent, r_number);
+	T(struct sgrp); F(struct sgrp, sg_adm); T(struct fstab); F(struct fstab, fs_freq); T(struct ttyent); F(struct ttyent, ty_status); F(struct ttyent, ty_comment);
+	T(struct ntptimeval); F(struct ntptimeval, tai); T(struct aioinit); T(struct utmp); F(struct utmp, ut_line);
+	T(ns_msg); F(ns_msg, _sect); F(ns_msg, _msg_ptr); T(ns_rr); F(ns_rr, ttl); F(ns_rr, rdata); T(struct group_req); T(struct group_filter); F(struct group_filter, gf_slist); T(struct ip_msfilter); F(struct ip_msfilter, imsf_slist);
 	T(struct mallinfo); T(struct mallinfo2); T(struct random_data); T(struct drand48_data);
 	T(struct dl_find_object); F(struct dl_find_object, dlfo_eh_frame);
 	T(struct obstack); F(struct obstack, object_base); F(struct obstack, alignment_mask); F(struct obstack, extra_arg);

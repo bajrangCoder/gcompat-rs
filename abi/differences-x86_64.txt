@@ -3,6 +3,13 @@ musl  const BUFSIZ 1024
 glibc const FNM_EXTMATCH 32
 glibc const FOPEN_MAX 16
 musl  const FOPEN_MAX 1000
+glibc const FP_INT_DOWNWARD 1
+glibc const FP_INT_TONEAREST 4
+glibc const FP_INT_TONEARESTFROMZERO 3
+glibc const FP_INT_TOWARDZERO 2
+glibc const FP_INT_UPWARD 0
+glibc const FP_LLOGB0 -9223372036854775808
+glibc const FP_LLOGBNAN -9223372036854775808
 glibc size FTS 72 align 8
 glibc size FTSENT 120 align 8
 glibc field FTSENT.fts_info 98 2
@@ -43,6 +50,13 @@ glibc const SIGRTMIN 34
 musl  const SIGRTMIN 35
 glibc const TMP_MAX 238328
 musl  const TMP_MAX 10000
+glibc size femode_t 8 align 4
+glibc size ns_msg 80 align 8
+glibc field ns_msg._msg_ptr 72 8
+glibc field ns_msg._sect 64 4
+glibc size ns_rr 1048 align 8
+glibc field ns_rr.rdata 1040 8
+glibc field ns_rr.ttl 1032 4
 glibc size pthread_rwlockattr_t 8 align 8
 musl  size pthread_rwlockattr_t 8 align 4
 glibc field regex_t.re_nsub 48 8
@@ -59,22 +73,35 @@ glibc size sem_t 32 align 8
 musl  size sem_t 32 align 4
 glibc field struct __locale_struct.__ctype_b 104 8
 glibc field struct __locale_struct.__names 128 104
+glibc field struct aliasent.alias_local 24 4
+glibc field struct aliasent.alias_members 16 8
 glibc field struct argp_state.name 64 8
 glibc field struct argp_state.pstate 88 8
 glibc field struct dl_find_object.dlfo_eh_frame 32 8
+glibc field struct fstab.fs_freq 40 4
 glibc field struct gaicb.ar_result 24 8
+glibc field struct group_filter.gf_slist 144 128
+glibc field struct ip_msfilter.imsf_slist 16 4
 glibc field struct msghdr.msg_controllen 40 8
 glibc field struct msghdr.msg_iovlen 24 8
+glibc field struct ntptimeval.tai 32 8
 glibc field struct obstack.alignment_mask 48 4
 glibc field struct obstack.extra_arg 72 8
 glibc field struct obstack.object_base 16 8
 glibc field struct re_pattern_buffer.fastmap 32 8
 glibc field struct re_pattern_buffer.re_nsub 48 8
 glibc field struct re_pattern_buffer.translate 40 8
+glibc field struct rpcent.r_number 16 4
 glibc field struct semid_ds.sem_nsems 80 8
+glibc field struct sgrp.sg_adm 16 8
+glibc field struct ttyent.ty_comment 40 8
+glibc field struct ttyent.ty_status 24 4
+glibc field struct utmp.ut_line 8 32
 glibc field struct utmpx.ut_addr_v6 348 16
 glibc field struct utmpx.ut_tv 340 8
 glibc size struct __locale_struct 232 align 8
+glibc size struct aioinit 32 align 4
+glibc size struct aliasent 32 align 8
 glibc size struct argp 56 align 8
 glibc size struct argp_child 32 align 8
 glibc size struct argp_option 48 align 8
@@ -82,18 +109,27 @@ glibc size struct argp_state 96 align 8
 glibc size struct cmsghdr 16 align 8
 glibc size struct dl_find_object 96 align 8
 glibc size struct drand48_data 24 align 8
+glibc size struct fstab 48 align 8
 glibc size struct gaicb 56 align 8
+glibc size struct group_filter 272 align 8
+glibc size struct group_req 136 align 8
+glibc size struct ip_msfilter 20 align 4
 glibc size struct mallinfo 40 align 4
 glibc size struct mallinfo2 80 align 8
+glibc size struct ntptimeval 72 align 8
 glibc size struct obstack 88 align 8
 glibc size struct printf_info 20 align 4
 glibc size struct random_data 48 align 8
 glibc size struct re_pattern_buffer 64 align 8
 glibc size struct re_registers 24 align 8
+glibc size struct rpcent 24 align 8
 glibc size struct rusage 144 align 8
 glibc size struct sched_param 4 align 4
+glibc size struct sgrp 32 align 8
 glibc size struct sysinfo 112 align 8
 glibc size struct tcp_info 104 align 4
+glibc size struct ttyent 48 align 8
+glibc size struct utmp 384 align 4
 glibc size struct utmpx 384 align 4
 musl  field struct msghdr.msg_controllen 40 4
 musl  field struct msghdr.msg_iovlen 24 4

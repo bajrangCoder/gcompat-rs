@@ -40,6 +40,8 @@ size sigset_t 128 align 8
 size jmp_buf 200 align 8
 size sigjmp_buf 200 align 8
 size fpos_t 16 align 8
+size fenv_t 32 align 4
+size fexcept_t 2 align 2
 size mbstate_t 8 align 4
 size wctype_t 8 align 8
 size wctrans_t 8 align 8
@@ -408,3 +410,7 @@ const VTIME 5
 const RES_INIT 1
 const RES_USEVC 8
 const RES_DEFAULT 524992
+const FP_ILOGB0 -2147483648
+const FP_ILOGBNAN -2147483648
+const FP_SUBNORMAL 3
+const FP_NORMAL 4

@@ -40,6 +40,8 @@ size sigset_t 128 align 8
 size jmp_buf 312 align 8
 size sigjmp_buf 312 align 8
 size fpos_t 16 align 8
+size fenv_t 8 align 4
+size fexcept_t 4 align 4
 size mbstate_t 8 align 4
 size wctype_t 8 align 8
 size wctrans_t 8 align 8
@@ -411,6 +413,46 @@ const VTIME 5
 const RES_INIT 1
 const RES_USEVC 8
 const RES_DEFAULT 704
+const FP_ILOGB0 -2147483647
+const FP_ILOGBNAN 2147483647
+const FP_SUBNORMAL 3
+const FP_NORMAL 4
+size femode_t 4 align 4
+const FP_LLOGB0 -9223372036854775807
+const FP_LLOGBNAN 9223372036854775807
+const FP_INT_UPWARD 0
+const FP_INT_DOWNWARD 1
+const FP_INT_TOWARDZERO 2
+const FP_INT_TONEARESTFROMZERO 3
+const FP_INT_TONEAREST 4
+size struct aliasent 32 align 8
+field struct aliasent.alias_members 16 8
+field struct aliasent.alias_local 24 4
+size struct rpcent 24 align 8
+field struct rpcent.r_number 16 4
+size struct sgrp 32 align 8
+field struct sgrp.sg_adm 16 8
+size struct fstab 48 align 8
+field struct fstab.fs_freq 40 4
+size struct ttyent 48 align 8
+field struct ttyent.ty_status 24 4
+field struct ttyent.ty_comment 40 8
+size struct ntptimeval 72 align 8
+field struct ntptimeval.tai 32 8
+size struct aioinit 32 align 4
+size struct utmp 400 align 8
+field struct utmp.ut_line 8 32
+size ns_msg 80 align 8
+field ns_msg._sect 64 4
+field ns_msg._msg_ptr 72 8
+size ns_rr 1048 align 8
+field ns_rr.ttl 1032 4
+field ns_rr.rdata 1040 8
+size struct group_req 136 align 8
+size struct group_filter 272 align 8
+field struct group_filter.gf_slist 144 128
+size struct ip_msfilter 20 align 4
+field struct ip_msfilter.imsf_slist 16 4
 size struct mallinfo 40 align 4
 size struct mallinfo2 80 align 8
 size struct random_data 48 align 8
