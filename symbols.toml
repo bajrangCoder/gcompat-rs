@@ -22,6 +22,7 @@ __confstr_chk = { since = "2.17", test = "fortify_io" }
 __cxa_thread_atexit_impl = { since = "2.18", test = "cxa_thread_atexit" }
 __cyg_profile_func_enter = { since = "2.17", test = "public_misc" }
 __cyg_profile_func_exit = { since = "2.17", test = "public_misc" }
+__dn_count_labels = { since = "2.17", test = "resolver_names" }
 __dprintf_chk = { since = "2.17", test = "fortify_printf" }
 __explicit_bzero_chk = { since = "2.25", test = "fortify_string" }
 __fdelt_chk = { since = "2.17", test = "fortify_io" }
@@ -48,6 +49,7 @@ __gethostname_chk = { since = "2.17", test = "fortify_io" }
 __getlogin_r_chk = { since = "2.17", test = "fortify_io" }
 __gets_chk = { since = "2.17", test = "fortify_io" }
 __getwd_chk = { since = "2.17", test = "fortify_io" }
+__hostalias = { since = "2.17", test = "resolver_names" }
 __inet_ntop_chk = { since = "2.42", test = "glibc_2_44" }
 __inet_pton_chk = { since = "2.42", test = "glibc_2_44" }
 __isascii_l = { since = "2.17", test = "public_misc" }
@@ -111,6 +113,11 @@ __obstack_printf_chk = { since = "2.17", test = "fortify_printf" }
 __obstack_vprintf_chk = { since = "2.17", test = "fortify_printf" }
 __open_2 = { since = "2.17", test = "fortify_open" }
 __openat_2 = { since = "2.17", test = "fortify_open" }
+__p_class = { since = "2.17", test = "resolver_names" }
+__p_option = { since = "2.17", test = "resolver_names" }
+__p_rcode = { since = "2.17", test = "resolver_names" }
+__p_time = { since = "2.17", test = "resolver_names" }
+__p_type = { since = "2.17", test = "resolver_names" }
 __poll_chk = { since = "2.17", test = "fortify_io" }
 __ppoll_chk = { since = "2.17", test = "fortify_io" }
 __pread64_chk = { since = "2.17", test = "fortify_io" }
@@ -129,8 +136,14 @@ __readlinkat_chk = { since = "2.17", test = "fortify_io" }
 __realpath_chk = { since = "2.17", test = "fortify_io" }
 __recv_chk = { since = "2.17", test = "fortify_io" }
 __recvfrom_chk = { since = "2.17", test = "fortify_io" }
+__res_close = { since = "2.17", test = "resolver_names" }
+__res_hostalias = { since = "2.17", test = "resolver_names" }
+__res_isourserver = { since = "2.17", test = "resolver_names" }
+__res_nameinquery = { since = "2.17", test = "resolver_names" }
 __res_nclose = { since = "2.17", test = "resolver" }
 __res_ninit = { since = "2.17", test = "resolver" }
+__res_queriesmatch = { since = "2.17", test = "resolver_names" }
+__res_randomid = { since = "2.17", test = "resolver_names" }
 __res_search = { since = "2.17", test = "resolver" }
 __scalbl_finite = { since = "2.17", test = "math_long_double" }
 __sched_cpualloc = { since = "2.17", test = "misc_system" }
@@ -403,6 +416,7 @@ getfsfile = { since = "2.17", test = "databases" }
 getfsspec = { since = "2.17", test = "databases" }
 getgrent_r = { since = "2.17", test = "databases_r" }
 gethostent_r = { since = "2.17", test = "databases" }
+getipv4sourcefilter = { since = "2.17", test = "inet_options" }
 getnetbyaddr_r = { since = "2.17", test = "databases" }
 getnetbyname_r = { since = "2.17", test = "databases" }
 getnetent_r = { since = "2.17", test = "databases" }
@@ -428,6 +442,7 @@ getsgent = { since = "2.17", test = "databases" }
 getsgent_r = { since = "2.17", test = "databases" }
 getsgnam = { since = "2.17", test = "databases" }
 getsgnam_r = { since = "2.17", test = "databases" }
+getsourcefilter = { since = "2.17", test = "inet_options" }
 getspent_r = { since = "2.17", test = "databases_r" }
 getutent_r = { since = "2.17", test = "databases_r", limits = "musl keeps no login records, so there is never an entry" }
 getutid_r = { since = "2.17", test = "databases_r", limits = "as getutent_r" }
@@ -444,6 +459,30 @@ group_member = { since = "2.17", test = "misc_system" }
 gtty = { since = "2.17", test = "public_misc" }
 h_errlist = { since = "2.17", test = "public_misc" }
 h_nerr = { since = "2.17", test = "public_misc" }
+inet6_opt_append = { since = "2.17", test = "inet_options" }
+inet6_opt_find = { since = "2.17", test = "inet_options" }
+inet6_opt_finish = { since = "2.17", test = "inet_options" }
+inet6_opt_get_val = { since = "2.17", test = "inet_options" }
+inet6_opt_init = { since = "2.17", test = "inet_options" }
+inet6_opt_next = { since = "2.17", test = "inet_options" }
+inet6_opt_set_val = { since = "2.17", test = "inet_options" }
+inet6_option_alloc = { since = "2.17", test = "inet_options" }
+inet6_option_append = { since = "2.17", test = "inet_options" }
+inet6_option_find = { since = "2.17", test = "inet_options" }
+inet6_option_init = { since = "2.17", test = "inet_options" }
+inet6_option_next = { since = "2.17", test = "inet_options" }
+inet6_option_space = { since = "2.17", test = "inet_options" }
+inet6_rth_add = { since = "2.17", test = "inet_options" }
+inet6_rth_getaddr = { since = "2.17", test = "inet_options" }
+inet6_rth_init = { since = "2.17", test = "inet_options" }
+inet6_rth_reverse = { since = "2.17", test = "inet_options" }
+inet6_rth_segments = { since = "2.17", test = "inet_options" }
+inet6_rth_space = { since = "2.17", test = "inet_options" }
+inet_net_ntop = { since = "2.17", test = "inet_options" }
+inet_net_pton = { since = "2.17", test = "inet_options" }
+inet_neta = { since = "2.17", test = "inet_options" }
+inet_nsap_addr = { since = "2.17", test = "inet_options" }
+inet_nsap_ntoa = { since = "2.17", test = "inet_options" }
 initstate_r = { since = "2.17", test = "random_r" }
 innetgr = { since = "2.17", test = "databases" }
 isfdtype = { since = "2.17", test = "public_misc" }
@@ -489,6 +528,24 @@ nextup = { since = "2.24", test = "math_order" }
 nextupf = { since = "2.24", test = "math_order" }
 nextupl = { since = "2.24", test = "math_order" }
 nrand48_r = { since = "2.17", test = "random_r" }
+ns_datetosecs = { since = "2.17", test = "resolver_names" }
+ns_format_ttl = { since = "2.17", test = "resolver_names" }
+ns_makecanon = { since = "2.17", test = "resolver_names" }
+ns_msg_getflag = { since = "2.17", test = "resolver_names" }
+ns_name_compress = { since = "2.17", test = "resolver_names" }
+ns_name_ntol = { since = "2.17", test = "resolver_names" }
+ns_name_ntop = { since = "2.17", test = "resolver_names" }
+ns_name_pack = { since = "2.17", test = "resolver_names" }
+ns_name_pton = { since = "2.17", test = "resolver_names" }
+ns_name_rollback = { since = "2.17", test = "resolver_names" }
+ns_name_skip = { since = "2.17", test = "resolver_names" }
+ns_name_unpack = { since = "2.17", test = "resolver_names" }
+ns_parse_ttl = { since = "2.17", test = "resolver_names" }
+ns_samedomain = { since = "2.17", test = "resolver_names" }
+ns_samename = { since = "2.17", test = "resolver_names" }
+ns_sprintrr = { since = "2.17", test = "resolver_names" }
+ns_sprintrrf = { since = "2.17", test = "resolver_names" }
+ns_subdomain = { since = "2.17", test = "resolver_names" }
 ntp_gettime = { since = "2.17", test = "public_misc" }
 ntp_gettimex = { since = "2.17", test = "public_misc" }
 obstack_alloc_failed_handler = { since = "2.17", test = "obstack" }
@@ -563,11 +620,15 @@ re_syntax_options = { since = "2.17", test = "regex_gnu" }
 register_printf_function = { since = "2.17", test = "printf_register", limits = "as register_printf_specifier" }
 register_printf_specifier = { since = "2.17", test = "printf_register", limits = "no long double or user-defined argument types, no positional arguments in such a format" }
 renameat2 = { since = "2.28", test = "syscalls" }
+res_dnok = { since = "2.34", test = "resolver_names" }
+res_hnok = { since = "2.34", test = "resolver_names" }
+res_mailok = { since = "2.34", test = "resolver_names" }
 res_nmkquery = { since = "2.34", test = "resolver" }
 res_nquery = { since = "2.34", test = "resolver" }
 res_nquerydomain = { since = "2.34", test = "resolver" }
 res_nsearch = { since = "2.34", test = "resolver" }
 res_nsend = { since = "2.34", test = "resolver" }
+res_ownok = { since = "2.34", test = "resolver_names" }
 revoke = { since = "2.17", test = "public_misc" }
 rootn = { since = "2.42", test = "math_powers" }
 rootnf = { since = "2.42", test = "math_powers" }
@@ -589,6 +650,7 @@ setaliasent = { since = "2.17", test = "databases" }
 setcontext = { since = "2.17", test = "ucontext" }
 setfsent = { since = "2.17", test = "databases" }
 sethostid = { since = "2.17", test = "host_id" }
+setipv4sourcefilter = { since = "2.17", test = "inet_options" }
 setlogin = { since = "2.17", test = "public_misc" }
 setnetgrent = { since = "2.17", test = "databases" }
 setpayload = { since = "2.25", test = "math_order" }
@@ -599,6 +661,7 @@ setpayloadsigf = { since = "2.25", test = "math_order" }
 setpayloadsigl = { since = "2.25", test = "math_order" }
 setrpcent = { since = "2.17", test = "databases" }
 setsgent = { since = "2.17", test = "databases" }
+setsourcefilter = { since = "2.17", test = "inet_options" }
 setstate_r = { since = "2.17", test = "random_r" }
 sgetsgent = { since = "2.17", test = "databases" }
 sgetsgent_r = { since = "2.17", test = "databases" }

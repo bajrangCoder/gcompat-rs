@@ -114,6 +114,8 @@ unsafe extern "C" {
 	pub fn getdents(fd: c_int, p: *mut c_void, n: usize) -> c_int;
 	pub fn socket(family: c_int, kind: c_int, proto: c_int) -> c_int;
 	pub fn bind(fd: c_int, to: *const c_void, len: c_uint) -> c_int;
+	pub fn setsockopt(fd: c_int, level: c_int, what: c_int, v: *const c_void, n: c_uint) -> c_int;
+	pub fn getsockopt(fd: c_int, level: c_int, what: c_int, v: *mut c_void, n: *mut c_uint) -> c_int;
 	pub fn connect(fd: c_int, to: *const c_void, len: c_uint) -> c_int;
 	pub fn poll(fds: *mut c_void, n: usize, ms: c_int) -> c_int;
 	pub fn ppoll(fds: *mut c_void, n: usize, t: *const c_void, mask: *const c_void) -> c_int;

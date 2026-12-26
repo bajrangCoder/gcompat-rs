@@ -18,7 +18,7 @@ const EINVAL: c_int = 22;
 const ERANGE: c_int = 34;
 const AF_INET: c_int = 2;
 
-fn read(path: &CStr) -> Vec<u8> {
+pub fn read(path: &CStr) -> Vec<u8> {
 	const CLOEXEC: c_int = 0o2000000;
 	const STEP: usize = 4096;
 	let mut text = Vec::new();

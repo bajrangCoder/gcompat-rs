@@ -6,7 +6,7 @@
 
 use crate::util::bytes;
 use crate::{abi, musl, util};
-use core::ffi::{c_char, c_int, c_ulong, c_void};
+use core::ffi::{c_char, c_int, c_uint, c_ulong, c_void};
 
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -449,4 +449,130 @@ unsafe extern "C" fn __res_search(name: *const c_char, class: c_int, kind: c_int
 		__res_ninit(s.as_mut_ptr());
 		res_nsearch(s.as_mut_ptr(), name, class, kind, out, n)
 	}
+}
+
+// ---- Looking into messages -------------------------------------------------------
+
+/// The questions of a message, as (name, type, class). `None` ends a list that
+/// is damaged.
+fn questions(msg: &[u8]) -> impl Iterator<Item = Option<(alloc::vec::Vec<u8>, u16, u16)>> {
+	let count = msg.get(4..6).map_or(0, |c| u16::from_be_bytes([c[0], c[1]]));
+	let mut at = HEADER;
+	(0..count).map(move |_| {
+		let (name, n) = crate::nsname::expand(msg, at)?;
+		let rest = msg.get(at + n..at + n + 4)?;
+		at += n + 4;
+		Some((name, u16::from_be_bytes([rest[0], rest[1]]), u16::from_be_bytes([rest[2], rest[3]])))
+	})
+}
+
+/// # Safety
+/// Both point into one message.
+unsafe fn message<'a>(from: *const u8, end: *const u8) -> &'a [u8] {
+	// SAFETY: as described.
+	unsafe { core::slice::from_raw_parts(from, (end as usize).saturating_sub(from as usize)) }
+}
+
+#[unsafe(no_mangle)]
+unsafe extern "C" fn __res_nameinquery(name: *const c_char, kind: c_int, class: c_int, buf: *const u8, end: *const u8) -> c_int {
+	// SAFETY: passed on to the caller.
+	unsafe {
+		for q in questions(message(buf, end)) {
+			let Some((n, k, c)) = q else { return -1 };
+			let Some(n) = crate::nsname::to_text(&n) else { return -1 };
+			if k as c_int == kind && c as c_int == class && crate::nsname::same_name(&n, bytes(name)) {
+				return 1;
+			}
+		}
+	}
+	0
+}
+
+/// Whether two messages ask the same.
+#[unsafe(no_mangle)]
+unsafe extern "C" fn __res_queriesmatch(a: *const u8, a_end: *const u8, b: *const u8, b_end: *const u8) -> c_int {
+	const UPDATE: u8 = 5;
+	// SAFETY: passed on to the caller.
+	let (a, b) = unsafe { (message(a, a_end), message(b, b_end)) };
+	if a.len() < HEADER || b.len() < HEADER {
+		return -1;
+	}
+	let opcode = |m: &[u8]| m[2] >> 3 & 15;
+	if opcode(a) == UPDATE && opcode(b) == UPDATE {
+		return 1;
+	}
+	if a[4..6] != b[4..6] {
+		return 0;
+	}
+	for q in questions(a) {
+		let Some((name, kind, class)) = q else { return -1 };
+		if !questions(b).flatten().any(|(n, k, c)| k == kind && c == class && n.eq_ignore_ascii_case(&name)) {
+			return 0;
+		}
+	}
+	1
+}
+
+#[unsafe(no_mangle)]
+extern "C" fn __res_randomid() -> c_uint {
+	crate::random::arc4random() & 0xffff
+}
+
+/// Whether an answer came from one of the servers in /etc/resolv.conf.
+#[unsafe(no_mangle)]
+unsafe extern "C" fn __res_isourserver(from: *const SockaddrIn) -> c_int {
+	let mut s = core::mem::MaybeUninit::<State>::uninit();
+	// SAFETY: __res_ninit fills the state; `from` is a socket address of at
+	// least this size.
+	unsafe {
+		__res_ninit(s.as_mut_ptr());
+		let s = s.assume_init();
+		let from = &*from;
+		let known = s.servers[..s.nscount.clamp(0, 3) as usize].iter();
+		(from.family == 2 && { known }.any(|k| k.port == from.port && (k.addr == from.addr || k.addr == 0))) as c_int
+	}
+}
+
+/// No socket stays open between queries.
+#[unsafe(no_mangle)]
+extern "C" fn __res_close() {}
+
+/// Looks a name up in the file that HOSTALIASES names. Its lines are an alias
+/// and the real name.
+#[unsafe(no_mangle)]
+unsafe extern "C" fn __res_hostalias(s: *const State, name: *const c_char, out: *mut c_char, n: usize) -> *const c_char {
+	const RES_NOALIASES: c_ulong = 0x1000;
+	let null = core::ptr::null();
+	// SAFETY: `s` is null or a valid state, `name` a C string, and `out` has
+	// `n` bytes; getenv returns null or a C string.
+	unsafe {
+		if n == 0 || s.as_ref().is_some_and(|s| s.options & RES_NOALIASES != 0) {
+			return null;
+		}
+		let file = musl::getenv(c"HOSTALIASES".as_ptr());
+		if file.is_null() || musl::getauxval(AT_SECURE) != 0 {
+			return null;
+		}
+		let text = crate::files::read(core::ffi::CStr::from_ptr(file));
+		for line in text.split(|c| *c == b'\n') {
+			let mut w = line.split(|c| c.is_ascii_whitespace()).filter(|w| !w.is_empty());
+			if let (Some(alias), Some(real)) = (w.next(), w.next())
+				&& alias.eq_ignore_ascii_case(bytes(name))
+			{
+				let k = real.len().min(n - 1);
+				core::ptr::copy_nonoverlapping(real.as_ptr(), out.cast(), k);
+				*out.add(k) = 0;
+				return out;
+			}
+		}
+	}
+	null
+}
+const AT_SECURE: c_ulong = 23;
+
+#[unsafe(no_mangle)]
+unsafe extern "C" fn __hostalias(name: *const c_char) -> *const c_char {
+	static mut RESULT: [c_char; 1025] = [0; 1025];
+	// SAFETY: the static result is what the function is documented to use.
+	unsafe { __res_hostalias(core::ptr::null(), name, (&raw mut RESULT).cast(), 1025) }
 }
