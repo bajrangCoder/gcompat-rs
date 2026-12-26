@@ -53,7 +53,7 @@ glibc 2.41.
 | --- | --- | --- | --- |
 | Behaviour tests (`tests/baseline`) | 15 of 28 | 26 of 28 | 28 of 28 |
 | Real-program checks (`tests/programs`) | 3 to 4 of 11 | 11 of 11 | 11 of 11 |
-| Tests of our own functions (`tests/conformance`) | 4 of 67 | 64 of 67 | 66 of 67, 1 skipped |
+| Tests of our own functions (`tests/conformance`) | 4 of 74 | 70 of 74, 1 skipped | 71 of 74, 3 skipped |
 
 Compare by the first two rows. The third set was written around what this library exports, so gcompat is bound to
 do badly there. The skipped test needs a newer glibc.
@@ -67,7 +67,7 @@ glibc-only add-ons loaded into Alpine's own node and python (`tests/addons`):
 | --- | --- | --- | --- |
 | 7 `.node` add-ons, 9 Python wheels | 13 of 16 | 15 of 16 | 16 of 16 |
 
-x86_64 passes 60 of the 67 conformance tests under emulation, where real glibc passes 62. Real programs have not
+x86_64 passes 67 of the 74 conformance tests under emulation, where real glibc passes 68. Real programs have not
 been tried there. Details are in [docs/porting.md](docs/porting.md).
 
 ## Known limits
@@ -85,11 +85,12 @@ These come from musl and cannot be fixed in a layer on top of it:
 
 These could be improved:
 
-- Of glibc 2.41's 3,825 public symbols, 687 are in neither musl nor this library, 401 of them mathematics.
-  `cargo xtask gap data/glibc-2.41-aarch64.txt` lists them. 90 more are left out on purpose, with the reason in
+- Of glibc 2.41's 3,825 public symbols, 273 are in neither musl nor this library: parts of the
+  resolver, databases such as `/etc/aliases`, stdio internals and rarely used functions.
+  `cargo xtask gap data/glibc-2.41-aarch64.txt` lists them. 87 more are left out on purpose, with the reason in
   [symbols.toml](symbols.toml).
-- Long double Bessel functions exist, because Fortran programs do not start without them, but always return NaN
-  and set `ENOSYS`.
+- The C23 maths functions, long double Bessel functions and, on arm64, `expl`, `logl`, `powl` and similar are
+  accurate but slow: roughly 2 to 25 microseconds a call.
 - Some functions work only in part, for example `getaddrinfo_a`, `register_printf_specifier` and `mallinfo2`. The
   `limits` texts in `symbols.toml` say how.
 

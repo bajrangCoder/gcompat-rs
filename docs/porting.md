@@ -11,7 +11,7 @@ conformance` runs its tests.
 
 ## State of x86_64
 
-60 of 67 conformance tests pass; real glibc passes 62 in the same place. Of the 7 failures
+67 of 74 conformance tests pass; real glibc passes 68 in the same place, and skips do not count. Of the failures
 
 - 4 (`close_range`, `mount_api`, `pidfd_spawn`, `syscalls`) fail with real glibc too: the emulator lacks the system
   calls. They have to be repeated on a real x86_64 machine. One baseline test, `close_range`, fails for the same
@@ -20,7 +20,7 @@ conformance` runs its tests.
 
 A `libstdc++.so.6` built for glibc does **not** load yet, so the cure for `cxx_streams` is missing here:
 
-- It needs `strtof128` and `strfromf128`. On arm64 `long double` has 128 bits and musl's functions do. On x86_64 it
+- It needs `strtof128`. (`strfromf128` and the `_Float128` maths exist.) On arm64 `long double` has 128 bits and musl's functions do. On x86_64 it
   has 80, so the two need code of their own.
 - Debian's `libgcc_s.so.1` refers to its own `__cpu_model` and `__cpu_indicator_init` under a hidden symbol version,
   which musl does not resolve.
