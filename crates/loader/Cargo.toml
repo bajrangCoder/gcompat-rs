@@ -1,0 +1,17 @@
+[package]
+name = "gcompat-loader"
+description = "ld-linux entry point that starts musl's loader with gcompat-rs preloaded"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "gcompat_loader"
+crate-type = ["cdylib"]
+test = false
+doctest = false
+
+[lints]
+workspace = true
