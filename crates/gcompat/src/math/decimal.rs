@@ -1,5 +1,5 @@
 //! Numbers as text: `strfromd` and friends, the old `ecvt` family,
-//! `printf_size`, and on x86 `strtof128`.
+//! `printf_size` and `strtof128`.
 //!
 //! Every binary number has a finite decimal expansion. `Decimal` holds all of it,
 //! so rounding to the digits asked for is exact.
@@ -560,4 +560,255 @@ unsafe extern "C" fn printf_size_info(info: *const Info, n: usize, types: *mut c
 		unsafe { *types = PA_DOUBLE | if (*info).flags & LONG_DOUBLE != 0 { PA_FLAG_LONG_DOUBLE } else { 0 } };
 	}
 	1
+}
+
+// ---- strtof128 ----------------------------------------------------------------------
+
+mod parse {
+	use super::super::{Mode, OVERFLOW, QUAD, UNDERFLOW, raise};
+	use super::*;
+	use crate::util::bytes;
+
+	const ERANGE: c_int = 34;
+
+	/// `v * by + add`, lowest limb first.
+	fn times(v: &mut Vec<u32>, by: u32, add: u32) {
+		let mut carry = add as u64;
+		for l in v.iter_mut() {
+			carry += *l as u64 * by as u64;
+			*l = carry as u32;
+			carry >>= 32;
+		}
+		if carry != 0 {
+			v.push(carry as u32);
+		}
+	}
+
+	/// Digits with at most one point among them.
+	struct Digits {
+		/// Values, without leading zeros.
+		all: Vec<u8>,
+		/// How many places the point is to the left of the end.
+		behind: i64,
+		len: usize,
+	}
+
+	fn digits(s: &[u8], radix: u32) -> Option<Digits> {
+		let mut d = Digits { all: Vec::new(), behind: 0, len: 0 };
+		let (mut point, mut any) = (false, false);
+		for c in s {
+			match (*c as char).to_digit(radix) {
+				Some(v) => {
+					any = true;
+					d.behind += point as i64;
+					if v != 0 || !d.all.is_empty() {
+						d.all.push(v as u8);
+					}
+				}
+				None if *c == b'.' && !point => point = true,
+				None => break,
+			}
+			d.len += 1;
+		}
+		any.then_some(d)
+	}
+
+	/// A letter, perhaps a sign, and a number: its value and length.
+	fn exponent(s: &[u8], letter: u8) -> (i64, usize) {
+		let [c, rest @ ..] = s else { return (0, 0) };
+		if c.to_ascii_lowercase() != letter {
+			return (0, 0);
+		}
+		let sign = matches!(rest.first(), Some(b'+' | b'-')) as usize;
+		let n = rest[sign..].iter().take_while(|c| c.is_ascii_digit()).count();
+		if n == 0 {
+			return (0, 0);
+		}
+		let v = rest[sign..sign + n].iter().fold(0i64, |v, c| (v * 10 + (c - b'0') as i64).min(1 << 40));
+		(if rest[0] == b'-' { -v } else { v }, 1 + sign + n)
+	}
+
+	fn far(up: bool) -> Big {
+		Big::ONE.scale(if up { 1 << 20 } else { -(1 << 20) })
+	}
+
+	fn decimal(d: &Digits, e: i64) -> Big {
+		/// More digits than the middle between two numbers can have.
+		const MOST: usize = 12000;
+		if d.all.is_empty() {
+			return Big::ZERO;
+		}
+		let mut e = e - d.behind;
+		match d.all.len() as i64 + e {
+			5000.. => return far(true),
+			..-5100 => return far(false),
+			_ => {}
+		}
+		let used = &d.all[..d.all.len().min(MOST)];
+		e += (d.all.len() - used.len()) as i64;
+		let mut more = d.all[used.len()..].iter().any(|d| *d != 0);
+		let mut v = Vec::new();
+		for part in used.chunks(9) {
+			times(&mut v, 10u32.pow(part.len() as u32), part.iter().fold(0, |v, d| v * 10 + *d as u32));
+		}
+		// Ten is five times two. Room in front keeps the quotient long enough.
+		let room = if e < 0 { (-e as usize * 3).div_ceil(32) + 10 } else { 0 };
+		v.splice(0..0, core::iter::repeat_n(0, room));
+		let mut left = e.unsigned_abs();
+		while left > 0 {
+			let n = left.min(13);
+			let by = 5u32.pow(n as u32);
+			if e > 0 {
+				times(&mut v, by, 0);
+			} else {
+				let mut rest = 0u64;
+				for l in v.iter_mut().rev() {
+					let t = rest << 32 | *l as u64;
+					*l = (t / by as u64) as u32;
+					rest = t % by as u64;
+				}
+				more |= rest != 0;
+				while v.last() == Some(&0) {
+					v.pop();
+				}
+			}
+			left -= n;
+		}
+		Big::from_limbs(&v, e - 32 * room as i64, more)
+	}
+
+	fn hexadecimal(d: &Digits, e: i64) -> Big {
+		const MOST: usize = 72;
+		let used = &d.all[..d.all.len().min(MOST)];
+		let more = d.all[used.len()..].iter().any(|d| *d != 0);
+		let mut v = Vec::new();
+		for d in used {
+			times(&mut v, 16, *d as u32);
+		}
+		let e = e + 4 * ((d.all.len() - used.len()) as i64 - d.behind);
+		if v.is_empty() { Big::ZERO } else { Big::from_limbs(&v, e.clamp(-(1 << 40), 1 << 40), more) }
+	}
+
+	/// The payload in `nan(...)`; anything that is no number counts as zero.
+	fn payload(s: &[u8]) -> u64 {
+		let (s, radix) = match s {
+			[b'0', b'x' | b'X', rest @ ..] => (rest, 16),
+			[b'0', rest @ ..] => (rest, 8),
+			_ => (s, 10),
+		};
+		s.iter()
+			.try_fold(0u64, |v, c| {
+				let d = (*c as char).to_digit(radix)?;
+				Some(v.checked_mul(radix as u64).and_then(|v| v.checked_add(d as u64)).unwrap_or(u64::MAX))
+			})
+			.unwrap_or(0)
+	}
+
+	/// The value, and how much of the text it took.
+	fn number(s: &[u8]) -> (u128, usize) {
+		let space = s.iter().take_while(|c| matches!(c, b' ' | 9..=13)).count();
+		let sign = matches!(s.get(space), Some(b'+' | b'-')) as usize;
+		let neg = s.get(space) == Some(&b'-');
+		let at = space + sign;
+		let t = &s[at..];
+		let word = |w: &[u8]| t.get(..w.len()).is_some_and(|t| t.eq_ignore_ascii_case(w));
+		if word(b"inf") {
+			return (QUAD.with_sign(QUAD.inf(), neg), at + if word(b"infinity") { 8 } else { 3 });
+		}
+		if word(b"nan") {
+			let mut raw = QUAD.inf() | QUAD.quiet_bit();
+			let mut len = 3;
+			if t.get(3) == Some(&b'(') {
+				let n = t[4..].iter().take_while(|c| c.is_ascii_alphanumeric() || **c == b'_').count();
+				if t.get(4 + n) == Some(&b')') {
+					raw |= payload(&t[4..4 + n]) as u128;
+					len = n + 5;
+				}
+			}
+			return (QUAD.with_sign(raw, neg), at + len);
+		}
+		let hex = if word(b"0x") { digits(&t[2..], 16) } else { None };
+		let (v, len) = if let Some(d) = hex {
+			let (e, n) = exponent(&t[2 + d.len..], b'p');
+			(hexadecimal(&d, e), 2 + d.len + n)
+		} else if let Some(d) = digits(t, 10) {
+			let (e, n) = exponent(&t[d.len..], b'e');
+			(decimal(&d, e), d.len + n)
+		} else {
+			return (0, 0);
+		};
+		let (raw, flags) = QUAD.round(v.signed(neg), Mode::current());
+		raise(flags);
+		if flags & (OVERFLOW | UNDERFLOW) != 0 {
+			util::set_errno(ERANGE);
+		}
+		(raw, at + len)
+	}
+
+	unsafe extern "C" fn narrow(s: *const c_char, end: *mut *const c_char, out: *mut u128) {
+		// SAFETY: a C string and a result, perhaps null, by contract; `out` is ours.
+		unsafe {
+			let (raw, n) = number(bytes(s));
+			if !end.is_null() {
+				*end = s.add(n);
+			}
+			out.write_unaligned(raw);
+		}
+	}
+
+	unsafe extern "C" fn wide(s: *const i32, end: *mut *const i32, out: *mut u128) {
+		// SAFETY: as above. Nothing in a number lies outside ASCII.
+		unsafe {
+			let mut t = Vec::new();
+			while let c @ 1..=127 = *s.add(t.len()) {
+				t.push(c as u8);
+			}
+			let (raw, n) = number(&t);
+			if !end.is_null() {
+				*end = s.add(n);
+			}
+			out.write_unaligned(raw);
+		}
+	}
+
+	macro_rules! parse {
+		($($name:ident $f:ident;)*) => {$(
+			#[unsafe(no_mangle)]
+			#[unsafe(naked)]
+			unsafe extern "C" fn $name() {
+				#[cfg(target_arch = "aarch64")]
+				core::arch::naked_asm!(
+					"stp x29, x30, [sp, #-32]!",
+					"add x2, sp, #16",
+					"bl {f}",
+					"ldr q0, [sp, #16]",
+					"ldp x29, x30, [sp], #32",
+					"ret",
+					f = sym $f
+				);
+				#[cfg(target_arch = "x86_64")]
+				core::arch::naked_asm!(
+					"sub $24, %rsp",
+					"mov %rsp, %rdx",
+					"call {f}",
+					"movups (%rsp), %xmm0",
+					"add $24, %rsp",
+					"ret",
+					f = sym $f,
+					options(att_syntax)
+				);
+			}
+		)*};
+	}
+	parse! {
+		strtof128 narrow;
+		strtof128_l narrow;
+		wcstof128 wide;
+		wcstof128_l wide;
+	}
+	#[cfg(target_arch = "x86_64")]
+	parse! {
+		__strtof128_internal narrow;
+		__wcstof128_internal wide;
+	}
 }

@@ -112,6 +112,19 @@ impl Big {
 		Big::from_words(false, 128, [0, 0, 0, v as u64, (v >> 64) as u64])
 	}
 
+	/// An integer of any size, lowest limb first, times `2^e`. `more` says that
+	/// something small was cut off.
+	pub fn from_limbs(limbs: &[u32], e: i64, more: bool) -> Big {
+		let mut m = [0u64; 5];
+		let cut = limbs.len().saturating_sub(10);
+		let pad = 10usize.saturating_sub(limbs.len());
+		for (i, l) in limbs[cut..].iter().enumerate() {
+			m[(i + pad) / 2] |= (*l as u64) << (32 * ((i + pad) % 2));
+		}
+		m[0] |= (more || limbs[..cut].iter().any(|l| *l != 0)) as u64;
+		Big::from_words(false, e + 32 * limbs.len() as i64, m)
+	}
+
 	pub fn from_i64(v: i64) -> Big {
 		Big { neg: v < 0, ..Big::from_u128(v.unsigned_abs() as u128) }
 	}

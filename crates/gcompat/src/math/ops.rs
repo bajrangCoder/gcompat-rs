@@ -391,45 +391,15 @@ pub fn clog10(c: &mut Call) {
 }
 
 fn complex_log10(c: &mut Call) {
-	let tenth = |c: &mut Call, a: Big| c.second(a.div(LN_10));
-	let quarter = PI.scale(-2);
-	match (c.val(0), c.val(1)) {
-		(Val::Inf(x), Val::Inf(y)) => {
-			c.inf(false);
-			tenth(c, quarter.times(if x { 3 } else { 1 }).signed(y));
-		}
-		(Val::Inf(_), Val::Nan) | (Val::Nan, Val::Inf(_)) => {
-			c.inf(false);
-			c.out[1] = c.default_nan();
-		}
-		(Val::Inf(x), Val::Num(y)) => {
-			c.inf(false);
-			tenth(c, if x { PI } else { Big::ZERO }.signed(y.neg));
-		}
-		(Val::Num(_), Val::Inf(y)) => {
-			c.inf(false);
-			tenth(c, PI.scale(-1).signed(y));
-		}
-		(Val::Num(x), Val::Num(y)) => {
-			if x.is_zero() && y.is_zero() {
-				raise(super::DIVBYZERO);
-				c.inf(true);
-				return tenth(c, if x.neg { PI } else { Big::ZERO }.signed(y.neg));
-			}
-			// |z|^2 - 1 is exact, so the real part stays good where |z| is near one.
-			let (large, small) = if x.abs().less(&y.abs()) { (y, x) } else { (x, y) };
-			let t = if (0..=1).contains(&large.e) {
-				large.square().sub(Big::ONE).add(small.square()).ln_1p()
-			} else {
-				large.square().add(small.square()).ln()
-			};
-			c.approx(t.scale(-1).div(LN_10).pipe(|r| if r.is_zero() { Big::ZERO } else { r }));
-			let a = if y.is_zero() { if x.neg { PI } else { Big::ZERO }.signed(y.neg) } else { Big::atan2(y, x) };
-			tenth(c, a);
-		}
-		_ => {
-			c.out = [c.default_nan(); 2];
-		}
+	let (x, y) = super::complex::log(c.val(0), c.val(1));
+	c.out = [c.default_nan(); 2];
+	match x {
+		Val::Num(b) => c.approx(b.div(LN_10)),
+		Val::Inf(neg) => c.inf(neg),
+		Val::Nan => {}
+	}
+	if let Val::Num(b) = y {
+		c.second(b.div(LN_10));
 	}
 }
 
@@ -452,7 +422,7 @@ fn sum(c: &mut Call, x: Val, y: Val) {
 	}
 }
 
-fn negated(v: Val) -> Val {
+pub fn negated(v: Val) -> Val {
 	match v {
 		Val::Num(b) => Val::Num(b.neg()),
 		Val::Inf(n) => Val::Inf(!n),
@@ -473,7 +443,7 @@ pub fn sub(c: &mut Call) {
 }
 
 /// None: infinity times zero.
-fn product(x: Val, y: Val) -> Option<Val> {
+pub fn product(x: Val, y: Val) -> Option<Val> {
 	Some(match (x, y) {
 		(Val::Inf(a), Val::Inf(b)) => Val::Inf(a != b),
 		(Val::Inf(a), Val::Num(b)) | (Val::Num(b), Val::Inf(a)) => {

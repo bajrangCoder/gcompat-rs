@@ -6,6 +6,7 @@
 //! accurate and small, but slow: up to some 20 microseconds a call.
 
 mod big;
+mod complex;
 mod constants;
 mod decimal;
 mod exports;
@@ -165,6 +166,7 @@ impl Format {
 	}
 }
 
+#[derive(Clone, Copy)]
 pub enum Val {
 	Nan,
 	Inf(bool),

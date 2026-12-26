@@ -36,6 +36,11 @@ direct! {
 	mount_setattr(fd: c_int, path: *const c_char, flags: c_uint, a: *mut c_void, size: usize) -> c_int = SYS_MOUNT_SETATTR;
 }
 
+#[cfg(target_arch = "x86_64")]
+direct! {
+	modify_ldt(what: c_int, at: *mut c_void, len: c_ulong) -> c_int = SYS_MODIFY_LDT;
+}
+
 /// A key of -1 means plain `mprotect`.
 #[unsafe(no_mangle)]
 unsafe extern "C" fn pkey_mprotect(at: *mut c_void, len: usize, prot: c_int, key: c_int) -> c_int {

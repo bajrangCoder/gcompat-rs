@@ -54,7 +54,7 @@ pub fn load() -> Result<Manifest> {
 				"override" => &["since", "test", "arch", "limits", "why"],
 				"forward" => &["since", "test", "arch", "limits", "to", "rust"],
 				"failing" => &["since", "test", "arch", "why"],
-				"unsupported" => &["since", "why"],
+				"unsupported" => &["since", "arch", "why"],
 				_ => return Err(format!("symbols.toml: unknown section [{section}]")),
 			};
 			if let Some(k) = t.keys().find(|k| !allowed.contains(&k.as_str())) {

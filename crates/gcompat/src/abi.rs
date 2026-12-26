@@ -234,6 +234,8 @@ syscalls! {
 	SYS_MOUNT_SETATTR = 442, 442;
 	SYS_PROCESS_MRELEASE = 448, 448;
 }
+#[cfg(target_arch = "x86_64")]
+pub const SYS_MODIFY_LDT: c_long = 154;
 
 #[cfg(target_arch = "aarch64")]
 pub type Nlink = u32;
