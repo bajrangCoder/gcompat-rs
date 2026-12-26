@@ -5,6 +5,7 @@
 # test   file in tests/conformance that covers it
 # arch   only on these architectures
 # limits what does not work as in glibc
+# rust   for a forward: written in Rust on these architectures instead
 #
 # docs/adding-a-function.md explains how to add one.
 
@@ -25,13 +26,16 @@ __fgets_chk = { since = "2.17", test = "fortify_io" }
 __fgets_unlocked_chk = { since = "2.17", test = "fortify_io" }
 __fgetws_chk = { since = "2.17", test = "fortify_io" }
 __fgetws_unlocked_chk = { since = "2.17", test = "fortify_io" }
+__finitef128 = { since = "2.26", test = "math_quad", arch = ["x86_64"] }
 __finitel = { since = "2.17", test = "math_classify" }
+__fpclassifyf128 = { since = "2.26", test = "math_quad", arch = ["x86_64"] }
 __fprintf_chk = { since = "2.17", test = "fortify_printf" }
 __fread_chk = { since = "2.17", test = "fortify_io" }
 __fread_unlocked_chk = { since = "2.17", test = "fortify_io" }
 __fwprintf_chk = { since = "2.17", test = "fortify_printf" }
 __gamma_r_finite = { since = "2.17", test = "math_finite" }
 __gammaf_r_finite = { since = "2.17", test = "math_finite" }
+__gammal_r_finite = { since = "2.17", test = "math_long_double" }
 __getcwd_chk = { since = "2.17", test = "fortify_io" }
 __getdomainname_chk = { since = "2.17", test = "fortify_io" }
 __getgroups_chk = { since = "2.17", test = "fortify_io" }
@@ -41,12 +45,19 @@ __gets_chk = { since = "2.17", test = "fortify_io" }
 __getwd_chk = { since = "2.17", test = "fortify_io" }
 __inet_ntop_chk = { since = "2.42", test = "glibc_2_44" }
 __inet_pton_chk = { since = "2.42", test = "glibc_2_44" }
+__iscanonicall = { since = "2.25", test = "math_quad", arch = ["x86_64"] }
 __isctype = { since = "2.17", test = "old_names" }
+__iseqsig = { since = "2.25", test = "math_order" }
+__iseqsigf = { since = "2.25", test = "math_order" }
+__iseqsigf128 = { since = "2.26", test = "math_quad", arch = ["x86_64"] }
+__iseqsigl = { since = "2.25", test = "math_order" }
 __isinf = { since = "2.17", test = "math_classify" }
 __isinff = { since = "2.17", test = "math_classify" }
+__isinff128 = { since = "2.26", test = "math_quad", arch = ["x86_64"] }
 __isinfl = { since = "2.17", test = "math_classify" }
 __isnan = { since = "2.17", test = "math_classify" }
 __isnanf = { since = "2.17", test = "math_classify" }
+__isnanf128 = { since = "2.26", test = "math_quad", arch = ["x86_64"] }
 __isnanl = { since = "2.17", test = "math_classify" }
 __isoc23_strtoimax = { since = "2.38", test = "strtol_c23" }
 __isoc23_strtol = { since = "2.38", test = "strtol_c23" }
@@ -68,6 +79,13 @@ __isoc23_wcstoul_l = { since = "2.38", test = "strtol_c23" }
 __isoc23_wcstoull = { since = "2.38", test = "strtol_c23" }
 __isoc23_wcstoull_l = { since = "2.38", test = "strtol_c23" }
 __isoc23_wcstoumax = { since = "2.38", test = "strtol_c23" }
+__issignaling = { since = "2.18", test = "math_order" }
+__issignalingf = { since = "2.18", test = "math_order" }
+__issignalingf128 = { since = "2.26", test = "math_quad", arch = ["x86_64"] }
+__issignalingl = { since = "2.18", test = "math_order" }
+__j0l_finite = { since = "2.17", test = "math_long_double" }
+__j1l_finite = { since = "2.17", test = "math_long_double" }
+__jnl_finite = { since = "2.17", test = "math_long_double" }
 __libc_sa_len = { since = "2.17", test = "misc_system" }
 __libc_single_threaded = { since = "2.32", test = "misc_system", limits = "always 0, which only costs an atomic operation" }
 __libc_stack_end = { since = "2.17", test = "start_main" }
@@ -104,7 +122,9 @@ __recvfrom_chk = { since = "2.17", test = "fortify_io" }
 __res_nclose = { since = "2.17", test = "resolver" }
 __res_ninit = { since = "2.17", test = "resolver" }
 __res_search = { since = "2.17", test = "resolver" }
+__scalbl_finite = { since = "2.17", test = "math_long_double" }
 __sched_cpualloc = { since = "2.17", test = "misc_system" }
+__signbitf128 = { since = "2.26", test = "math_quad", arch = ["x86_64"] }
 __sigpause = { since = "2.17", test = "misc_system" }
 __snprintf_chk = { since = "2.17", test = "fortify_printf" }
 __sprintf_chk = { since = "2.17", test = "fortify_printf" }
@@ -157,12 +177,18 @@ __wmemmove_chk = { since = "2.17", test = "fortify_wide" }
 __wmempcpy_chk = { since = "2.17", test = "fortify_wide" }
 __wmemset_chk = { since = "2.17", test = "fortify_wide" }
 __wprintf_chk = { since = "2.17", test = "fortify_printf" }
+__y0l_finite = { since = "2.17", test = "math_long_double" }
+__y1l_finite = { since = "2.17", test = "math_long_double" }
+__ynl_finite = { since = "2.17", test = "math_long_double" }
 _dl_find_object = { since = "2.35", test = "dl_lookup" }
 _obstack_allocated_p = { since = "2.17", test = "obstack" }
 _obstack_begin = { since = "2.17", test = "obstack" }
 _obstack_begin_1 = { since = "2.17", test = "obstack" }
 _obstack_memory_used = { since = "2.17", test = "obstack" }
 _obstack_newchunk = { since = "2.17", test = "obstack" }
+acospi = { since = "2.41", test = "math_c23" }
+acospif = { since = "2.41", test = "math_c23" }
+acospil = { since = "2.41", test = "math_c23" }
 arc4random = { since = "2.36", test = "arc4random" }
 arc4random_buf = { since = "2.36", test = "arc4random" }
 arc4random_uniform = { since = "2.36", test = "arc4random" }
@@ -188,15 +214,43 @@ argz_insert = { since = "2.17", test = "argz" }
 argz_next = { since = "2.17", test = "argz" }
 argz_replace = { since = "2.17", test = "argz" }
 argz_stringify = { since = "2.17", test = "argz" }
+asinpi = { since = "2.41", test = "math_c23" }
+asinpif = { since = "2.41", test = "math_c23" }
+asinpil = { since = "2.41", test = "math_c23" }
+atan2pi = { since = "2.41", test = "math_c23" }
+atan2pif = { since = "2.41", test = "math_c23" }
+atan2pil = { since = "2.41", test = "math_c23" }
+atanpi = { since = "2.41", test = "math_c23" }
+atanpif = { since = "2.41", test = "math_c23" }
+atanpil = { since = "2.41", test = "math_c23" }
 backtrace = { since = "2.17", test = "backtrace" }
 backtrace_symbols = { since = "2.17", test = "backtrace" }
 backtrace_symbols_fd = { since = "2.17", test = "backtrace" }
+canonicalize = { since = "2.25", test = "math_order" }
 canonicalize_file_name = { since = "2.17", test = "misc_system" }
+canonicalizef = { since = "2.25", test = "math_order" }
+canonicalizel = { since = "2.25", test = "math_order" }
+clog10 = { since = "2.17", test = "math_c23" }
+clog10f = { since = "2.17", test = "math_c23" }
+clog10l = { since = "2.17", test = "math_c23" }
 close_range = { since = "2.34", test = "close_range" }
 closefrom = { since = "2.34", test = "close_range" }
+compoundn = { since = "2.42", test = "math_powers" }
+compoundnf = { since = "2.42", test = "math_powers" }
+compoundnl = { since = "2.42", test = "math_powers" }
+cospi = { since = "2.41", test = "math_c23" }
+cospif = { since = "2.41", test = "math_c23" }
+cospil = { since = "2.41", test = "math_c23" }
+daddl = { since = "2.28", test = "math_narrow" }
+ddivl = { since = "2.28", test = "math_narrow" }
+dfmal = { since = "2.35", test = "math_narrow" }
 dladdr1 = { since = "2.17", test = "dl_lookup" }
 dlmopen = { since = "2.17", test = "dlmopen", limits = "only LM_ID_BASE; a new namespace fails with an error" }
+dmull = { since = "2.28", test = "math_narrow" }
 drand48_r = { since = "2.17", test = "random_r" }
+dsqrtl = { since = "2.35", test = "math_narrow" }
+dsubl = { since = "2.28", test = "math_narrow" }
+ecvt_r = { since = "2.17", test = "number_format" }
 envz_add = { since = "2.17", test = "argz" }
 envz_entry = { since = "2.17", test = "argz" }
 envz_get = { since = "2.17", test = "argz" }
@@ -211,17 +265,84 @@ error_message_count = { since = "2.17", test = "error_h" }
 error_one_per_line = { since = "2.17", test = "error_h" }
 error_print_progname = { since = "2.17", test = "error_h" }
 execveat = { since = "2.34", test = "syscalls" }
+exp10m1 = { since = "2.40", test = "math_c23" }
+exp10m1f = { since = "2.40", test = "math_c23" }
+exp10m1l = { since = "2.40", test = "math_c23" }
+exp2m1 = { since = "2.40", test = "math_c23" }
+exp2m1f = { since = "2.40", test = "math_c23" }
+exp2m1l = { since = "2.40", test = "math_c23" }
+f32xaddf64 = { since = "2.28", test = "math_narrow" }
+f32xdivf64 = { since = "2.28", test = "math_narrow" }
+f32xfmaf64 = { since = "2.35", test = "math_narrow" }
+f32xmulf64 = { since = "2.28", test = "math_narrow" }
+f32xsqrtf64 = { since = "2.35", test = "math_narrow" }
+f32xsubf64 = { since = "2.28", test = "math_narrow" }
+f64xaddf128 = { since = "2.28", test = "math_narrow" }
+f64xdivf128 = { since = "2.28", test = "math_narrow" }
+f64xfmaf128 = { since = "2.35", test = "math_narrow" }
+f64xmulf128 = { since = "2.28", test = "math_narrow" }
+f64xsqrtf128 = { since = "2.35", test = "math_narrow" }
+f64xsubf128 = { since = "2.28", test = "math_narrow" }
+fadd = { since = "2.28", test = "math_narrow" }
+faddl = { since = "2.28", test = "math_narrow" }
+fcvt_r = { since = "2.17", test = "number_format" }
+fdiv = { since = "2.28", test = "math_narrow" }
+fdivl = { since = "2.28", test = "math_narrow" }
 fedisableexcept = { since = "2.17", test = "fenv_bessel" }
 feenableexcept = { since = "2.17", test = "fenv_bessel" }
 fegetexcept = { since = "2.17", test = "fenv_bessel" }
+ffma = { since = "2.35", test = "math_narrow" }
+ffmal = { since = "2.35", test = "math_narrow" }
 fgetgrent_r = { since = "2.17", test = "databases_r" }
 fgetpwent_r = { since = "2.17", test = "databases_r" }
 fgetspent_r = { since = "2.17", test = "databases_r" }
 finitel = { since = "2.17", test = "math_classify" }
+fmaximum = { since = "2.35", test = "math_order" }
+fmaximum_mag = { since = "2.35", test = "math_order" }
+fmaximum_mag_num = { since = "2.35", test = "math_order" }
+fmaximum_mag_numf = { since = "2.35", test = "math_order" }
+fmaximum_mag_numl = { since = "2.35", test = "math_order" }
+fmaximum_magf = { since = "2.35", test = "math_order" }
+fmaximum_magl = { since = "2.35", test = "math_order" }
+fmaximum_num = { since = "2.35", test = "math_order" }
+fmaximum_numf = { since = "2.35", test = "math_order" }
+fmaximum_numl = { since = "2.35", test = "math_order" }
+fmaximumf = { since = "2.35", test = "math_order" }
+fmaximuml = { since = "2.35", test = "math_order" }
+fmaxmag = { since = "2.25", test = "math_order" }
+fmaxmagf = { since = "2.25", test = "math_order" }
+fmaxmagl = { since = "2.25", test = "math_order" }
+fminimum = { since = "2.35", test = "math_order" }
+fminimum_mag = { since = "2.35", test = "math_order" }
+fminimum_mag_num = { since = "2.35", test = "math_order" }
+fminimum_mag_numf = { since = "2.35", test = "math_order" }
+fminimum_mag_numl = { since = "2.35", test = "math_order" }
+fminimum_magf = { since = "2.35", test = "math_order" }
+fminimum_magl = { since = "2.35", test = "math_order" }
+fminimum_num = { since = "2.35", test = "math_order" }
+fminimum_numf = { since = "2.35", test = "math_order" }
+fminimum_numl = { since = "2.35", test = "math_order" }
+fminimumf = { since = "2.35", test = "math_order" }
+fminimuml = { since = "2.35", test = "math_order" }
+fminmag = { since = "2.25", test = "math_order" }
+fminmagf = { since = "2.25", test = "math_order" }
+fminmagl = { since = "2.25", test = "math_order" }
+fmul = { since = "2.28", test = "math_narrow" }
+fmull = { since = "2.28", test = "math_narrow" }
+fromfp = { since = "2.25", test = "math_order" }
+fromfpf = { since = "2.25", test = "math_order" }
+fromfpl = { since = "2.25", test = "math_order" }
+fromfpx = { since = "2.25", test = "math_order" }
+fromfpxf = { since = "2.25", test = "math_order" }
+fromfpxl = { since = "2.25", test = "math_order" }
 fsconfig = { since = "2.36", test = "mount_api" }
 fsmount = { since = "2.36", test = "mount_api" }
 fsopen = { since = "2.36", test = "mount_api" }
 fspick = { since = "2.36", test = "mount_api" }
+fsqrt = { since = "2.35", test = "math_narrow" }
+fsqrtl = { since = "2.35", test = "math_narrow" }
+fsub = { since = "2.28", test = "math_narrow" }
+fsubl = { since = "2.28", test = "math_narrow" }
 fts_children = { since = "2.17", test = "fts" }
 fts_close = { since = "2.17", test = "fts" }
 fts_open = { since = "2.17", test = "fts", limits = "never changes the working directory, as if FTS_NOCHDIR were given" }
@@ -235,6 +356,9 @@ getcontext = { since = "2.17", test = "ucontext" }
 getcpu = { since = "2.29", test = "syscalls" }
 getdirentries = { since = "2.17", test = "syscalls" }
 getgrent_r = { since = "2.17", test = "databases_r" }
+getpayload = { since = "2.25", test = "math_order" }
+getpayloadf = { since = "2.25", test = "math_order" }
+getpayloadl = { since = "2.25", test = "math_order" }
 getprotobyname_r = { since = "2.17", test = "databases_r" }
 getprotobynumber_r = { since = "2.17", test = "databases_r" }
 getprotoent_r = { since = "2.17", test = "databases_r" }
@@ -259,8 +383,20 @@ isinfl = { since = "2.17", test = "math_classify" }
 isnan = { since = "2.17", test = "math_classify" }
 isnanf = { since = "2.17", test = "math_classify" }
 isnanl = { since = "2.17", test = "math_classify" }
+j0l = { since = "2.17", test = "math_long_double" }
+j1l = { since = "2.17", test = "math_long_double" }
+jnl = { since = "2.17", test = "math_long_double" }
 jrand48_r = { since = "2.17", test = "random_r" }
 lcong48_r = { since = "2.17", test = "random_r" }
+llogb = { since = "2.25", test = "math_order" }
+llogbf = { since = "2.25", test = "math_order" }
+llogbl = { since = "2.25", test = "math_order" }
+log10p1 = { since = "2.40", test = "math_c23" }
+log10p1f = { since = "2.40", test = "math_c23" }
+log10p1l = { since = "2.40", test = "math_c23" }
+log2p1 = { since = "2.40", test = "math_c23" }
+log2p1f = { since = "2.40", test = "math_c23" }
+log2p1l = { since = "2.40", test = "math_c23" }
 lrand48_r = { since = "2.17", test = "random_r" }
 makecontext = { since = "2.17", test = "ucontext" }
 mallinfo = { since = "2.17", test = "mallinfo", limits = "only arena is filled in, from the size of the data segment" }
@@ -275,6 +411,12 @@ mrand48_r = { since = "2.17", test = "random_r" }
 mseal = { since = "2.43", test = "glibc_2_44" }
 mtrace = { since = "2.17", test = "misc_system", limits = "writes no trace, as glibc does when MALLOC_TRACE is unset" }
 muntrace = { since = "2.17", test = "misc_system", limits = "as mtrace" }
+nextdown = { since = "2.24", test = "math_order" }
+nextdownf = { since = "2.24", test = "math_order" }
+nextdownl = { since = "2.24", test = "math_order" }
+nextup = { since = "2.24", test = "math_order" }
+nextupf = { since = "2.24", test = "math_order" }
+nextupl = { since = "2.24", test = "math_order" }
 nrand48_r = { since = "2.17", test = "random_r" }
 obstack_alloc_failed_handler = { since = "2.17", test = "obstack" }
 obstack_exit_failure = { since = "2.17", test = "obstack" }
@@ -294,6 +436,14 @@ pidfd_spawnp = { since = "2.39", test = "pidfd_spawn" }
 pkey_alloc = { since = "2.27", test = "syscalls" }
 pkey_free = { since = "2.27", test = "syscalls" }
 pkey_mprotect = { since = "2.27", test = "syscalls" }
+pown = { since = "2.42", test = "math_powers" }
+pownf = { since = "2.42", test = "math_powers" }
+pownl = { since = "2.42", test = "math_powers" }
+powr = { since = "2.42", test = "math_powers" }
+powrf = { since = "2.42", test = "math_powers" }
+powrl = { since = "2.42", test = "math_powers" }
+printf_size = { since = "2.17", test = "number_format" }
+printf_size_info = { since = "2.17", test = "number_format" }
 process_madvise = { since = "2.36", test = "syscalls" }
 process_mrelease = { since = "2.36", test = "syscalls" }
 pthread_clockjoin_np = { since = "2.31", test = "cond_clock" }
@@ -305,6 +455,11 @@ pthread_rwlock_clockwrlock = { since = "2.30", test = "cond_clock" }
 pthread_rwlockattr_getkind_np = { since = "2.17", test = "pthread_ext" }
 pthread_rwlockattr_setkind_np = { since = "2.17", test = "pthread_ext", limits = "writer preference fails with ENOTSUP" }
 pvalloc = { since = "2.17", test = "mallinfo" }
+qecvt = { since = "2.17", test = "number_format" }
+qecvt_r = { since = "2.17", test = "number_format" }
+qfcvt = { since = "2.17", test = "number_format" }
+qfcvt_r = { since = "2.17", test = "number_format" }
+qgcvt = { since = "2.17", test = "number_format" }
 random_r = { since = "2.17", test = "random_r" }
 rawmemchr = { since = "2.17", test = "misc_strings" }
 re_comp = { since = "2.17", test = "regex_gnu" }
@@ -326,15 +481,35 @@ res_nquery = { since = "2.34", test = "resolver" }
 res_nquerydomain = { since = "2.34", test = "resolver" }
 res_nsearch = { since = "2.34", test = "resolver" }
 res_nsend = { since = "2.34", test = "resolver" }
+rootn = { since = "2.42", test = "math_powers" }
+rootnf = { since = "2.42", test = "math_powers" }
+rootnl = { since = "2.42", test = "math_powers" }
+roundeven = { since = "2.25", test = "math_order" }
+roundevenf = { since = "2.25", test = "math_order" }
+roundevenl = { since = "2.25", test = "math_order" }
 rpmatch = { since = "2.17", test = "misc_strings" }
+rsqrt = { since = "2.42", test = "math_powers" }
+rsqrtf = { since = "2.42", test = "math_powers" }
+rsqrtl = { since = "2.42", test = "math_powers" }
+scalbl = { since = "2.17", test = "math_long_double" }
 sched_getattr = { since = "2.41", test = "sched" }
 sched_setattr = { since = "2.41", test = "sched" }
 seed48_r = { since = "2.17", test = "random_r" }
 sem_clockwait = { since = "2.30", test = "cond_clock" }
 setcontext = { since = "2.17", test = "ucontext" }
+setpayload = { since = "2.25", test = "math_order" }
+setpayloadf = { since = "2.25", test = "math_order" }
+setpayloadl = { since = "2.25", test = "math_order" }
+setpayloadsig = { since = "2.25", test = "math_order" }
+setpayloadsigf = { since = "2.25", test = "math_order" }
+setpayloadsigl = { since = "2.25", test = "math_order" }
 setstate_r = { since = "2.17", test = "random_r" }
 sigabbrev_np = { since = "2.32", test = "error_names" }
 sigdescr_np = { since = "2.32", test = "error_names" }
+significandl = { since = "2.17", test = "math_long_double" }
+sinpi = { since = "2.41", test = "math_c23" }
+sinpif = { since = "2.41", test = "math_c23" }
+sinpil = { since = "2.41", test = "math_c23" }
 srand48_r = { since = "2.17", test = "random_r" }
 srandom_r = { since = "2.17", test = "random_r" }
 stdc_bit_ceil_uc = { since = "2.39", test = "stdbit" }
@@ -409,28 +584,60 @@ stdc_trailing_zeros_ull = { since = "2.39", test = "stdbit" }
 stdc_trailing_zeros_us = { since = "2.39", test = "stdbit" }
 strerrordesc_np = { since = "2.32", test = "error_names" }
 strerrorname_np = { since = "2.32", test = "error_names" }
+strfromd = { since = "2.25", test = "number_format" }
+strfromf = { since = "2.25", test = "number_format" }
+strfroml = { since = "2.25", test = "number_format" }
 strfry = { since = "2.17", test = "misc_strings" }
 swapcontext = { since = "2.17", test = "ucontext" }
+tanpi = { since = "2.41", test = "math_c23" }
+tanpif = { since = "2.41", test = "math_c23" }
+tanpil = { since = "2.41", test = "math_c23" }
 tmpnam_r = { since = "2.17", test = "misc_system" }
+totalorder = { since = "2.25", test = "math_order" }
+totalorderf = { since = "2.25", test = "math_order" }
+totalorderl = { since = "2.25", test = "math_order" }
+totalordermag = { since = "2.25", test = "math_order" }
+totalordermagf = { since = "2.25", test = "math_order" }
+totalordermagl = { since = "2.25", test = "math_order" }
 twalk_r = { since = "2.30", test = "twalk_r" }
 uabs = { since = "2.42", test = "glibc_2_44" }
+ufromfp = { since = "2.25", test = "math_order" }
+ufromfpf = { since = "2.25", test = "math_order" }
+ufromfpl = { since = "2.25", test = "math_order" }
+ufromfpx = { since = "2.25", test = "math_order" }
+ufromfpxf = { since = "2.25", test = "math_order" }
+ufromfpxl = { since = "2.25", test = "math_order" }
 ulabs = { since = "2.42", test = "glibc_2_44" }
 ullabs = { since = "2.42", test = "glibc_2_44" }
 umaxabs = { since = "2.43", test = "glibc_2_44" }
 wcslcat = { since = "2.38", test = "misc_strings" }
 wcslcpy = { since = "2.38", test = "misc_strings" }
 wmempcpy = { since = "2.17", test = "misc_strings" }
+y0l = { since = "2.17", test = "math_long_double" }
+y1l = { since = "2.17", test = "math_long_double" }
+ynl = { since = "2.17", test = "math_long_double" }
 
 [override]
 __duplocale = { since = "2.17", test = "locale_object", why = "musl exports the name; as duplocale" }
 __freelocale = { since = "2.17", test = "locale_object", why = "musl exports the name; as freelocale" }
-__newlocale = { since = "2.17", test = "locale_object", why = "musl exports the name; as newlocale" }
 __libc_start_main = { since = "2.17", test = "start_main", why = "first code to run: default thread stack size, and removes our LD_PRELOAD entry from the environment" }
+__newlocale = { since = "2.17", test = "locale_object", why = "musl exports the name; as newlocale" }
+acoshl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
+asinhl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
 asprintf = { since = "2.17", test = "printf_plain", why = "lets conversions from register_printf_specifier take part; plain musl until one is registered" }
+atanhl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
+coshl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
 dlopen = { since = "2.17", test = "dl_lookup", why = "glibc library names such as libm.so.6 resolve to what is already loaded" }
 dprintf = { since = "2.17", test = "printf_plain", why = "lets conversions from register_printf_specifier take part; plain musl until one is registered" }
 duplocale = { since = "2.17", test = "locale_object", why = "as newlocale" }
+ecvt = { since = "2.17", test = "number_format", why = "musl stops at 15 digits, glibc at 17" }
+erfcl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
+erfl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
 exit = { since = "2.17", test = "start_main", why = "makes the exit status available to on_exit handlers" }
+exp10l = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
+expl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
+expm1l = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
+fcvt = { since = "2.17", test = "number_format", why = "musl stops at 15 digits, glibc at 17" }
 fprintf = { since = "2.17", test = "printf_plain", why = "lets conversions from register_printf_specifier take part; plain musl until one is registered" }
 freelocale = { since = "2.17", test = "locale_object", why = "as newlocale" }
 ftw = { since = "2.17", test = "ftw", why = "the type flags have other values" }
@@ -439,8 +646,15 @@ glob = { since = "2.17", test = "glob_flags", why = "adds GLOB_BRACE, GLOB_NOMAG
 iconv = { since = "2.17", test = "iconv_translit", why = "characters the target lacks: EILSEQ, //TRANSLIT and //IGNORE instead of an asterisk", limits = "//TRANSLIT knows Latin ligatures, quotes, dashes and a few signs; others become ?" }
 iconv_close = { since = "2.17", test = "iconv_translit", why = "belongs to iconv_open" }
 iconv_open = { since = "2.17", test = "iconv_translit", why = "accepts //TRANSLIT and //IGNORE" }
+lgammal = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
+lgammal_r = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
+log10l = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
+log1pl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
+log2l = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
+logl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
 newlocale = { since = "2.17", test = "locale_object", why = "programs read character tables straight from the object" }
 nftw = { since = "2.17", test = "ftw", why = "the type flags have other values" }
+powl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
 printf = { since = "2.17", test = "printf_plain", why = "lets conversions from register_printf_specifier take part; plain musl until one is registered" }
 pthread_exit = { since = "2.17", test = "thread_cancel", why = "runs cleanup handlers that C++ and -fexceptions code registers through the unwinder" }
 pthread_mutex_lock = { since = "2.17", test = "mutex_static", why = "honours the type that glibc's static recursive and error-checking initialisers store" }
@@ -453,9 +667,12 @@ sched_getparam = { since = "2.17", test = "sched", why = "musl's version always 
 sched_getscheduler = { since = "2.17", test = "sched", why = "musl's version always fails with ENOSYS" }
 sched_setparam = { since = "2.17", test = "sched", why = "musl's version always fails with ENOSYS" }
 sched_setscheduler = { since = "2.17", test = "sched", why = "musl's version always fails with ENOSYS" }
+sinhl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
 snprintf = { since = "2.17", test = "printf_plain", why = "lets conversions from register_printf_specifier take part; plain musl until one is registered" }
 sprintf = { since = "2.17", test = "printf_plain", why = "lets conversions from register_printf_specifier take part; plain musl until one is registered" }
 strerror_r = { since = "2.17", test = "strerror_r", why = "the GNU version returns the message, musl's returns an error number" }
+tanhl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
+tgammal = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
 vasprintf = { since = "2.17", test = "printf_plain", why = "lets conversions from register_printf_specifier take part; plain musl until one is registered" }
 vdprintf = { since = "2.17", test = "printf_plain", why = "lets conversions from register_printf_specifier take part; plain musl until one is registered" }
 vfprintf = { since = "2.17", test = "printf_plain", why = "lets conversions from register_printf_specifier take part; plain musl until one is registered" }
@@ -464,9 +681,6 @@ vsnprintf = { since = "2.17", test = "printf_plain", why = "lets conversions fro
 vsprintf = { since = "2.17", test = "printf_plain", why = "lets conversions from register_printf_specifier take part; plain musl until one is registered" }
 
 [forward]
-free_aligned_sized = { to = "free", since = "2.43", test = "glibc_2_44" }
-free_sized = { to = "free", since = "2.43", test = "glibc_2_44" }
-memset_explicit = { to = "memset", since = "2.43", test = "glibc_2_44" }
 _IO_fclose = { to = "fclose", since = "2.17", test = "stdio_aliases" }
 _IO_fdopen = { to = "fdopen", since = "2.17", test = "stdio_aliases" }
 _IO_feof = { to = "feof", since = "2.17", test = "stdio_aliases" }
@@ -521,6 +735,9 @@ __backtrace = { to = "backtrace", since = "2.17", test = "underscore_aliases" }
 __backtrace_symbols = { to = "backtrace_symbols", since = "2.17", test = "underscore_aliases" }
 __backtrace_symbols_fd = { to = "backtrace_symbols_fd", since = "2.17", test = "underscore_aliases" }
 __bzero = { to = "bzero", since = "2.17", test = "underscore_aliases" }
+__clog10 = { to = "clog10", since = "2.17", test = "math_c23" }
+__clog10f = { to = "clog10f", since = "2.17", test = "math_c23" }
+__clog10l = { to = "clog10l", since = "2.17", test = "math_c23" }
 __clone = { to = "clone", since = "2.17", test = "underscore_aliases" }
 __close = { to = "close", since = "2.17", test = "underscore_aliases" }
 __connect = { to = "connect", since = "2.17", test = "underscore_aliases" }
@@ -730,16 +947,21 @@ _getshort = { to = "ns_get16", since = "2.17", test = "old_names" }
 _obstack_free = { to = "obstack_free", since = "2.17", test = "obstack" }
 _tolower = { to = "tolower", since = "2.17", test = "old_names" }
 _toupper = { to = "toupper", since = "2.17", test = "old_names" }
-acosf128 = { to = "acosl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+acosf128 = { to = "acosl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 acosf32 = { to = "acosf", since = "2.27", test = "float_n" }
 acosf32x = { to = "acos", since = "2.27", test = "float_n" }
 acosf64 = { to = "acos", since = "2.27", test = "float_n" }
 acosf64x = { to = "acosl", since = "2.27", test = "float_n" }
-acoshf128 = { to = "acoshl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+acoshf128 = { to = "acoshl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 acoshf32 = { to = "acoshf", since = "2.27", test = "float_n" }
 acoshf32x = { to = "acosh", since = "2.27", test = "float_n" }
 acoshf64 = { to = "acosh", since = "2.27", test = "float_n" }
 acoshf64x = { to = "acoshl", since = "2.27", test = "float_n" }
+acospif128 = { to = "acospil", since = "2.41", test = "math_c23", rust = ["x86_64"] }
+acospif32 = { to = "acospif", since = "2.41", test = "math_c23" }
+acospif32x = { to = "acospi", since = "2.41", test = "math_c23" }
+acospif64 = { to = "acospi", since = "2.41", test = "math_c23" }
+acospif64x = { to = "acospil", since = "2.41", test = "math_c23" }
 aio_cancel64 = { to = "aio_cancel", since = "2.17", test = "lfs64" }
 aio_error64 = { to = "aio_error", since = "2.17", test = "lfs64" }
 aio_fsync64 = { to = "aio_fsync", since = "2.17", test = "lfs64" }
@@ -748,31 +970,46 @@ aio_return64 = { to = "aio_return", since = "2.17", test = "lfs64" }
 aio_suspend64 = { to = "aio_suspend", since = "2.17", test = "lfs64" }
 aio_write64 = { to = "aio_write", since = "2.17", test = "lfs64" }
 alphasort64 = { to = "alphasort", since = "2.17", test = "lfs64" }
-asinf128 = { to = "asinl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+asinf128 = { to = "asinl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 asinf32 = { to = "asinf", since = "2.27", test = "float_n" }
 asinf32x = { to = "asin", since = "2.27", test = "float_n" }
 asinf64 = { to = "asin", since = "2.27", test = "float_n" }
 asinf64x = { to = "asinl", since = "2.27", test = "float_n" }
-asinhf128 = { to = "asinhl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+asinhf128 = { to = "asinhl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 asinhf32 = { to = "asinhf", since = "2.27", test = "float_n" }
 asinhf32x = { to = "asinh", since = "2.27", test = "float_n" }
 asinhf64 = { to = "asinh", since = "2.27", test = "float_n" }
 asinhf64x = { to = "asinhl", since = "2.27", test = "float_n" }
-atan2f128 = { to = "atan2l", since = "2.27", test = "float_n", arch = ["aarch64"] }
+asinpif128 = { to = "asinpil", since = "2.41", test = "math_c23", rust = ["x86_64"] }
+asinpif32 = { to = "asinpif", since = "2.41", test = "math_c23" }
+asinpif32x = { to = "asinpi", since = "2.41", test = "math_c23" }
+asinpif64 = { to = "asinpi", since = "2.41", test = "math_c23" }
+asinpif64x = { to = "asinpil", since = "2.41", test = "math_c23" }
+atan2f128 = { to = "atan2l", since = "2.27", test = "float_n", rust = ["x86_64"] }
 atan2f32 = { to = "atan2f", since = "2.27", test = "float_n" }
 atan2f32x = { to = "atan2", since = "2.27", test = "float_n" }
 atan2f64 = { to = "atan2", since = "2.27", test = "float_n" }
 atan2f64x = { to = "atan2l", since = "2.27", test = "float_n" }
-atanf128 = { to = "atanl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+atan2pif128 = { to = "atan2pil", since = "2.41", test = "math_c23", rust = ["x86_64"] }
+atan2pif32 = { to = "atan2pif", since = "2.41", test = "math_c23" }
+atan2pif32x = { to = "atan2pi", since = "2.41", test = "math_c23" }
+atan2pif64 = { to = "atan2pi", since = "2.41", test = "math_c23" }
+atan2pif64x = { to = "atan2pil", since = "2.41", test = "math_c23" }
+atanf128 = { to = "atanl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 atanf32 = { to = "atanf", since = "2.27", test = "float_n" }
 atanf32x = { to = "atan", since = "2.27", test = "float_n" }
 atanf64 = { to = "atan", since = "2.27", test = "float_n" }
 atanf64x = { to = "atanl", since = "2.27", test = "float_n" }
-atanhf128 = { to = "atanhl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+atanhf128 = { to = "atanhl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 atanhf32 = { to = "atanhf", since = "2.27", test = "float_n" }
 atanhf32x = { to = "atanh", since = "2.27", test = "float_n" }
 atanhf64 = { to = "atanh", since = "2.27", test = "float_n" }
 atanhf64x = { to = "atanhl", since = "2.27", test = "float_n" }
+atanpif128 = { to = "atanpil", since = "2.41", test = "math_c23", rust = ["x86_64"] }
+atanpif32 = { to = "atanpif", since = "2.41", test = "math_c23" }
+atanpif32x = { to = "atanpi", since = "2.41", test = "math_c23" }
+atanpif64 = { to = "atanpi", since = "2.41", test = "math_c23" }
+atanpif64x = { to = "atanpil", since = "2.41", test = "math_c23" }
 cabsf128 = { to = "cabsl", since = "2.27", test = "float_n", arch = ["aarch64"] }
 cabsf32 = { to = "cabsf", since = "2.27", test = "float_n" }
 cabsf32x = { to = "cabs", since = "2.27", test = "float_n" }
@@ -788,6 +1025,11 @@ cacoshf32 = { to = "cacoshf", since = "2.27", test = "float_n" }
 cacoshf32x = { to = "cacosh", since = "2.27", test = "float_n" }
 cacoshf64 = { to = "cacosh", since = "2.27", test = "float_n" }
 cacoshf64x = { to = "cacoshl", since = "2.27", test = "float_n" }
+canonicalizef128 = { to = "canonicalizel", since = "2.27", test = "math_order", rust = ["x86_64"] }
+canonicalizef32 = { to = "canonicalizef", since = "2.27", test = "math_order" }
+canonicalizef32x = { to = "canonicalize", since = "2.27", test = "math_order" }
+canonicalizef64 = { to = "canonicalize", since = "2.27", test = "math_order" }
+canonicalizef64x = { to = "canonicalizel", since = "2.27", test = "math_order" }
 cargf128 = { to = "cargl", since = "2.27", test = "float_n", arch = ["aarch64"] }
 cargf32 = { to = "cargf", since = "2.27", test = "float_n" }
 cargf32x = { to = "carg", since = "2.27", test = "float_n" }
@@ -813,7 +1055,7 @@ catanhf32 = { to = "catanhf", since = "2.27", test = "float_n" }
 catanhf32x = { to = "catanh", since = "2.27", test = "float_n" }
 catanhf64 = { to = "catanh", since = "2.27", test = "float_n" }
 catanhf64x = { to = "catanhl", since = "2.27", test = "float_n" }
-cbrtf128 = { to = "cbrtl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+cbrtf128 = { to = "cbrtl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 cbrtf32 = { to = "cbrtf", since = "2.27", test = "float_n" }
 cbrtf32x = { to = "cbrt", since = "2.27", test = "float_n" }
 cbrtf64 = { to = "cbrt", since = "2.27", test = "float_n" }
@@ -828,7 +1070,7 @@ ccoshf32 = { to = "ccoshf", since = "2.27", test = "float_n" }
 ccoshf32x = { to = "ccosh", since = "2.27", test = "float_n" }
 ccoshf64 = { to = "ccosh", since = "2.27", test = "float_n" }
 ccoshf64x = { to = "ccoshl", since = "2.27", test = "float_n" }
-ceilf128 = { to = "ceill", since = "2.27", test = "float_n", arch = ["aarch64"] }
+ceilf128 = { to = "ceill", since = "2.27", test = "float_n", rust = ["x86_64"] }
 ceilf32 = { to = "ceilf", since = "2.27", test = "float_n" }
 ceilf32x = { to = "ceil", since = "2.27", test = "float_n" }
 ceilf64 = { to = "ceil", since = "2.27", test = "float_n" }
@@ -843,31 +1085,46 @@ cimagf32 = { to = "cimagf", since = "2.27", test = "float_n" }
 cimagf32x = { to = "cimag", since = "2.27", test = "float_n" }
 cimagf64 = { to = "cimag", since = "2.27", test = "float_n" }
 cimagf64x = { to = "cimagl", since = "2.27", test = "float_n" }
+clog10f128 = { to = "clog10l", since = "2.27", test = "math_c23", rust = ["x86_64"] }
+clog10f32 = { to = "clog10f", since = "2.27", test = "math_c23" }
+clog10f32x = { to = "clog10", since = "2.27", test = "math_c23" }
+clog10f64 = { to = "clog10", since = "2.27", test = "math_c23" }
+clog10f64x = { to = "clog10l", since = "2.27", test = "math_c23" }
 clogf128 = { to = "clogl", since = "2.27", test = "float_n", arch = ["aarch64"] }
 clogf32 = { to = "clogf", since = "2.27", test = "float_n" }
 clogf32x = { to = "clog", since = "2.27", test = "float_n" }
 clogf64 = { to = "clog", since = "2.27", test = "float_n" }
 clogf64x = { to = "clogl", since = "2.27", test = "float_n" }
+compoundnf128 = { to = "compoundnl", since = "2.42", test = "math_powers", rust = ["x86_64"] }
+compoundnf32 = { to = "compoundnf", since = "2.42", test = "math_powers" }
+compoundnf32x = { to = "compoundn", since = "2.42", test = "math_powers" }
+compoundnf64 = { to = "compoundn", since = "2.42", test = "math_powers" }
+compoundnf64x = { to = "compoundnl", since = "2.42", test = "math_powers" }
 conjf128 = { to = "conjl", since = "2.27", test = "float_n", arch = ["aarch64"] }
 conjf32 = { to = "conjf", since = "2.27", test = "float_n" }
 conjf32x = { to = "conj", since = "2.27", test = "float_n" }
 conjf64 = { to = "conj", since = "2.27", test = "float_n" }
 conjf64x = { to = "conjl", since = "2.27", test = "float_n" }
-copysignf128 = { to = "copysignl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+copysignf128 = { to = "copysignl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 copysignf32 = { to = "copysignf", since = "2.27", test = "float_n" }
 copysignf32x = { to = "copysign", since = "2.27", test = "float_n" }
 copysignf64 = { to = "copysign", since = "2.27", test = "float_n" }
 copysignf64x = { to = "copysignl", since = "2.27", test = "float_n" }
-cosf128 = { to = "cosl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+cosf128 = { to = "cosl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 cosf32 = { to = "cosf", since = "2.27", test = "float_n" }
 cosf32x = { to = "cos", since = "2.27", test = "float_n" }
 cosf64 = { to = "cos", since = "2.27", test = "float_n" }
 cosf64x = { to = "cosl", since = "2.27", test = "float_n" }
-coshf128 = { to = "coshl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+coshf128 = { to = "coshl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 coshf32 = { to = "coshf", since = "2.27", test = "float_n" }
 coshf32x = { to = "cosh", since = "2.27", test = "float_n" }
 coshf64 = { to = "cosh", since = "2.27", test = "float_n" }
 coshf64x = { to = "coshl", since = "2.27", test = "float_n" }
+cospif128 = { to = "cospil", since = "2.41", test = "math_c23", rust = ["x86_64"] }
+cospif32 = { to = "cospif", since = "2.41", test = "math_c23" }
+cospif32x = { to = "cospi", since = "2.41", test = "math_c23" }
+cospif64 = { to = "cospi", since = "2.41", test = "math_c23" }
+cospif64x = { to = "cospil", since = "2.41", test = "math_c23" }
 cpowf128 = { to = "cpowl", since = "2.27", test = "float_n", arch = ["aarch64"] }
 cpowf32 = { to = "cpowf", since = "2.27", test = "float_n" }
 cpowf32x = { to = "cpow", since = "2.27", test = "float_n" }
@@ -910,81 +1167,202 @@ ctanhf32x = { to = "ctanh", since = "2.27", test = "float_n" }
 ctanhf64 = { to = "ctanh", since = "2.27", test = "float_n" }
 ctanhf64x = { to = "ctanhl", since = "2.27", test = "float_n" }
 dlvsym = { to = "dlsym", since = "2.17", test = "dlvsym", limits = "the version is ignored: musl has one version of every function" }
-erfcf128 = { to = "erfcl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+dreml = { to = "remainderl", since = "2.17", test = "math_long_double" }
+erfcf128 = { to = "erfcl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 erfcf32 = { to = "erfcf", since = "2.27", test = "float_n" }
 erfcf32x = { to = "erfc", since = "2.27", test = "float_n" }
 erfcf64 = { to = "erfc", since = "2.27", test = "float_n" }
 erfcf64x = { to = "erfcl", since = "2.27", test = "float_n" }
-erff128 = { to = "erfl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+erff128 = { to = "erfl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 erff32 = { to = "erff", since = "2.27", test = "float_n" }
 erff32x = { to = "erf", since = "2.27", test = "float_n" }
 erff64 = { to = "erf", since = "2.27", test = "float_n" }
 erff64x = { to = "erfl", since = "2.27", test = "float_n" }
-exp10f128 = { to = "exp10l", since = "2.27", test = "float_n", arch = ["aarch64"] }
+exp10f128 = { to = "exp10l", since = "2.27", test = "float_n", rust = ["x86_64"] }
 exp10f32 = { to = "exp10f", since = "2.27", test = "float_n" }
 exp10f32x = { to = "exp10", since = "2.27", test = "float_n" }
 exp10f64 = { to = "exp10", since = "2.27", test = "float_n" }
 exp10f64x = { to = "exp10l", since = "2.27", test = "float_n" }
-exp2f128 = { to = "exp2l", since = "2.27", test = "float_n", arch = ["aarch64"] }
+exp10m1f128 = { to = "exp10m1l", since = "2.40", test = "math_c23", rust = ["x86_64"] }
+exp10m1f32 = { to = "exp10m1f", since = "2.40", test = "math_c23" }
+exp10m1f32x = { to = "exp10m1", since = "2.40", test = "math_c23" }
+exp10m1f64 = { to = "exp10m1", since = "2.40", test = "math_c23" }
+exp10m1f64x = { to = "exp10m1l", since = "2.40", test = "math_c23" }
+exp2f128 = { to = "exp2l", since = "2.27", test = "float_n", rust = ["x86_64"] }
 exp2f32 = { to = "exp2f", since = "2.27", test = "float_n" }
 exp2f32x = { to = "exp2", since = "2.27", test = "float_n" }
 exp2f64 = { to = "exp2", since = "2.27", test = "float_n" }
 exp2f64x = { to = "exp2l", since = "2.27", test = "float_n" }
-expf128 = { to = "expl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+exp2m1f128 = { to = "exp2m1l", since = "2.40", test = "math_c23", rust = ["x86_64"] }
+exp2m1f32 = { to = "exp2m1f", since = "2.40", test = "math_c23" }
+exp2m1f32x = { to = "exp2m1", since = "2.40", test = "math_c23" }
+exp2m1f64 = { to = "exp2m1", since = "2.40", test = "math_c23" }
+exp2m1f64x = { to = "exp2m1l", since = "2.40", test = "math_c23" }
+expf128 = { to = "expl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 expf32 = { to = "expf", since = "2.27", test = "float_n" }
 expf32x = { to = "exp", since = "2.27", test = "float_n" }
 expf64 = { to = "exp", since = "2.27", test = "float_n" }
 expf64x = { to = "expl", since = "2.27", test = "float_n" }
-expm1f128 = { to = "expm1l", since = "2.27", test = "float_n", arch = ["aarch64"] }
+expm1f128 = { to = "expm1l", since = "2.27", test = "float_n", rust = ["x86_64"] }
 expm1f32 = { to = "expm1f", since = "2.27", test = "float_n" }
 expm1f32x = { to = "expm1", since = "2.27", test = "float_n" }
 expm1f64 = { to = "expm1", since = "2.27", test = "float_n" }
 expm1f64x = { to = "expm1l", since = "2.27", test = "float_n" }
-fabsf128 = { to = "fabsl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+f32addf128 = { to = "faddl", since = "2.28", test = "math_narrow", rust = ["x86_64"] }
+f32addf32x = { to = "fadd", since = "2.28", test = "math_narrow" }
+f32addf64 = { to = "fadd", since = "2.28", test = "math_narrow" }
+f32addf64x = { to = "faddl", since = "2.28", test = "math_narrow" }
+f32divf128 = { to = "fdivl", since = "2.28", test = "math_narrow", rust = ["x86_64"] }
+f32divf32x = { to = "fdiv", since = "2.28", test = "math_narrow" }
+f32divf64 = { to = "fdiv", since = "2.28", test = "math_narrow" }
+f32divf64x = { to = "fdivl", since = "2.28", test = "math_narrow" }
+f32fmaf128 = { to = "ffmal", since = "2.35", test = "math_narrow", rust = ["x86_64"] }
+f32fmaf32x = { to = "ffma", since = "2.35", test = "math_narrow" }
+f32fmaf64 = { to = "ffma", since = "2.35", test = "math_narrow" }
+f32fmaf64x = { to = "ffmal", since = "2.35", test = "math_narrow" }
+f32mulf128 = { to = "fmull", since = "2.28", test = "math_narrow", rust = ["x86_64"] }
+f32mulf32x = { to = "fmul", since = "2.28", test = "math_narrow" }
+f32mulf64 = { to = "fmul", since = "2.28", test = "math_narrow" }
+f32mulf64x = { to = "fmull", since = "2.28", test = "math_narrow" }
+f32sqrtf128 = { to = "fsqrtl", since = "2.35", test = "math_narrow", rust = ["x86_64"] }
+f32sqrtf32x = { to = "fsqrt", since = "2.35", test = "math_narrow" }
+f32sqrtf64 = { to = "fsqrt", since = "2.35", test = "math_narrow" }
+f32sqrtf64x = { to = "fsqrtl", since = "2.35", test = "math_narrow" }
+f32subf128 = { to = "fsubl", since = "2.28", test = "math_narrow", rust = ["x86_64"] }
+f32subf32x = { to = "fsub", since = "2.28", test = "math_narrow" }
+f32subf64 = { to = "fsub", since = "2.28", test = "math_narrow" }
+f32subf64x = { to = "fsubl", since = "2.28", test = "math_narrow" }
+f32xaddf128 = { to = "daddl", since = "2.28", test = "math_narrow", rust = ["x86_64"] }
+f32xaddf64x = { to = "daddl", since = "2.28", test = "math_narrow" }
+f32xdivf128 = { to = "ddivl", since = "2.28", test = "math_narrow", rust = ["x86_64"] }
+f32xdivf64x = { to = "ddivl", since = "2.28", test = "math_narrow" }
+f32xfmaf128 = { to = "dfmal", since = "2.35", test = "math_narrow", rust = ["x86_64"] }
+f32xfmaf64x = { to = "dfmal", since = "2.35", test = "math_narrow" }
+f32xmulf128 = { to = "dmull", since = "2.28", test = "math_narrow", rust = ["x86_64"] }
+f32xmulf64x = { to = "dmull", since = "2.28", test = "math_narrow" }
+f32xsqrtf128 = { to = "dsqrtl", since = "2.35", test = "math_narrow", rust = ["x86_64"] }
+f32xsqrtf64x = { to = "dsqrtl", since = "2.35", test = "math_narrow" }
+f32xsubf128 = { to = "dsubl", since = "2.28", test = "math_narrow", rust = ["x86_64"] }
+f32xsubf64x = { to = "dsubl", since = "2.28", test = "math_narrow" }
+f64addf128 = { to = "daddl", since = "2.28", test = "math_narrow", rust = ["x86_64"] }
+f64addf64x = { to = "daddl", since = "2.28", test = "math_narrow" }
+f64divf128 = { to = "ddivl", since = "2.28", test = "math_narrow", rust = ["x86_64"] }
+f64divf64x = { to = "ddivl", since = "2.28", test = "math_narrow" }
+f64fmaf128 = { to = "dfmal", since = "2.35", test = "math_narrow", rust = ["x86_64"] }
+f64fmaf64x = { to = "dfmal", since = "2.35", test = "math_narrow" }
+f64mulf128 = { to = "dmull", since = "2.28", test = "math_narrow", rust = ["x86_64"] }
+f64mulf64x = { to = "dmull", since = "2.28", test = "math_narrow" }
+f64sqrtf128 = { to = "dsqrtl", since = "2.35", test = "math_narrow", rust = ["x86_64"] }
+f64sqrtf64x = { to = "dsqrtl", since = "2.35", test = "math_narrow" }
+f64subf128 = { to = "dsubl", since = "2.28", test = "math_narrow", rust = ["x86_64"] }
+f64subf64x = { to = "dsubl", since = "2.28", test = "math_narrow" }
+fabsf128 = { to = "fabsl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 fabsf32 = { to = "fabsf", since = "2.27", test = "float_n" }
 fabsf32x = { to = "fabs", since = "2.27", test = "float_n" }
 fabsf64 = { to = "fabs", since = "2.27", test = "float_n" }
 fabsf64x = { to = "fabsl", since = "2.27", test = "float_n" }
 fallocate64 = { to = "fallocate", since = "2.17", test = "lfs64" }
 fcntl64 = { to = "fcntl", since = "2.28", test = "lfs64" }
-fdimf128 = { to = "fdiml", since = "2.27", test = "float_n", arch = ["aarch64"] }
+fdimf128 = { to = "fdiml", since = "2.27", test = "float_n", rust = ["x86_64"] }
 fdimf32 = { to = "fdimf", since = "2.27", test = "float_n" }
 fdimf32x = { to = "fdim", since = "2.27", test = "float_n" }
 fdimf64 = { to = "fdim", since = "2.27", test = "float_n" }
 fdimf64x = { to = "fdiml", since = "2.27", test = "float_n" }
 fgetpos64 = { to = "fgetpos", since = "2.17", test = "lfs64" }
-floorf128 = { to = "floorl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+floorf128 = { to = "floorl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 floorf32 = { to = "floorf", since = "2.27", test = "float_n" }
 floorf32x = { to = "floor", since = "2.27", test = "float_n" }
 floorf64 = { to = "floor", since = "2.27", test = "float_n" }
 floorf64x = { to = "floorl", since = "2.27", test = "float_n" }
-fmaf128 = { to = "fmal", since = "2.27", test = "float_n", arch = ["aarch64"] }
+fmaf128 = { to = "fmal", since = "2.27", test = "float_n", rust = ["x86_64"] }
 fmaf32 = { to = "fmaf", since = "2.27", test = "float_n" }
 fmaf32x = { to = "fma", since = "2.27", test = "float_n" }
 fmaf64 = { to = "fma", since = "2.27", test = "float_n" }
 fmaf64x = { to = "fmal", since = "2.27", test = "float_n" }
-fmaxf128 = { to = "fmaxl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+fmaxf128 = { to = "fmaxl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 fmaxf32 = { to = "fmaxf", since = "2.27", test = "float_n" }
 fmaxf32x = { to = "fmax", since = "2.27", test = "float_n" }
 fmaxf64 = { to = "fmax", since = "2.27", test = "float_n" }
 fmaxf64x = { to = "fmaxl", since = "2.27", test = "float_n" }
-fminf128 = { to = "fminl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+fmaximum_mag_numf128 = { to = "fmaximum_mag_numl", since = "2.35", test = "math_order", rust = ["x86_64"] }
+fmaximum_mag_numf32 = { to = "fmaximum_mag_numf", since = "2.35", test = "math_order" }
+fmaximum_mag_numf32x = { to = "fmaximum_mag_num", since = "2.35", test = "math_order" }
+fmaximum_mag_numf64 = { to = "fmaximum_mag_num", since = "2.35", test = "math_order" }
+fmaximum_mag_numf64x = { to = "fmaximum_mag_numl", since = "2.35", test = "math_order" }
+fmaximum_magf128 = { to = "fmaximum_magl", since = "2.35", test = "math_order", rust = ["x86_64"] }
+fmaximum_magf32 = { to = "fmaximum_magf", since = "2.35", test = "math_order" }
+fmaximum_magf32x = { to = "fmaximum_mag", since = "2.35", test = "math_order" }
+fmaximum_magf64 = { to = "fmaximum_mag", since = "2.35", test = "math_order" }
+fmaximum_magf64x = { to = "fmaximum_magl", since = "2.35", test = "math_order" }
+fmaximum_numf128 = { to = "fmaximum_numl", since = "2.35", test = "math_order", rust = ["x86_64"] }
+fmaximum_numf32 = { to = "fmaximum_numf", since = "2.35", test = "math_order" }
+fmaximum_numf32x = { to = "fmaximum_num", since = "2.35", test = "math_order" }
+fmaximum_numf64 = { to = "fmaximum_num", since = "2.35", test = "math_order" }
+fmaximum_numf64x = { to = "fmaximum_numl", since = "2.35", test = "math_order" }
+fmaximumf128 = { to = "fmaximuml", since = "2.35", test = "math_order", rust = ["x86_64"] }
+fmaximumf32 = { to = "fmaximumf", since = "2.35", test = "math_order" }
+fmaximumf32x = { to = "fmaximum", since = "2.35", test = "math_order" }
+fmaximumf64 = { to = "fmaximum", since = "2.35", test = "math_order" }
+fmaximumf64x = { to = "fmaximuml", since = "2.35", test = "math_order" }
+fmaxmagf128 = { to = "fmaxmagl", since = "2.27", test = "math_order", rust = ["x86_64"] }
+fmaxmagf32 = { to = "fmaxmagf", since = "2.27", test = "math_order" }
+fmaxmagf32x = { to = "fmaxmag", since = "2.27", test = "math_order" }
+fmaxmagf64 = { to = "fmaxmag", since = "2.27", test = "math_order" }
+fmaxmagf64x = { to = "fmaxmagl", since = "2.27", test = "math_order" }
+fminf128 = { to = "fminl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 fminf32 = { to = "fminf", since = "2.27", test = "float_n" }
 fminf32x = { to = "fmin", since = "2.27", test = "float_n" }
 fminf64 = { to = "fmin", since = "2.27", test = "float_n" }
 fminf64x = { to = "fminl", since = "2.27", test = "float_n" }
-fmodf128 = { to = "fmodl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+fminimum_mag_numf128 = { to = "fminimum_mag_numl", since = "2.35", test = "math_order", rust = ["x86_64"] }
+fminimum_mag_numf32 = { to = "fminimum_mag_numf", since = "2.35", test = "math_order" }
+fminimum_mag_numf32x = { to = "fminimum_mag_num", since = "2.35", test = "math_order" }
+fminimum_mag_numf64 = { to = "fminimum_mag_num", since = "2.35", test = "math_order" }
+fminimum_mag_numf64x = { to = "fminimum_mag_numl", since = "2.35", test = "math_order" }
+fminimum_magf128 = { to = "fminimum_magl", since = "2.35", test = "math_order", rust = ["x86_64"] }
+fminimum_magf32 = { to = "fminimum_magf", since = "2.35", test = "math_order" }
+fminimum_magf32x = { to = "fminimum_mag", since = "2.35", test = "math_order" }
+fminimum_magf64 = { to = "fminimum_mag", since = "2.35", test = "math_order" }
+fminimum_magf64x = { to = "fminimum_magl", since = "2.35", test = "math_order" }
+fminimum_numf128 = { to = "fminimum_numl", since = "2.35", test = "math_order", rust = ["x86_64"] }
+fminimum_numf32 = { to = "fminimum_numf", since = "2.35", test = "math_order" }
+fminimum_numf32x = { to = "fminimum_num", since = "2.35", test = "math_order" }
+fminimum_numf64 = { to = "fminimum_num", since = "2.35", test = "math_order" }
+fminimum_numf64x = { to = "fminimum_numl", since = "2.35", test = "math_order" }
+fminimumf128 = { to = "fminimuml", since = "2.35", test = "math_order", rust = ["x86_64"] }
+fminimumf32 = { to = "fminimumf", since = "2.35", test = "math_order" }
+fminimumf32x = { to = "fminimum", since = "2.35", test = "math_order" }
+fminimumf64 = { to = "fminimum", since = "2.35", test = "math_order" }
+fminimumf64x = { to = "fminimuml", since = "2.35", test = "math_order" }
+fminmagf128 = { to = "fminmagl", since = "2.27", test = "math_order", rust = ["x86_64"] }
+fminmagf32 = { to = "fminmagf", since = "2.27", test = "math_order" }
+fminmagf32x = { to = "fminmag", since = "2.27", test = "math_order" }
+fminmagf64 = { to = "fminmag", since = "2.27", test = "math_order" }
+fminmagf64x = { to = "fminmagl", since = "2.27", test = "math_order" }
+fmodf128 = { to = "fmodl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 fmodf32 = { to = "fmodf", since = "2.27", test = "float_n" }
 fmodf32x = { to = "fmod", since = "2.27", test = "float_n" }
 fmodf64 = { to = "fmod", since = "2.27", test = "float_n" }
 fmodf64x = { to = "fmodl", since = "2.27", test = "float_n" }
 fopen64 = { to = "fopen", since = "2.17", test = "lfs64" }
+free_aligned_sized = { to = "free", since = "2.43", test = "glibc_2_44" }
+free_sized = { to = "free", since = "2.43", test = "glibc_2_44" }
 freopen64 = { to = "freopen", since = "2.17", test = "lfs64" }
-frexpf128 = { to = "frexpl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+frexpf128 = { to = "frexpl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 frexpf32 = { to = "frexpf", since = "2.27", test = "float_n" }
 frexpf32x = { to = "frexp", since = "2.27", test = "float_n" }
 frexpf64 = { to = "frexp", since = "2.27", test = "float_n" }
 frexpf64x = { to = "frexpl", since = "2.27", test = "float_n" }
+fromfpf128 = { to = "fromfpl", since = "2.27", test = "math_order", rust = ["x86_64"] }
+fromfpf32 = { to = "fromfpf", since = "2.27", test = "math_order" }
+fromfpf32x = { to = "fromfp", since = "2.27", test = "math_order" }
+fromfpf64 = { to = "fromfp", since = "2.27", test = "math_order" }
+fromfpf64x = { to = "fromfpl", since = "2.27", test = "math_order" }
+fromfpxf128 = { to = "fromfpxl", since = "2.27", test = "math_order", rust = ["x86_64"] }
+fromfpxf32 = { to = "fromfpxf", since = "2.27", test = "math_order" }
+fromfpxf32x = { to = "fromfpx", since = "2.27", test = "math_order" }
+fromfpxf64 = { to = "fromfpx", since = "2.27", test = "math_order" }
+fromfpxf64x = { to = "fromfpxl", since = "2.27", test = "math_order" }
 fseeko64 = { to = "fseeko", since = "2.17", test = "lfs64" }
 fsetpos64 = { to = "fsetpos", since = "2.17", test = "lfs64" }
 fstat64 = { to = "fstat", since = "2.33", test = "lfs64" }
@@ -1004,37 +1382,48 @@ gammaf = { to = "lgammaf", since = "2.17", test = "old_names" }
 gammal = { to = "lgammal", since = "2.17", test = "old_names" }
 getdents64 = { to = "getdents", since = "2.30", test = "lfs64" }
 getdirentries64 = { to = "getdirentries", since = "2.17", test = "lfs64" }
+getpayloadf128 = { to = "getpayloadl", since = "2.27", test = "math_order", rust = ["x86_64"] }
+getpayloadf32 = { to = "getpayloadf", since = "2.27", test = "math_order" }
+getpayloadf32x = { to = "getpayload", since = "2.27", test = "math_order" }
+getpayloadf64 = { to = "getpayload", since = "2.27", test = "math_order" }
+getpayloadf64x = { to = "getpayloadl", since = "2.27", test = "math_order" }
 getrlimit64 = { to = "getrlimit", since = "2.17", test = "lfs64" }
 glob64 = { to = "glob", since = "2.17", test = "lfs64" }
 globfree64 = { to = "globfree", since = "2.17", test = "lfs64" }
 gsignal = { to = "raise", since = "2.17", test = "old_names" }
-hypotf128 = { to = "hypotl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+hypotf128 = { to = "hypotl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 hypotf32 = { to = "hypotf", since = "2.27", test = "float_n" }
 hypotf32x = { to = "hypot", since = "2.27", test = "float_n" }
 hypotf64 = { to = "hypot", since = "2.27", test = "float_n" }
 hypotf64x = { to = "hypotl", since = "2.27", test = "float_n" }
-ilogbf128 = { to = "ilogbl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+ilogbf128 = { to = "ilogbl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 ilogbf32 = { to = "ilogbf", since = "2.27", test = "float_n" }
 ilogbf32x = { to = "ilogb", since = "2.27", test = "float_n" }
 ilogbf64 = { to = "ilogb", since = "2.27", test = "float_n" }
 ilogbf64x = { to = "ilogbl", since = "2.27", test = "float_n" }
 isctype = { to = "__isctype", since = "2.17", test = "old_names" }
+j0f128 = { to = "j0l", since = "2.27", test = "math_long_double", rust = ["x86_64"] }
 j0f32 = { to = "j0f", since = "2.27", test = "float_n" }
 j0f32x = { to = "j0", since = "2.27", test = "float_n" }
 j0f64 = { to = "j0", since = "2.27", test = "float_n" }
+j0f64x = { to = "j0l", since = "2.27", test = "math_long_double" }
+j1f128 = { to = "j1l", since = "2.27", test = "math_long_double", rust = ["x86_64"] }
 j1f32 = { to = "j1f", since = "2.27", test = "float_n" }
 j1f32x = { to = "j1", since = "2.27", test = "float_n" }
 j1f64 = { to = "j1", since = "2.27", test = "float_n" }
+j1f64x = { to = "j1l", since = "2.27", test = "math_long_double" }
+jnf128 = { to = "jnl", since = "2.27", test = "math_long_double", rust = ["x86_64"] }
 jnf32 = { to = "jnf", since = "2.27", test = "float_n" }
 jnf32x = { to = "jn", since = "2.27", test = "float_n" }
 jnf64 = { to = "jn", since = "2.27", test = "float_n" }
-ldexpf128 = { to = "ldexpl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+jnf64x = { to = "jnl", since = "2.27", test = "math_long_double" }
+ldexpf128 = { to = "ldexpl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 ldexpf32 = { to = "ldexpf", since = "2.27", test = "float_n" }
 ldexpf32x = { to = "ldexp", since = "2.27", test = "float_n" }
 ldexpf64 = { to = "ldexp", since = "2.27", test = "float_n" }
 ldexpf64x = { to = "ldexpl", since = "2.27", test = "float_n" }
-lgammaf128 = { to = "lgammal", since = "2.27", test = "float_n", arch = ["aarch64"] }
-lgammaf128_r = { to = "lgammal_r", since = "2.27", test = "float_n", arch = ["aarch64"] }
+lgammaf128 = { to = "lgammal", since = "2.27", test = "float_n", rust = ["x86_64"] }
+lgammaf128_r = { to = "lgammal_r", since = "2.27", test = "float_n", rust = ["x86_64"] }
 lgammaf32 = { to = "lgammaf", since = "2.27", test = "float_n" }
 lgammaf32_r = { to = "lgammaf_r", since = "2.27", test = "float_n" }
 lgammaf32x = { to = "lgamma", since = "2.27", test = "float_n" }
@@ -1044,88 +1433,132 @@ lgammaf64_r = { to = "lgamma_r", since = "2.27", test = "float_n" }
 lgammaf64x = { to = "lgammal", since = "2.27", test = "float_n" }
 lgammaf64x_r = { to = "lgammal_r", since = "2.27", test = "float_n" }
 lio_listio64 = { to = "lio_listio", since = "2.17", test = "lfs64" }
-llrintf128 = { to = "llrintl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+llogbf128 = { to = "llogbl", since = "2.27", test = "math_order", rust = ["x86_64"] }
+llogbf32 = { to = "llogbf", since = "2.27", test = "math_order" }
+llogbf32x = { to = "llogb", since = "2.27", test = "math_order" }
+llogbf64 = { to = "llogb", since = "2.27", test = "math_order" }
+llogbf64x = { to = "llogbl", since = "2.27", test = "math_order" }
+llrintf128 = { to = "llrintl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 llrintf32 = { to = "llrintf", since = "2.27", test = "float_n" }
 llrintf32x = { to = "llrint", since = "2.27", test = "float_n" }
 llrintf64 = { to = "llrint", since = "2.27", test = "float_n" }
 llrintf64x = { to = "llrintl", since = "2.27", test = "float_n" }
-llroundf128 = { to = "llroundl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+llroundf128 = { to = "llroundl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 llroundf32 = { to = "llroundf", since = "2.27", test = "float_n" }
 llroundf32x = { to = "llround", since = "2.27", test = "float_n" }
 llroundf64 = { to = "llround", since = "2.27", test = "float_n" }
 llroundf64x = { to = "llroundl", since = "2.27", test = "float_n" }
-log10f128 = { to = "log10l", since = "2.27", test = "float_n", arch = ["aarch64"] }
+log10f128 = { to = "log10l", since = "2.27", test = "float_n", rust = ["x86_64"] }
 log10f32 = { to = "log10f", since = "2.27", test = "float_n" }
 log10f32x = { to = "log10", since = "2.27", test = "float_n" }
 log10f64 = { to = "log10", since = "2.27", test = "float_n" }
 log10f64x = { to = "log10l", since = "2.27", test = "float_n" }
-log1pf128 = { to = "log1pl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+log10p1f128 = { to = "log10p1l", since = "2.40", test = "math_c23", rust = ["x86_64"] }
+log10p1f32 = { to = "log10p1f", since = "2.40", test = "math_c23" }
+log10p1f32x = { to = "log10p1", since = "2.40", test = "math_c23" }
+log10p1f64 = { to = "log10p1", since = "2.40", test = "math_c23" }
+log10p1f64x = { to = "log10p1l", since = "2.40", test = "math_c23" }
+log1pf128 = { to = "log1pl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 log1pf32 = { to = "log1pf", since = "2.27", test = "float_n" }
 log1pf32x = { to = "log1p", since = "2.27", test = "float_n" }
 log1pf64 = { to = "log1p", since = "2.27", test = "float_n" }
 log1pf64x = { to = "log1pl", since = "2.27", test = "float_n" }
-log2f128 = { to = "log2l", since = "2.27", test = "float_n", arch = ["aarch64"] }
+log2f128 = { to = "log2l", since = "2.27", test = "float_n", rust = ["x86_64"] }
 log2f32 = { to = "log2f", since = "2.27", test = "float_n" }
 log2f32x = { to = "log2", since = "2.27", test = "float_n" }
 log2f64 = { to = "log2", since = "2.27", test = "float_n" }
 log2f64x = { to = "log2l", since = "2.27", test = "float_n" }
-logbf128 = { to = "logbl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+log2p1f128 = { to = "log2p1l", since = "2.40", test = "math_c23", rust = ["x86_64"] }
+log2p1f32 = { to = "log2p1f", since = "2.40", test = "math_c23" }
+log2p1f32x = { to = "log2p1", since = "2.40", test = "math_c23" }
+log2p1f64 = { to = "log2p1", since = "2.40", test = "math_c23" }
+log2p1f64x = { to = "log2p1l", since = "2.40", test = "math_c23" }
+logbf128 = { to = "logbl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 logbf32 = { to = "logbf", since = "2.27", test = "float_n" }
 logbf32x = { to = "logb", since = "2.27", test = "float_n" }
 logbf64 = { to = "logb", since = "2.27", test = "float_n" }
 logbf64x = { to = "logbl", since = "2.27", test = "float_n" }
-logf128 = { to = "logl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+logf128 = { to = "logl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 logf32 = { to = "logf", since = "2.27", test = "float_n" }
 logf32x = { to = "log", since = "2.27", test = "float_n" }
 logf64 = { to = "log", since = "2.27", test = "float_n" }
 logf64x = { to = "logl", since = "2.27", test = "float_n" }
-lrintf128 = { to = "lrintl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+logp1 = { to = "log1p", since = "2.40", test = "math_c23" }
+logp1f = { to = "log1pf", since = "2.40", test = "math_c23" }
+logp1f128 = { to = "log1pf128", since = "2.40", test = "math_c23" }
+logp1f32 = { to = "log1pf", since = "2.40", test = "math_c23" }
+logp1f32x = { to = "log1p", since = "2.40", test = "math_c23" }
+logp1f64 = { to = "log1p", since = "2.40", test = "math_c23" }
+logp1f64x = { to = "log1pl", since = "2.40", test = "math_c23" }
+logp1l = { to = "log1pl", since = "2.40", test = "math_c23" }
+lrintf128 = { to = "lrintl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 lrintf32 = { to = "lrintf", since = "2.27", test = "float_n" }
 lrintf32x = { to = "lrint", since = "2.27", test = "float_n" }
 lrintf64 = { to = "lrint", since = "2.27", test = "float_n" }
 lrintf64x = { to = "lrintl", since = "2.27", test = "float_n" }
-lroundf128 = { to = "lroundl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+lroundf128 = { to = "lroundl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 lroundf32 = { to = "lroundf", since = "2.27", test = "float_n" }
 lroundf32x = { to = "lround", since = "2.27", test = "float_n" }
 lroundf64 = { to = "lround", since = "2.27", test = "float_n" }
 lroundf64x = { to = "lroundl", since = "2.27", test = "float_n" }
 lseek64 = { to = "lseek", since = "2.17", test = "lfs64" }
 lstat64 = { to = "lstat", since = "2.33", test = "lfs64" }
+memset_explicit = { to = "memset", since = "2.43", test = "glibc_2_44" }
 mkostemp64 = { to = "mkostemp", since = "2.17", test = "lfs64" }
 mkostemps64 = { to = "mkostemps", since = "2.17", test = "lfs64" }
 mkstemp64 = { to = "mkstemp", since = "2.17", test = "lfs64" }
 mkstemps64 = { to = "mkstemps", since = "2.17", test = "lfs64" }
 mmap64 = { to = "mmap", since = "2.17", test = "lfs64" }
-modff128 = { to = "modfl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+modff128 = { to = "modfl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 modff32 = { to = "modff", since = "2.27", test = "float_n" }
 modff32x = { to = "modf", since = "2.27", test = "float_n" }
 modff64 = { to = "modf", since = "2.27", test = "float_n" }
 modff64x = { to = "modfl", since = "2.27", test = "float_n" }
-nanf128 = { to = "nanl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+nanf128 = { to = "nanl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 nanf32 = { to = "nanf", since = "2.27", test = "float_n" }
 nanf32x = { to = "nan", since = "2.27", test = "float_n" }
 nanf64 = { to = "nan", since = "2.27", test = "float_n" }
 nanf64x = { to = "nanl", since = "2.27", test = "float_n" }
-nearbyintf128 = { to = "nearbyintl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+nearbyintf128 = { to = "nearbyintl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 nearbyintf32 = { to = "nearbyintf", since = "2.27", test = "float_n" }
 nearbyintf32x = { to = "nearbyint", since = "2.27", test = "float_n" }
 nearbyintf64 = { to = "nearbyint", since = "2.27", test = "float_n" }
 nearbyintf64x = { to = "nearbyintl", since = "2.27", test = "float_n" }
-nextafterf128 = { to = "nextafterl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+nextafterf128 = { to = "nextafterl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 nextafterf32 = { to = "nextafterf", since = "2.27", test = "float_n" }
 nextafterf32x = { to = "nextafter", since = "2.27", test = "float_n" }
 nextafterf64 = { to = "nextafter", since = "2.27", test = "float_n" }
 nextafterf64x = { to = "nextafterl", since = "2.27", test = "float_n" }
+nextdownf128 = { to = "nextdownl", since = "2.27", test = "math_order", rust = ["x86_64"] }
+nextdownf32 = { to = "nextdownf", since = "2.27", test = "math_order" }
+nextdownf32x = { to = "nextdown", since = "2.27", test = "math_order" }
+nextdownf64 = { to = "nextdown", since = "2.27", test = "math_order" }
+nextdownf64x = { to = "nextdownl", since = "2.27", test = "math_order" }
+nextupf128 = { to = "nextupl", since = "2.27", test = "math_order", rust = ["x86_64"] }
+nextupf32 = { to = "nextupf", since = "2.27", test = "math_order" }
+nextupf32x = { to = "nextup", since = "2.27", test = "math_order" }
+nextupf64 = { to = "nextup", since = "2.27", test = "math_order" }
+nextupf64x = { to = "nextupl", since = "2.27", test = "math_order" }
 nftw64 = { to = "nftw", since = "2.17", test = "lfs64" }
 open64 = { to = "open", since = "2.17", test = "lfs64" }
 openat64 = { to = "openat", since = "2.17", test = "lfs64" }
 posix_fadvise64 = { to = "posix_fadvise", since = "2.17", test = "lfs64" }
 posix_fallocate64 = { to = "posix_fallocate", since = "2.17", test = "lfs64" }
-powf128 = { to = "powl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+powf128 = { to = "powl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 powf32 = { to = "powf", since = "2.27", test = "float_n" }
 powf32x = { to = "pow", since = "2.27", test = "float_n" }
 powf64 = { to = "pow", since = "2.27", test = "float_n" }
 powf64x = { to = "powl", since = "2.27", test = "float_n" }
+pownf128 = { to = "pownl", since = "2.42", test = "math_powers", rust = ["x86_64"] }
+pownf32 = { to = "pownf", since = "2.42", test = "math_powers" }
+pownf32x = { to = "pown", since = "2.42", test = "math_powers" }
+pownf64 = { to = "pown", since = "2.42", test = "math_powers" }
+pownf64x = { to = "pownl", since = "2.42", test = "math_powers" }
+powrf128 = { to = "powrl", since = "2.42", test = "math_powers", rust = ["x86_64"] }
+powrf32 = { to = "powrf", since = "2.42", test = "math_powers" }
+powrf32x = { to = "powr", since = "2.42", test = "math_powers" }
+powrf64 = { to = "powr", since = "2.42", test = "math_powers" }
+powrf64x = { to = "powrl", since = "2.42", test = "math_powers" }
 pread64 = { to = "pread", since = "2.17", test = "lfs64" }
 preadv64 = { to = "preadv", since = "2.17", test = "lfs64" }
 preadv64v2 = { to = "preadv2", since = "2.26", test = "lfs64" }
@@ -1138,55 +1571,85 @@ pwritev64 = { to = "pwritev", since = "2.17", test = "lfs64" }
 pwritev64v2 = { to = "pwritev2", since = "2.26", test = "lfs64" }
 readdir64 = { to = "readdir", since = "2.17", test = "lfs64" }
 readdir64_r = { to = "readdir_r", since = "2.17", test = "lfs64" }
-remainderf128 = { to = "remainderl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+remainderf128 = { to = "remainderl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 remainderf32 = { to = "remainderf", since = "2.27", test = "float_n" }
 remainderf32x = { to = "remainder", since = "2.27", test = "float_n" }
 remainderf64 = { to = "remainder", since = "2.27", test = "float_n" }
 remainderf64x = { to = "remainderl", since = "2.27", test = "float_n" }
-remquof128 = { to = "remquol", since = "2.27", test = "float_n", arch = ["aarch64"] }
+remquof128 = { to = "remquol", since = "2.27", test = "float_n", rust = ["x86_64"] }
 remquof32 = { to = "remquof", since = "2.27", test = "float_n" }
 remquof32x = { to = "remquo", since = "2.27", test = "float_n" }
 remquof64 = { to = "remquo", since = "2.27", test = "float_n" }
 remquof64x = { to = "remquol", since = "2.27", test = "float_n" }
-rintf128 = { to = "rintl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+rintf128 = { to = "rintl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 rintf32 = { to = "rintf", since = "2.27", test = "float_n" }
 rintf32x = { to = "rint", since = "2.27", test = "float_n" }
 rintf64 = { to = "rint", since = "2.27", test = "float_n" }
 rintf64x = { to = "rintl", since = "2.27", test = "float_n" }
-roundf128 = { to = "roundl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+rootnf128 = { to = "rootnl", since = "2.42", test = "math_powers", rust = ["x86_64"] }
+rootnf32 = { to = "rootnf", since = "2.42", test = "math_powers" }
+rootnf32x = { to = "rootn", since = "2.42", test = "math_powers" }
+rootnf64 = { to = "rootn", since = "2.42", test = "math_powers" }
+rootnf64x = { to = "rootnl", since = "2.42", test = "math_powers" }
+roundevenf128 = { to = "roundevenl", since = "2.27", test = "math_order", rust = ["x86_64"] }
+roundevenf32 = { to = "roundevenf", since = "2.27", test = "math_order" }
+roundevenf32x = { to = "roundeven", since = "2.27", test = "math_order" }
+roundevenf64 = { to = "roundeven", since = "2.27", test = "math_order" }
+roundevenf64x = { to = "roundevenl", since = "2.27", test = "math_order" }
+roundf128 = { to = "roundl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 roundf32 = { to = "roundf", since = "2.27", test = "float_n" }
 roundf32x = { to = "round", since = "2.27", test = "float_n" }
 roundf64 = { to = "round", since = "2.27", test = "float_n" }
 roundf64x = { to = "roundl", since = "2.27", test = "float_n" }
-scalblnf128 = { to = "scalblnl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+rsqrtf128 = { to = "rsqrtl", since = "2.42", test = "math_powers", rust = ["x86_64"] }
+rsqrtf32 = { to = "rsqrtf", since = "2.42", test = "math_powers" }
+rsqrtf32x = { to = "rsqrt", since = "2.42", test = "math_powers" }
+rsqrtf64 = { to = "rsqrt", since = "2.42", test = "math_powers" }
+rsqrtf64x = { to = "rsqrtl", since = "2.42", test = "math_powers" }
+scalblnf128 = { to = "scalblnl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 scalblnf32 = { to = "scalblnf", since = "2.27", test = "float_n" }
 scalblnf32x = { to = "scalbln", since = "2.27", test = "float_n" }
 scalblnf64 = { to = "scalbln", since = "2.27", test = "float_n" }
 scalblnf64x = { to = "scalblnl", since = "2.27", test = "float_n" }
-scalbnf128 = { to = "scalbnl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+scalbnf128 = { to = "scalbnl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 scalbnf32 = { to = "scalbnf", since = "2.27", test = "float_n" }
 scalbnf32x = { to = "scalbn", since = "2.27", test = "float_n" }
 scalbnf64 = { to = "scalbn", since = "2.27", test = "float_n" }
 scalbnf64x = { to = "scalbnl", since = "2.27", test = "float_n" }
 scandir64 = { to = "scandir", since = "2.17", test = "lfs64" }
 sendfile64 = { to = "sendfile", since = "2.17", test = "lfs64" }
+setpayloadf128 = { to = "setpayloadl", since = "2.27", test = "math_order", rust = ["x86_64"] }
+setpayloadf32 = { to = "setpayloadf", since = "2.27", test = "math_order" }
+setpayloadf32x = { to = "setpayload", since = "2.27", test = "math_order" }
+setpayloadf64 = { to = "setpayload", since = "2.27", test = "math_order" }
+setpayloadf64x = { to = "setpayloadl", since = "2.27", test = "math_order" }
+setpayloadsigf128 = { to = "setpayloadsigl", since = "2.27", test = "math_order", rust = ["x86_64"] }
+setpayloadsigf32 = { to = "setpayloadsigf", since = "2.27", test = "math_order" }
+setpayloadsigf32x = { to = "setpayloadsig", since = "2.27", test = "math_order" }
+setpayloadsigf64 = { to = "setpayloadsig", since = "2.27", test = "math_order" }
+setpayloadsigf64x = { to = "setpayloadsigl", since = "2.27", test = "math_order" }
 setrlimit64 = { to = "setrlimit", since = "2.17", test = "lfs64" }
-sincosf128 = { to = "sincosl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+sincosf128 = { to = "sincosl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 sincosf32 = { to = "sincosf", since = "2.27", test = "float_n" }
 sincosf32x = { to = "sincos", since = "2.27", test = "float_n" }
 sincosf64 = { to = "sincos", since = "2.27", test = "float_n" }
 sincosf64x = { to = "sincosl", since = "2.27", test = "float_n" }
-sinf128 = { to = "sinl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+sinf128 = { to = "sinl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 sinf32 = { to = "sinf", since = "2.27", test = "float_n" }
 sinf32x = { to = "sin", since = "2.27", test = "float_n" }
 sinf64 = { to = "sin", since = "2.27", test = "float_n" }
 sinf64x = { to = "sinl", since = "2.27", test = "float_n" }
-sinhf128 = { to = "sinhl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+sinhf128 = { to = "sinhl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 sinhf32 = { to = "sinhf", since = "2.27", test = "float_n" }
 sinhf32x = { to = "sinh", since = "2.27", test = "float_n" }
 sinhf64 = { to = "sinh", since = "2.27", test = "float_n" }
 sinhf64x = { to = "sinhl", since = "2.27", test = "float_n" }
-sqrtf128 = { to = "sqrtl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+sinpif128 = { to = "sinpil", since = "2.41", test = "math_c23", rust = ["x86_64"] }
+sinpif32 = { to = "sinpif", since = "2.41", test = "math_c23" }
+sinpif32x = { to = "sinpi", since = "2.41", test = "math_c23" }
+sinpif64 = { to = "sinpi", since = "2.41", test = "math_c23" }
+sinpif64x = { to = "sinpil", since = "2.41", test = "math_c23" }
+sqrtf128 = { to = "sqrtl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 sqrtf32 = { to = "sqrtf", since = "2.27", test = "float_n" }
 sqrtf32x = { to = "sqrt", since = "2.27", test = "float_n" }
 sqrtf64 = { to = "sqrt", since = "2.27", test = "float_n" }
@@ -1195,6 +1658,11 @@ ssignal = { to = "signal", since = "2.17", test = "old_names" }
 stat64 = { to = "stat", since = "2.33", test = "lfs64" }
 statfs64 = { to = "statfs", since = "2.17", test = "lfs64" }
 statvfs64 = { to = "statvfs", since = "2.17", test = "lfs64" }
+strfromf128 = { to = "strfroml", since = "2.27", test = "number_format", rust = ["x86_64"] }
+strfromf32 = { to = "strfromf", since = "2.27", test = "number_format" }
+strfromf32x = { to = "strfromd", since = "2.27", test = "number_format" }
+strfromf64 = { to = "strfromd", since = "2.27", test = "number_format" }
+strfromf64x = { to = "strfroml", since = "2.27", test = "number_format" }
 strptime_l = { to = "strptime", since = "2.17", test = "strto_locale", limits = "the locale argument is ignored; musl only knows the C format" }
 strtof128 = { to = "strtold", since = "2.27", test = "float_n", arch = ["aarch64"] }
 strtof128_l = { to = "strtold", since = "2.27", test = "float_n", arch = ["aarch64"], limits = "the locale argument is ignored; musl only knows the C format" }
@@ -1212,29 +1680,54 @@ strtoq = { to = "strtoll", since = "2.17", test = "strto_locale" }
 strtoul_l = { to = "strtoul", since = "2.17", test = "strto_locale", limits = "the locale argument is ignored; musl only knows the C format" }
 strtoull_l = { to = "strtoull", since = "2.17", test = "strto_locale", limits = "the locale argument is ignored; musl only knows the C format" }
 strtouq = { to = "strtoull", since = "2.17", test = "strto_locale" }
-tanf128 = { to = "tanl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+tanf128 = { to = "tanl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 tanf32 = { to = "tanf", since = "2.27", test = "float_n" }
 tanf32x = { to = "tan", since = "2.27", test = "float_n" }
 tanf64 = { to = "tan", since = "2.27", test = "float_n" }
 tanf64x = { to = "tanl", since = "2.27", test = "float_n" }
-tanhf128 = { to = "tanhl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+tanhf128 = { to = "tanhl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 tanhf32 = { to = "tanhf", since = "2.27", test = "float_n" }
 tanhf32x = { to = "tanh", since = "2.27", test = "float_n" }
 tanhf64 = { to = "tanh", since = "2.27", test = "float_n" }
 tanhf64x = { to = "tanhl", since = "2.27", test = "float_n" }
-tgammaf128 = { to = "tgammal", since = "2.27", test = "float_n", arch = ["aarch64"] }
+tanpif128 = { to = "tanpil", since = "2.41", test = "math_c23", rust = ["x86_64"] }
+tanpif32 = { to = "tanpif", since = "2.41", test = "math_c23" }
+tanpif32x = { to = "tanpi", since = "2.41", test = "math_c23" }
+tanpif64 = { to = "tanpi", since = "2.41", test = "math_c23" }
+tanpif64x = { to = "tanpil", since = "2.41", test = "math_c23" }
+tgammaf128 = { to = "tgammal", since = "2.27", test = "float_n", rust = ["x86_64"] }
 tgammaf32 = { to = "tgammaf", since = "2.27", test = "float_n" }
 tgammaf32x = { to = "tgamma", since = "2.27", test = "float_n" }
 tgammaf64 = { to = "tgamma", since = "2.27", test = "float_n" }
 tgammaf64x = { to = "tgammal", since = "2.27", test = "float_n" }
 timelocal = { to = "mktime", since = "2.17", test = "old_names" }
 tmpfile64 = { to = "tmpfile", since = "2.17", test = "lfs64" }
+totalorderf128 = { to = "totalorderl", since = "2.27", test = "math_order", rust = ["x86_64"] }
+totalorderf32 = { to = "totalorderf", since = "2.27", test = "math_order" }
+totalorderf32x = { to = "totalorder", since = "2.27", test = "math_order" }
+totalorderf64 = { to = "totalorder", since = "2.27", test = "math_order" }
+totalorderf64x = { to = "totalorderl", since = "2.27", test = "math_order" }
+totalordermagf128 = { to = "totalordermagl", since = "2.27", test = "math_order", rust = ["x86_64"] }
+totalordermagf32 = { to = "totalordermagf", since = "2.27", test = "math_order" }
+totalordermagf32x = { to = "totalordermag", since = "2.27", test = "math_order" }
+totalordermagf64 = { to = "totalordermag", since = "2.27", test = "math_order" }
+totalordermagf64x = { to = "totalordermagl", since = "2.27", test = "math_order" }
 truncate64 = { to = "truncate", since = "2.17", test = "lfs64" }
-truncf128 = { to = "truncl", since = "2.27", test = "float_n", arch = ["aarch64"] }
+truncf128 = { to = "truncl", since = "2.27", test = "float_n", rust = ["x86_64"] }
 truncf32 = { to = "truncf", since = "2.27", test = "float_n" }
 truncf32x = { to = "trunc", since = "2.27", test = "float_n" }
 truncf64 = { to = "trunc", since = "2.27", test = "float_n" }
 truncf64x = { to = "truncl", since = "2.27", test = "float_n" }
+ufromfpf128 = { to = "ufromfpl", since = "2.27", test = "math_order", rust = ["x86_64"] }
+ufromfpf32 = { to = "ufromfpf", since = "2.27", test = "math_order" }
+ufromfpf32x = { to = "ufromfp", since = "2.27", test = "math_order" }
+ufromfpf64 = { to = "ufromfp", since = "2.27", test = "math_order" }
+ufromfpf64x = { to = "ufromfpl", since = "2.27", test = "math_order" }
+ufromfpxf128 = { to = "ufromfpxl", since = "2.27", test = "math_order", rust = ["x86_64"] }
+ufromfpxf32 = { to = "ufromfpxf", since = "2.27", test = "math_order" }
+ufromfpxf32x = { to = "ufromfpx", since = "2.27", test = "math_order" }
+ufromfpxf64 = { to = "ufromfpx", since = "2.27", test = "math_order" }
+ufromfpxf64x = { to = "ufromfpxl", since = "2.27", test = "math_order" }
 versionsort64 = { to = "versionsort", since = "2.17", test = "lfs64" }
 wcstod_l = { to = "wcstod", since = "2.17", test = "strto_locale", limits = "the locale argument is ignored; musl only knows the C format" }
 wcstof128 = { to = "wcstold", since = "2.27", test = "float_n", arch = ["aarch64"] }
@@ -1255,31 +1748,26 @@ wcstoq = { to = "wcstoll", since = "2.17", test = "strto_locale" }
 wcstoul_l = { to = "wcstoul", since = "2.17", test = "strto_locale", limits = "the locale argument is ignored; musl only knows the C format" }
 wcstoull_l = { to = "wcstoull", since = "2.17", test = "strto_locale", limits = "the locale argument is ignored; musl only knows the C format" }
 wcstouq = { to = "wcstoull", since = "2.17", test = "strto_locale" }
+y0f128 = { to = "y0l", since = "2.27", test = "math_long_double", rust = ["x86_64"] }
 y0f32 = { to = "y0f", since = "2.27", test = "float_n" }
 y0f32x = { to = "y0", since = "2.27", test = "float_n" }
 y0f64 = { to = "y0", since = "2.27", test = "float_n" }
+y0f64x = { to = "y0l", since = "2.27", test = "math_long_double" }
+y1f128 = { to = "y1l", since = "2.27", test = "math_long_double", rust = ["x86_64"] }
 y1f32 = { to = "y1f", since = "2.27", test = "float_n" }
 y1f32x = { to = "y1", since = "2.27", test = "float_n" }
 y1f64 = { to = "y1", since = "2.27", test = "float_n" }
+y1f64x = { to = "y1l", since = "2.27", test = "math_long_double" }
+ynf128 = { to = "ynl", since = "2.27", test = "math_long_double", rust = ["x86_64"] }
 ynf32 = { to = "ynf", since = "2.27", test = "float_n" }
 ynf32x = { to = "yn", since = "2.27", test = "float_n" }
 ynf64 = { to = "yn", since = "2.27", test = "float_n" }
+ynf64x = { to = "ynl", since = "2.27", test = "math_long_double" }
 
 # Exported because programs do not start without the name, but every call fails
 # in the way `why` says.
 [failing]
-__j0l_finite = { since = "2.17", test = "fenv_bessel", why = "NaN and ENOSYS: neither musl nor stable Rust has long double Bessel functions" }
-__j1l_finite = { since = "2.17", test = "fenv_bessel", why = "NaN and ENOSYS: neither musl nor stable Rust has long double Bessel functions" }
-__jnl_finite = { since = "2.17", test = "fenv_bessel", why = "NaN and ENOSYS: neither musl nor stable Rust has long double Bessel functions" }
-__y0l_finite = { since = "2.17", test = "fenv_bessel", why = "NaN and ENOSYS: neither musl nor stable Rust has long double Bessel functions" }
-__y1l_finite = { since = "2.17", test = "fenv_bessel", why = "NaN and ENOSYS: neither musl nor stable Rust has long double Bessel functions" }
-__ynl_finite = { since = "2.17", test = "fenv_bessel", why = "NaN and ENOSYS: neither musl nor stable Rust has long double Bessel functions" }
-j0l = { since = "2.17", test = "fenv_bessel", why = "NaN and ENOSYS: neither musl nor stable Rust has long double Bessel functions" }
-j1l = { since = "2.17", test = "fenv_bessel", why = "NaN and ENOSYS: neither musl nor stable Rust has long double Bessel functions" }
-jnl = { since = "2.17", test = "fenv_bessel", why = "NaN and ENOSYS: neither musl nor stable Rust has long double Bessel functions" }
-y0l = { since = "2.17", test = "fenv_bessel", why = "NaN and ENOSYS: neither musl nor stable Rust has long double Bessel functions" }
-y1l = { since = "2.17", test = "fenv_bessel", why = "NaN and ENOSYS: neither musl nor stable Rust has long double Bessel functions" }
-ynl = { since = "2.17", test = "fenv_bessel", why = "NaN and ENOSYS: neither musl nor stable Rust has long double Bessel functions" }
+
 
 [unsupported]
 _IO_2_1_stderr_ = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
@@ -1303,7 +1791,6 @@ _IO_switch_to_get_mode = { since = "2.17", why = "works on the inside of glibc's
 _IO_un_link = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 _IO_wfile_jumps = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 __free_hook = { since = "2.17", why = "needs hooks inside musl's allocator" }
-__gammal_r_finite = { since = "2.17", why = "needs 128-bit long double arithmetic, which stable Rust does not have" }
 __malloc_hook = { since = "2.17", why = "needs hooks inside musl's allocator" }
 __memalign_hook = { since = "2.17", why = "needs hooks inside musl's allocator" }
 __monstartup = { since = "2.17", why = "needs profiling support in the C library" }
@@ -1313,7 +1800,6 @@ __realloc_hook = { since = "2.17", why = "needs hooks inside musl's allocator" }
 __rseq_flags = { since = "2.35", why = "musl's loader has no audit or restartable-sequence area" }
 __rseq_offset = { since = "2.35", why = "musl's loader has no audit or restartable-sequence area" }
 __rseq_size = { since = "2.35", why = "musl's loader has no audit or restartable-sequence area" }
-__scalbl_finite = { since = "2.17", why = "needs 128-bit long double arithmetic, which stable Rust does not have" }
 __underflow = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 __woverflow = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
 __wuflow = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
@@ -1364,7 +1850,6 @@ rresvport_af = { since = "2.17", why = "rlogin-style trust in host names; not wa
 ruserok = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
 ruserok_af = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
 ruserpass = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
-scalbl = { since = "2.17", why = "needs 128-bit long double arithmetic, which stable Rust does not have" }
 setnetgrent = { since = "2.17", why = "musl has no NSS and no netgroup, alias or shadow group database" }
 sprofil = { since = "2.17", why = "needs profiling support in the C library" }
 svc_register = { since = "2.17", why = "ONC RPC left glibc in 2.32; use libtirpc" }

@@ -179,6 +179,9 @@ unsafe extern "C" {
 	// Mathematics
 	pub fn tgamma(x: f64) -> f64;
 	pub fn tgammaf(x: f32) -> f32;
+	pub fn fegetround() -> c_int;
+	pub fn feraiseexcept(flags: c_int) -> c_int;
+	pub static mut signgam: c_int;
 
 	// Characters
 	pub fn __ctype_get_mb_cur_max() -> usize;

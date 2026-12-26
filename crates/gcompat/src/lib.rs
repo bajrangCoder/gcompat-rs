@@ -26,6 +26,7 @@ mod iconv;
 mod isoc23;
 mod locale;
 mod malloc;
+mod math;
 mod misc;
 mod musl;
 mod names;

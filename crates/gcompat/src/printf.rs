@@ -16,28 +16,28 @@ type File = c_void;
 /// `struct printf_info` from <printf.h>.
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-struct Info {
-	prec: c_int,
-	width: c_int,
-	spec: i32,
+pub struct Info {
+	pub prec: c_int,
+	pub width: c_int,
+	pub spec: i32,
 	/// Bit fields, in this order: long double, short, long, alt, space, left,
 	/// showsign, group, extra, char, wide, i18n, binary128.
-	flags: u16,
+	pub flags: u16,
 	user: u16,
-	pad: i32,
+	pub pad: i32,
 }
 
 crate::abi::layout! {
 	Info = "struct printf_info" {};
 }
 
-const LONG_DOUBLE: u16 = 1;
+pub const LONG_DOUBLE: u16 = 1;
 const SHORT: u16 = 1 << 1;
 const LONG: u16 = 1 << 2;
 const ALT: u16 = 1 << 3;
-const SPACE: u16 = 1 << 4;
-const LEFT: u16 = 1 << 5;
-const SHOWSIGN: u16 = 1 << 6;
+pub const SPACE: u16 = 1 << 4;
+pub const LEFT: u16 = 1 << 5;
+pub const SHOWSIGN: u16 = 1 << 6;
 const GROUP: u16 = 1 << 7;
 const CHAR: u16 = 1 << 9;
 
@@ -169,8 +169,8 @@ fn wants_us(f: &[u8]) -> bool {
 	false
 }
 
-/// Skips one `long double`, which Rust cannot name.
-unsafe fn skip_long_double(ap: &mut VaList) {
+/// Takes one `long double`, which Rust cannot name, as its bytes.
+unsafe fn long_double(ap: &mut VaList) -> [u64; 2] {
 	// SAFETY: the layout is the one in each architecture's calling convention,
 	// and the size is checked.
 	unsafe {
@@ -187,9 +187,13 @@ unsafe fn skip_long_double(ap: &mut VaList) {
 			const _: () = assert!(size_of::<Raw>() == size_of::<VaList>());
 			let r = &mut *(&raw mut *ap).cast::<Raw>();
 			if r.vr_offs < 0 {
+				let at = r.vr_top.wrapping_add_signed(r.vr_offs as isize);
 				r.vr_offs += 16;
+				*(at as *const [u64; 2])
 			} else {
-				r.stack = r.stack.next_multiple_of(16) + 16;
+				let at = r.stack.next_multiple_of(16);
+				r.stack = at + 16;
+				*(at as *const [u64; 2])
 			}
 		}
 		#[cfg(target_arch = "x86_64")]
@@ -203,7 +207,9 @@ unsafe fn skip_long_double(ap: &mut VaList) {
 			}
 			const _: () = assert!(size_of::<Raw>() == size_of::<VaList>());
 			let r = &mut *(&raw mut *ap).cast::<Raw>();
-			r.overflow = r.overflow.next_multiple_of(16) + 16;
+			let at = r.overflow.next_multiple_of(16);
+			r.overflow = at + 16;
+			*(at as *const [u64; 2])
 		}
 	}
 }
@@ -292,7 +298,8 @@ unsafe fn custom(out: *mut File, info: &Info, print: Print, args: Args, ap: &mut
 				PA_STRING | PA_WSTRING | PA_POINTER => v[0] = ap.next_arg::<usize>() as u64,
 				PA_FLOAT => (&raw mut *v).cast::<f32>().write(ap.next_arg::<f64>() as f32),
 				PA_DOUBLE if !long => v[0] = ap.next_arg::<f64>().to_bits(),
-				// long double and register_printf_type's types.
+				PA_DOUBLE => *v = long_double(ap),
+				// The types of register_printf_type.
 				_ => return util::fail(EINVAL),
 			}
 			at[k] = (&raw const *v).cast();
@@ -352,7 +359,7 @@ unsafe fn standard(out: *mut File, f: &[u8], at: usize, d: &Directive, total: us
 			b's' | b'S' | b'p' => fprintf(out, p, ap.next_arg::<*const c_void>()),
 			b'a' | b'A' | b'e' | b'E' | b'f' | b'F' | b'g' | b'G' if i.flags & LONG_DOUBLE != 0 => {
 				let r = next!(vfprintf: VFprintf)(out, p, ap.clone());
-				skip_long_double(ap);
+				long_double(ap);
 				r
 			}
 			b'a' | b'A' | b'e' | b'E' | b'f' | b'F' | b'g' | b'G' => fprintf(out, p, ap.next_arg::<f64>()),

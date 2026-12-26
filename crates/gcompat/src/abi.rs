@@ -39,6 +39,31 @@ pub const fn measured(key: &str) -> usize {
 	panic!("not in abi/glibc-ARCH.txt; add it to abi/probe.c")
 }
 
+/// The value of the constant `key`, which may be negative.
+pub const fn measured_signed(key: &str) -> i64 {
+	let (t, k, start) = (MEASURED.as_bytes(), key.as_bytes(), b"\nconst ");
+	let mut i = 0;
+	while i + start.len() + k.len() < t.len() {
+		let mut j = 0;
+		while j < start.len() + k.len() && t[i + j] == if j < start.len() { start[j] } else { k[j - start.len()] } {
+			j += 1;
+		}
+		if j == start.len() + k.len() && t[i + j] == b' ' {
+			let neg = t[i + j + 1] == b'-';
+			let mut p = i + j + 1 + neg as usize;
+			let mut v = 0i64;
+			while p < t.len() && t[p] >= b'0' && t[p] <= b'9' {
+				// Counts downwards, so that the smallest number fits.
+				v = v * 10 - (t[p] - b'0') as i64;
+				p += 1;
+			}
+			return if neg { v } else { -v };
+		}
+		i += 1;
+	}
+	panic!("not in abi/glibc-ARCH.txt; add it to abi/probe.c")
+}
+
 /// Fails the build when a type differs from what glibc programs were built with.
 macro_rules! layout {
 	($($t:ty = $c:literal { $($f:ident = $cf:literal),* };)*) => {$(
