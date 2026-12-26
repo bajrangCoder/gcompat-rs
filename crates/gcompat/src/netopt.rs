@@ -184,7 +184,7 @@ unsafe fn buffer<'a>(p: *mut u8, n: usize) -> Option<&'a mut [u8]> {
 unsafe extern "C" fn inet6_opt_init(p: *mut u8, n: u32) -> c_int {
 	// SAFETY: passed on to the caller.
 	if let Some(b) = unsafe { buffer(p, n as usize) } {
-		if n == 0 || n % 8 != 0 || n > 2048 {
+		if n == 0 || !n.is_multiple_of(8) || n > 2048 {
 			return -1;
 		}
 		b[1] = (n / 8 - 1) as u8;

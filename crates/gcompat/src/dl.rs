@@ -10,12 +10,32 @@ const LIBRARY: &CStr = c"/lib/libgcompat-rs.so.0";
 
 /// `struct link_map` from <link.h>; the same in both libraries.
 #[repr(C)]
-struct LinkMap {
-	addr: usize,
+pub struct LinkMap {
+	pub addr: usize,
 	name: *const c_char,
 	dynamic: *const c_void,
 	next: *mut LinkMap,
 	prev: *mut LinkMap,
+}
+
+impl LinkMap {
+	/// An address from the dynamic section.
+	///
+	/// # Safety
+	/// This must be an entry of the loader's list.
+	pub unsafe fn tag(&self, tag: usize) -> Option<usize> {
+		// SAFETY: the dynamic section ends with a zero tag.
+		unsafe {
+			let mut d = self.dynamic.cast::<[usize; 2]>();
+			while (*d)[0] != 0 {
+				if (*d)[0] == tag {
+					return Some(self.addr + (*d)[1]);
+				}
+				d = d.add(1);
+			}
+		}
+		None
+	}
 }
 
 #[repr(C)]
@@ -85,7 +105,7 @@ unsafe extern "C" fn dlmopen(ns: c_long, file: *const c_char, flags: c_int) -> *
 }
 
 /// The link map entry of the object that has this file name pointer.
-unsafe fn link_map(same: impl Fn(&LinkMap) -> bool) -> *mut LinkMap {
+pub unsafe fn link_map(mut same: impl FnMut(&LinkMap) -> bool) -> *mut LinkMap {
 	const RTLD_LAZY: c_int = 1;
 	const RTLD_DI_LINKMAP: c_int = 2;
 	// SAFETY: musl keeps the list for the life of the process and only appends.
@@ -109,20 +129,10 @@ unsafe fn symbol_entry(map: *const LinkMap, name: *const c_char) -> *mut c_void 
 	const DT_SYMTAB: usize = 6;
 	/// Size of `Elf64_Sym` or `Elf32_Sym`; both begin with the name's offset.
 	const ENTRY: usize = if size_of::<usize>() == 8 { 24 } else { 16 };
-	// SAFETY: the dynamic section ends with a zero tag. dladdr took the name
-	// from this symbol table, so the search ends inside it.
+	// SAFETY: dladdr took the name from this symbol table, so the search ends
+	// inside it.
 	unsafe {
-		let find = |tag: usize| {
-			let mut d = (*map).dynamic.cast::<[usize; 2]>();
-			while (*d)[0] != 0 {
-				if (*d)[0] == tag {
-					return Some((*map).addr + (*d)[1]);
-				}
-				d = d.add(1);
-			}
-			None
-		};
-		let (Some(names), Some(table)) = (find(DT_STRTAB), find(DT_SYMTAB)) else { return core::ptr::null_mut() };
+		let (Some(names), Some(table)) = ((*map).tag(DT_STRTAB), (*map).tag(DT_SYMTAB)) else { return core::ptr::null_mut() };
 		let mut entry = (table + ENTRY) as *mut u8;
 		while names + entry.cast::<u32>().read() as usize != name as usize {
 			entry = entry.add(ENTRY);

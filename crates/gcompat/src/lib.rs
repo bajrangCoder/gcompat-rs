@@ -15,6 +15,8 @@ mod argz;
 mod attributes;
 mod caller;
 mod classify;
+#[cfg(target_arch = "x86_64")]
+mod cpu;
 mod cxa;
 mod dl;
 mod fenv;

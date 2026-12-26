@@ -19,6 +19,8 @@ __b64_pton = { since = "2.17", test = "public_misc" }
 __chk_fail = { since = "2.17", test = "fortify_fail" }
 __cmsg_nxthdr = { since = "2.17", test = "misc_system" }
 __confstr_chk = { since = "2.17", test = "fortify_io" }
+__cpu_indicator_init = { since = "2.17", test = "x86_only", arch = ["x86_64"], limits = "belongs to libgcc_s; reports a processor without features unless a libgcc_s built for glibc is installed" }
+__cpu_model = { since = "2.17", test = "x86_only", arch = ["x86_64"], limits = "belongs to libgcc_s; reports a processor without features unless a libgcc_s built for glibc is installed" }
 __cxa_thread_atexit_impl = { since = "2.18", test = "cxa_thread_atexit" }
 __cyg_profile_func_enter = { since = "2.17", test = "public_misc" }
 __cyg_profile_func_exit = { since = "2.17", test = "public_misc" }

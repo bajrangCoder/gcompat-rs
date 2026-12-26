@@ -517,8 +517,8 @@ unsafe extern "C" fn scandirat(
 			}
 			if n == room {
 				room = room * 2 + 8;
-				let more = musl::realloc(list.cast(), room * size_of::<usize>()).cast();
-				if more == core::ptr::null_mut::<*mut abi::Dirent>() {
+				let more: *mut *mut abi::Dirent = musl::realloc(list.cast(), room * size_of::<usize>()).cast();
+				if more.is_null() {
 					break ENOMEM;
 				}
 				list = more;
