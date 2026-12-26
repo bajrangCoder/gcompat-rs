@@ -1,0 +1,410 @@
+size int 4 align 4
+size long 8 align 8
+size void * 8 align 8
+size size_t 8 align 8
+size wchar_t 4 align 4
+size wint_t 4 align 4
+size time_t 8 align 8
+size off_t 8 align 8
+size ino_t 8 align 8
+size dev_t 8 align 8
+size mode_t 4 align 4
+size nlink_t 8 align 8
+size blksize_t 8 align 8
+size blkcnt_t 8 align 8
+size clock_t 8 align 8
+size socklen_t 4 align 4
+size suseconds_t 8 align 8
+size rlim_t 8 align 8
+size fsblkcnt_t 8 align 8
+size long double 16 align 16
+size max_align_t 32 align 16
+size id_t 4 align 4
+size key_t 4 align 4
+size pthread_t 8 align 8
+size pthread_attr_t 56 align 8
+size pthread_mutex_t 40 align 8
+size pthread_mutexattr_t 4 align 4
+size pthread_cond_t 48 align 8
+size pthread_condattr_t 4 align 4
+size pthread_rwlock_t 56 align 8
+size pthread_rwlockattr_t 8 align 4
+size pthread_barrier_t 32 align 8
+size pthread_barrierattr_t 4 align 4
+size pthread_spinlock_t 4 align 4
+size pthread_once_t 4 align 4
+size pthread_key_t 4 align 4
+size sem_t 32 align 4
+size cpu_set_t 128 align 8
+size sigset_t 128 align 8
+size jmp_buf 200 align 8
+size sigjmp_buf 200 align 8
+size fpos_t 16 align 8
+size mbstate_t 8 align 4
+size wctype_t 8 align 8
+size wctrans_t 8 align 8
+size posix_spawnattr_t 336 align 8
+size posix_spawn_file_actions_t 80 align 8
+size struct sched_param 48 align 8
+size regoff_t 8 align 8
+size regmatch_t 16 align 8
+field regmatch_t.rm_so 0 8
+field regmatch_t.rm_eo 8 8
+size regex_t 64 align 8
+field regex_t.re_nsub 0 8
+size glob_t 72 align 8
+field glob_t.gl_pathc 0 8
+field glob_t.gl_pathv 8 8
+field glob_t.gl_offs 16 8
+size struct stat 144 align 8
+field struct stat.st_mode 24 4
+field struct stat.st_size 48 8
+field struct stat.st_mtim 88 16
+field struct stat.st_ino 8 8
+size struct statfs 120 align 8
+field struct statfs.f_bsize 8 8
+field struct statfs.f_namelen 64 8
+field struct statfs.f_flags 80 8
+size struct statvfs 112 align 8
+field struct statvfs.f_bsize 0 8
+field struct statvfs.f_fsid 64 8
+field struct statvfs.f_flag 72 8
+field struct statvfs.f_namemax 80 8
+size struct dirent 280 align 8
+field struct dirent.d_name 19 256
+field struct dirent.d_type 18 1
+size struct sigaction 152 align 8
+field struct sigaction.sa_mask 8 128
+field struct sigaction.sa_flags 136 4
+field struct sigaction.sa_restorer 144 8
+size siginfo_t 128 align 8
+field siginfo_t.si_code 8 4
+field siginfo_t.si_pid 16 4
+field siginfo_t.si_addr 16 8
+field siginfo_t.si_value 24 8
+field siginfo_t.si_status 24 4
+size struct sigevent 64 align 8
+field struct sigevent.sigev_value 0 8
+field struct sigevent.sigev_signo 8 4
+field struct sigevent.sigev_notify 12 4
+field struct sigevent.sigev_notify_function 16 8
+size stack_t 24 align 8
+size ucontext_t 936 align 8
+field ucontext_t.uc_sigmask 296 128
+field ucontext_t.uc_mcontext 40 256
+size mcontext_t 256 align 8
+size struct aiocb 168 align 8
+field struct aiocb.aio_buf 16 8
+field struct aiocb.aio_nbytes 24 8
+field struct aiocb.aio_sigevent 32 64
+field struct aiocb.aio_offset 128 8
+field struct aiocb.aio_reqprio 8 4
+size struct addrinfo 48 align 8
+field struct addrinfo.ai_addr 24 8
+field struct addrinfo.ai_canonname 32 8
+field struct addrinfo.ai_next 40 8
+size struct hostent 32 align 8
+size struct servent 32 align 8
+size struct protoent 24 align 8
+size struct netent 24 align 8
+field struct netent.n_net 20 4
+size struct passwd 48 align 8
+field struct passwd.pw_shell 40 8
+size struct group 32 align 8
+size struct spwd 72 align 8
+size struct tm 56 align 8
+field struct tm.tm_gmtoff 40 8
+size struct timeval 16 align 8
+size struct timespec 16 align 8
+size struct itimerspec 32 align 8
+size struct timex 208 align 8
+field struct timex.time 72 16
+field struct timex.tai 160 4
+size struct lconv 96 align 8
+field struct lconv.int_frac_digits 80 1
+field struct lconv.int_n_sign_posn 93 1
+size struct msghdr 56 align 8
+field struct msghdr.msg_iovlen 24 4
+field struct msghdr.msg_controllen 40 4
+field struct msghdr.msg_flags 48 4
+size struct cmsghdr 16 align 4
+field struct cmsghdr.cmsg_level 8 4
+size struct mmsghdr 64 align 8
+size struct sockaddr_storage 128 align 8
+size struct sockaddr_un 110 align 2
+size struct ifaddrs 56 align 8
+size struct if_nameindex 16 align 8
+size struct termios 60 align 4
+field struct termios.c_cc 17 32
+field struct termios.c_line 16 1
+size struct utsname 390 align 1
+size struct rusage 272 align 8
+size struct rlimit 16 align 8
+size struct tms 32 align 8
+size struct utimbuf 16 align 8
+size struct sysinfo 368 align 8
+field struct sysinfo.mem_unit 104 4
+size struct epoll_event 12 align 1
+size struct pollfd 8 align 4
+size struct ipc_perm 48 align 8
+field struct ipc_perm.mode 20 4
+size struct shmid_ds 112 align 8
+field struct shmid_ds.shm_segsz 48 8
+field struct shmid_ds.shm_nattch 88 8
+size struct msqid_ds 120 align 8
+field struct msqid_ds.msg_qnum 80 8
+size struct semid_ds 104 align 8
+field struct semid_ds.sem_nsems 80 2
+size struct mq_attr 64 align 8
+size struct mntent 40 align 8
+size struct option 32 align 8
+size struct FTW 8 align 4
+size ENTRY 16 align 8
+size struct hsearch_data 16 align 8
+size struct utmpx 400 align 8
+field struct utmpx.ut_pid 4 4
+field struct utmpx.ut_user 44 32
+field struct utmpx.ut_host 76 256
+field struct utmpx.ut_session 336 4
+field struct utmpx.ut_tv 344 16
+field struct utmpx.ut_addr_v6 360 16
+size struct dl_phdr_info 64 align 8
+size Dl_info 32 align 8
+size struct link_map 40 align 8
+size struct r_debug 40 align 8
+size struct __res_state 568 align 8
+field struct __res_state.options 8 8
+field struct __res_state.nsaddr_list 20 48
+field struct __res_state.dnsrch 72 56
+field struct __res_state._u 512 56
+size struct tcp_info 232 align 8
+size cookie_io_functions_t 32 align 8
+size div_t 8 align 4
+size ldiv_t 16 align 8
+size lldiv_t 16 align 8
+const BUFSIZ 1024
+const FOPEN_MAX 1000
+const FILENAME_MAX 4096
+const L_tmpnam 20
+const TMP_MAX 10000
+const EOF -1
+const RAND_MAX 2147483647
+const MB_LEN_MAX 4
+const PTHREAD_STACK_MIN 2048
+const PTHREAD_KEYS_MAX 128
+const PTHREAD_DESTRUCTOR_ITERATIONS 4
+const NSIG 65
+const CPU_SETSIZE 1024
+const FD_SETSIZE 1024
+const PTHREAD_CREATE_DETACHED 1
+const PTHREAD_MUTEX_NORMAL 0
+const PTHREAD_MUTEX_RECURSIVE 1
+const PTHREAD_MUTEX_ERRORCHECK 2
+const PTHREAD_PROCESS_SHARED 1
+const PTHREAD_PRIO_INHERIT 1
+const PTHREAD_CANCEL_DISABLE 1
+const PTHREAD_CANCEL_ASYNCHRONOUS 1
+const PTHREAD_BARRIER_SERIAL_THREAD -1
+const PTHREAD_CANCELED -1
+const PTHREAD_MUTEX_ROBUST 1
+const PTHREAD_INHERIT_SCHED 0
+const PTHREAD_SCOPE_SYSTEM 0
+const RTLD_LAZY 1
+const RTLD_NOW 2
+const RTLD_GLOBAL 256
+const RTLD_NOLOAD 4
+const RTLD_NODELETE 4096
+const RTLD_NEXT -1
+const RTLD_DI_LINKMAP 2
+const LC_CTYPE 0
+const LC_NUMERIC 1
+const LC_TIME 2
+const LC_COLLATE 3
+const LC_MONETARY 4
+const LC_MESSAGES 5
+const LC_ALL 6
+const LC_ALL_MASK 2147483647
+const LC_GLOBAL_LOCALE -1
+const CODESET 14
+const RADIXCHAR 65536
+const THOUSEP 65537
+const YESEXPR 327680
+const NOEXPR 327681
+const CRNCYSTR 262159
+const ABDAY_1 131072
+const DAY_1 131079
+const ABMON_1 131086
+const MON_1 131098
+const AM_STR 131110
+const D_T_FMT 131112
+const D_FMT 131113
+const T_FMT 131114
+const T_FMT_AMPM 131115
+const ERA 131116
+const ALT_DIGITS 131119
+const GLOB_ERR 1
+const GLOB_MARK 2
+const GLOB_NOSORT 4
+const GLOB_DOOFFS 8
+const GLOB_NOCHECK 16
+const GLOB_APPEND 32
+const GLOB_NOESCAPE 64
+const GLOB_PERIOD 128
+const GLOB_TILDE 4096
+const GLOB_TILDE_CHECK 16384
+const GLOB_NOSPACE 1
+const GLOB_ABORTED 2
+const GLOB_NOMATCH 3
+const FNM_PATHNAME 1
+const FNM_NOESCAPE 2
+const FNM_PERIOD 4
+const FNM_LEADING_DIR 8
+const FNM_CASEFOLD 16
+const FNM_NOMATCH 1
+const FTW_F 1
+const FTW_D 2
+const FTW_DNR 3
+const FTW_NS 4
+const FTW_SL 5
+const FTW_DP 6
+const FTW_SLN 7
+const FTW_PHYS 1
+const FTW_MOUNT 2
+const FTW_CHDIR 4
+const FTW_DEPTH 8
+const REG_EXTENDED 1
+const REG_ICASE 2
+const REG_NEWLINE 4
+const REG_NOSUB 8
+const REG_NOTBOL 1
+const REG_NOTEOL 2
+const REG_NOMATCH 1
+const REG_BADPAT 2
+const REG_ESPACE 12
+const REG_BADRPT 13
+const AI_PASSIVE 1
+const AI_CANONNAME 2
+const AI_NUMERICHOST 4
+const AI_V4MAPPED 8
+const AI_ALL 16
+const AI_ADDRCONFIG 32
+const AI_NUMERICSERV 1024
+const NI_NUMERICHOST 1
+const NI_NUMERICSERV 2
+const NI_NOFQDN 4
+const NI_NAMEREQD 8
+const NI_DGRAM 16
+const NI_MAXHOST 255
+const NI_MAXSERV 32
+const EAI_AGAIN -3
+const EAI_BADFLAGS -1
+const EAI_FAIL -4
+const EAI_FAMILY -6
+const EAI_MEMORY -10
+const EAI_NONAME -2
+const EAI_SERVICE -8
+const EAI_SOCKTYPE -7
+const EAI_SYSTEM -11
+const EAI_OVERFLOW -12
+const POSIX_SPAWN_RESETIDS 1
+const POSIX_SPAWN_SETPGROUP 2
+const POSIX_SPAWN_SETSIGDEF 4
+const POSIX_SPAWN_SETSIGMASK 8
+const POSIX_SPAWN_SETSCHEDPARAM 16
+const POSIX_SPAWN_SETSCHEDULER 32
+const POSIX_SPAWN_USEVFORK 64
+const POSIX_SPAWN_SETSID 128
+const SIGRTMIN 35
+const SIGRTMAX 64
+const SIGEV_SIGNAL 0
+const SIGEV_NONE 1
+const SIGEV_THREAD 2
+const SIGEV_THREAD_ID 4
+const MINSIGSTKSZ 2048
+const SIGSTKSZ 8192
+const SIG_BLOCK 0
+const O_CREAT 64
+const O_EXCL 128
+const O_NOCTTY 256
+const O_TRUNC 512
+const O_APPEND 1024
+const O_NONBLOCK 2048
+const O_DSYNC 4096
+const O_SYNC 1052672
+const O_DIRECTORY 65536
+const O_NOFOLLOW 131072
+const O_CLOEXEC 524288
+const O_DIRECT 16384
+const O_LARGEFILE 32768
+const O_TMPFILE 4259840
+const O_PATH 2097152
+const O_ASYNC 8192
+const F_GETLK 5
+const F_SETLK 6
+const F_SETLKW 7
+const F_OFD_GETLK 36
+const F_OFD_SETLK 37
+const F_DUPFD_CLOEXEC 1030
+const F_GETOWN_EX 16
+const _SC_ARG_MAX 0
+const _SC_CHILD_MAX 1
+const _SC_CLK_TCK 2
+const _SC_OPEN_MAX 4
+const _SC_PAGESIZE 30
+const _SC_IOV_MAX 60
+const _SC_NPROCESSORS_CONF 83
+const _SC_NPROCESSORS_ONLN 84
+const _SC_PHYS_PAGES 85
+const _SC_AVPHYS_PAGES 86
+const _SC_GETPW_R_SIZE_MAX 70
+const _SC_GETGR_R_SIZE_MAX 69
+const _SC_THREAD_STACK_MIN 75
+const _SC_HOST_NAME_MAX 180
+const _SC_SYMLOOP_MAX 173
+const _SC_MONOTONIC_CLOCK 149
+const _SC_MINSIGSTKSZ 249
+const _SC_SIGSTKSZ 250
+const _SC_NGROUPS_MAX 3
+const _SC_LINE_MAX 43
+const _CS_PATH 0
+const _PC_NAME_MAX 3
+const _PC_PATH_MAX 4
+const _PC_PIPE_BUF 5
+const EDEADLK 35
+const ENOTSUP 95
+const EOVERFLOW 75
+const EILSEQ 84
+const ETIMEDOUT 110
+const EWOULDBLOCK 11
+const LOG_PERROR 32
+const LOG_AUTHPRIV 80
+const P_ALL 0
+const WNOHANG 1
+const WCONTINUED 8
+const CLONE_NEWUSER 268435456
+const SCHED_BATCH 3
+const MSG_NOSIGNAL 16384
+const MSG_CMSG_CLOEXEC 1073741824
+const SOCK_CLOEXEC 524288
+const SOCK_NONBLOCK 2048
+const SO_REUSEPORT 15
+const SO_PEERCRED 17
+const SO_RCVTIMEO 20
+const RUSAGE_THREAD 1
+const RLIM_INFINITY -1
+const RLIMIT_NOFILE 7
+const RLIMIT_RTPRIO 14
+const EMPTY 0
+const USER_PROCESS 7
+const LOGIN_PROCESS 6
+const DEAD_PROCESS 8
+const IPC_STAT 2
+const TCSAFLUSH 2
+const NCCS 32
+const B115200 4098
+const B4000000 4111
+const VMIN 6
+const VTIME 5
+const RES_INIT 1
+const RES_USEVC 8
+const RES_DEFAULT 524992

@@ -1,0 +1,110 @@
+glibc const BUFSIZ 8192
+musl  const BUFSIZ 1024
+glibc const FNM_EXTMATCH 32
+glibc const FOPEN_MAX 16
+musl  const FOPEN_MAX 1000
+glibc size FTS 72 align 8
+glibc size FTSENT 120 align 8
+glibc field FTSENT.fts_info 98 2
+glibc field FTSENT.fts_ino 72 8
+glibc field FTSENT.fts_name 112 1
+glibc field FTSENT.fts_statp 104 8
+glibc const FTW_D 1
+musl  const FTW_D 2
+glibc const FTW_DNR 2
+musl  const FTW_DNR 3
+glibc const FTW_DP 5
+musl  const FTW_DP 6
+glibc const FTW_F 0
+musl  const FTW_F 1
+glibc const FTW_NS 3
+musl  const FTW_NS 4
+glibc const FTW_SL 4
+musl  const FTW_SL 5
+glibc const FTW_SLN 6
+musl  const FTW_SLN 7
+glibc const LC_ALL_MASK 8127
+musl  const LC_ALL_MASK 2147483647
+glibc const MB_LEN_MAX 16
+musl  const MB_LEN_MAX 4
+glibc const MINSIGSTKSZ 8192
+musl  const MINSIGSTKSZ 2048
+glibc const NI_MAXHOST 1025
+musl  const NI_MAXHOST 255
+glibc const O_LARGEFILE 0
+musl  const O_LARGEFILE 32768
+glibc const PTHREAD_KEYS_MAX 1024
+musl  const PTHREAD_KEYS_MAX 128
+glibc const PTHREAD_STACK_MIN 16384
+musl  const PTHREAD_STACK_MIN 2048
+glibc const RES_DEFAULT 704
+musl  const RES_DEFAULT 524992
+glibc const SIGRTMIN 34
+musl  const SIGRTMIN 35
+glibc const TMP_MAX 238328
+musl  const TMP_MAX 10000
+glibc size pthread_rwlockattr_t 8 align 8
+musl  size pthread_rwlockattr_t 8 align 4
+glibc field regex_t.re_nsub 48 8
+musl  field regex_t.re_nsub 0 8
+glibc size regmatch_t 8 align 4
+musl  size regmatch_t 16 align 8
+glibc field regmatch_t.rm_eo 4 4
+musl  field regmatch_t.rm_eo 8 8
+glibc field regmatch_t.rm_so 0 4
+musl  field regmatch_t.rm_so 0 8
+glibc size regoff_t 4 align 4
+musl  size regoff_t 8 align 8
+glibc size sem_t 32 align 8
+musl  size sem_t 32 align 4
+glibc field struct __locale_struct.__ctype_b 104 8
+glibc field struct __locale_struct.__names 128 104
+glibc field struct argp_state.name 64 8
+glibc field struct argp_state.pstate 88 8
+glibc field struct dl_find_object.dlfo_eh_frame 32 8
+glibc field struct gaicb.ar_result 24 8
+glibc field struct msghdr.msg_controllen 40 8
+glibc field struct msghdr.msg_iovlen 24 8
+glibc field struct obstack.alignment_mask 48 4
+glibc field struct obstack.extra_arg 72 8
+glibc field struct obstack.object_base 16 8
+glibc field struct re_pattern_buffer.fastmap 32 8
+glibc field struct re_pattern_buffer.re_nsub 48 8
+glibc field struct re_pattern_buffer.translate 40 8
+glibc field struct semid_ds.sem_nsems 80 8
+glibc field struct utmpx.ut_addr_v6 348 16
+glibc field struct utmpx.ut_tv 340 8
+glibc size struct __locale_struct 232 align 8
+glibc size struct argp 56 align 8
+glibc size struct argp_child 32 align 8
+glibc size struct argp_option 48 align 8
+glibc size struct argp_state 96 align 8
+glibc size struct cmsghdr 16 align 8
+glibc size struct dl_find_object 96 align 8
+glibc size struct drand48_data 24 align 8
+glibc size struct gaicb 56 align 8
+glibc size struct mallinfo 40 align 4
+glibc size struct mallinfo2 80 align 8
+glibc size struct obstack 88 align 8
+glibc size struct printf_info 20 align 4
+glibc size struct random_data 48 align 8
+glibc size struct re_pattern_buffer 64 align 8
+glibc size struct re_registers 24 align 8
+glibc size struct rusage 144 align 8
+glibc size struct sched_param 4 align 4
+glibc size struct sysinfo 112 align 8
+glibc size struct tcp_info 104 align 4
+glibc size struct utmpx 384 align 4
+musl  field struct msghdr.msg_controllen 40 4
+musl  field struct msghdr.msg_iovlen 24 4
+musl  field struct semid_ds.sem_nsems 80 2
+musl  field struct utmpx.ut_addr_v6 360 16
+musl  field struct utmpx.ut_tv 344 16
+musl  size struct cmsghdr 16 align 4
+musl  size struct rusage 272 align 8
+musl  size struct sched_param 48 align 8
+musl  size struct sysinfo 368 align 8
+musl  size struct tcp_info 232 align 8
+musl  size struct utmpx 400 align 8
+glibc size ucontext_t 968 align 8
+musl  size ucontext_t 936 align 8
