@@ -168,6 +168,5 @@ fn raise_thread_stack() {
 		musl::pthread_attr_init(&mut attr);
 		musl::pthread_attr_setstacksize(&mut attr, size as usize & !0xffff);
 		musl::pthread_setattr_default_np(&attr);
-		musl::pthread_attr_destroy(&mut attr);
 	}
 }

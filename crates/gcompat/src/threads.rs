@@ -299,6 +299,49 @@ unsafe extern "C" fn __pthread_unregister_cancel(buf: *mut UnwindBuf) {
 	unsafe { musl::_pthread_cleanup_pop((&raw mut (*buf).spare).cast(), 0) }
 }
 
+/// The two below also make cancellation wait for a cancellation point in between.
+/// The word behind musl's record keeps the old type.
+#[unsafe(no_mangle)]
+unsafe extern "C" fn __pthread_register_cancel_defer(buf: *mut UnwindBuf) {
+	const DEFERRED: c_int = 0;
+	let mut old = 0;
+	// SAFETY: as in __pthread_register_cancel.
+	unsafe {
+		musl::pthread_setcanceltype(DEFERRED, &mut old);
+		(*buf).spare[3] = old as usize as *mut c_void;
+		__pthread_register_cancel(buf);
+	}
+}
+
+#[unsafe(no_mangle)]
+unsafe extern "C" fn __pthread_unregister_cancel_restore(buf: *mut UnwindBuf) {
+	// SAFETY: undoes the call above.
+	unsafe {
+		__pthread_unregister_cancel(buf);
+		musl::pthread_setcanceltype((*buf).spare[3] as usize as c_int, core::ptr::null_mut());
+	}
+}
+
+/// `struct __pthread_cleanup_frame`, which old C++ headers put on the stack with
+/// this function as its destructor.
+#[repr(C)]
+struct Frame {
+	routine: unsafe extern "C" fn(*mut c_void),
+	arg: *mut c_void,
+	run: c_int,
+	kind: c_int,
+}
+
+#[unsafe(no_mangle)]
+unsafe extern "C" fn __pthread_cleanup_routine(f: *mut Frame) {
+	// SAFETY: the program filled in the frame.
+	unsafe {
+		if (*f).run != 0 {
+			((*f).routine)((*f).arg)
+		}
+	}
+}
+
 /// Go on ending the thread after one handler has run.
 #[unsafe(no_mangle)]
 unsafe extern "C" fn __pthread_unwind_next(_: *mut UnwindBuf) -> ! {
@@ -319,7 +362,7 @@ fn end_thread() -> ! {
 /// The kernel's number of a thread. musl does not hand it out, but the clock
 /// number of a thread contains it: the inverted thread ID above three flag bits.
 #[unsafe(no_mangle)]
-unsafe extern "C" fn pthread_gettid_np(t: *mut c_void) -> c_int {
+pub unsafe extern "C" fn pthread_gettid_np(t: *mut c_void) -> c_int {
 	let mut clock = 0;
 	// SAFETY: `t` is a live thread by contract and `clock` is writable.
 	if unsafe { musl::pthread_getcpuclockid(t, &mut clock) } == 0 { !(clock >> 3) } else { -1 }

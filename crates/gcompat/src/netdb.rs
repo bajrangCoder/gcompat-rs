@@ -89,27 +89,11 @@ unsafe fn notify(e: &Sigevent, pid: c_int, uid: u32) {
 	const SIGEV_SIGNAL: c_int = 0;
 	const SIGEV_THREAD: c_int = 2;
 	const SI_ASYNCNL: c_int = -60;
-	#[repr(C)]
-	struct Siginfo {
-		signo: c_int,
-		errno: c_int,
-		code: c_int,
-		pad: c_int,
-		pid: c_int,
-		uid: u32,
-		value: *mut c_void,
-		rest: [u64; 12],
-	}
-	const _: () = assert!(size_of::<Siginfo>() == 128);
-	#[cfg(target_arch = "aarch64")]
-	const SYS_RT_SIGQUEUEINFO: core::ffi::c_long = 138;
-	#[cfg(target_arch = "x86_64")]
-	const SYS_RT_SIGQUEUEINFO: core::ffi::c_long = 129;
 	match (e.notify, e.function) {
 		(SIGEV_SIGNAL, _) => {
-			let i = Siginfo { signo: e.signo, errno: 0, code: SI_ASYNCNL, pad: 0, pid, uid, value: e.value, rest: [0; 12] };
+			let i = abi::Siginfo::queued(e.signo, SI_ASYNCNL, pid, uid, e.value);
 			// SAFETY: a complete siginfo_t for our own process.
-			unsafe { musl::syscall(SYS_RT_SIGQUEUEINFO, pid, e.signo, &raw const i) };
+			unsafe { musl::syscall(abi::SYS_RT_SIGQUEUEINFO, pid, e.signo, &raw const i) };
 		}
 		// This thread has nothing else to do, so it can be the one that glibc
 		// would start. The requested attributes are not applied.
@@ -147,7 +131,7 @@ unsafe extern "C" fn getaddrinfo_a(mode: c_int, list: *const *mut Request, n: c_
 			(*request).result = core::ptr::null_mut();
 			let job = Box::into_raw(Box::new(Job { request, batch }));
 			let mut t = core::ptr::null_mut();
-			if musl::pthread_create(&mut t, core::ptr::null(), worker, job.cast()) == 0 {
+			if crate::attributes::pthread_create(&mut t, core::ptr::null(), worker, job.cast()) == 0 {
 				musl::pthread_detach(t);
 			} else {
 				drop(Box::from_raw(job));
