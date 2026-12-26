@@ -6,7 +6,7 @@ arch=$(uname -m)
 one() {
 	f=$1 dir=$(basename "$(dirname "$1")") name=$(basename "${1%.*}")
 	out=tests/out/$arch/bin/$dir/$name
-	[ "$out" -nt "$f" ] && [ "$out" -nt tests/conformance/check.h ] && return
+	[ "$out" -nt "$f" ] && [ "$out" -nt tests/conformance/check.h ] && [ "$out" -nt tests/conformance/all_types.h ] && return
 	case $f in *.cc) cc=g++ ;; *) cc=gcc ;; esac
 	# shellcheck disable=SC2046
 	$cc -O1 -w "$f" -o "$out" $(sed -n 's|^// cflags: ||p' "$f") || echo "$f: does not compile"

@@ -91,10 +91,10 @@ if [ "$what" = all ] || [ "$what" = conformance ]; then
 	judge conformance
 	# The one C++ test that needs a libstdc++ built for glibc. On x86_64 that
 	# library does not load yet, see docs/porting.md.
-	[ "$arch" = x86_64 ] || docker exec "gcrs-$id-ours" sh -c "mkdir -p /usr/lib/gcompat-rs; cp /w/tests/out/$arch/glibc-libstdc++/* /usr/lib/gcompat-rs/
+	[ "$arch" = x86_64 ] || { docker exec "gcrs-$id-ours" sh -c "mkdir -p /usr/lib/gcompat-rs; cp /w/tests/out/$arch/glibc-libstdc++/* /usr/lib/gcompat-rs/
 		/w/tests/out/$arch/bin/conformance/cxx_streams >/dev/null 2>&1; r=\$?; rm -r /usr/lib/gcompat-rs; exit \$r" &&
 		echo "gcompat-rs: cxx_streams passes with a glibc-built libstdc++" ||
-		{ echo "gcompat-rs: cxx_streams fails even with a glibc-built libstdc++"; status=1; }
+		{ echo "gcompat-rs: cxx_streams fails even with a glibc-built libstdc++"; status=1; }; }
 fi
 if [ "$what" = all ] || [ "$what" = programs ]; then
 	tests/programs/fetch.sh
