@@ -17,6 +17,10 @@ fn main() {
 		if only.is_some_and(|a| !a.iter().any(|a| a.as_str() == Some(&arch))) {
 			continue;
 		}
+		// Written in Rust on this architecture.
+		if v.get("rust").and_then(|a| a.as_array()).is_some_and(|a| a.iter().any(|a| a.as_str() == Some(&arch))) {
+			continue;
+		}
 		let to = v["to"].as_str().expect("forward.to");
 		let jump = match arch.as_str() {
 			"x86_64" => format!("jmp {to}@PLT"),

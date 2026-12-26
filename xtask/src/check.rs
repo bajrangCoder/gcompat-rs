@@ -58,6 +58,7 @@ pub fn run(args: &[String]) -> Result {
 			_ => {}
 		}
 		if let Kind::Forward(to) = &s.kind
+			&& !s.rust.iter().any(|a| a == arch)
 			&& !musl.contains(to)
 			&& !manifest.get(to).is_some_and(|t| t.exported())
 		{
@@ -112,7 +113,10 @@ fn test_source(name: &str) -> Option<String> {
 }
 
 fn mentions(text: &str, name: &str) -> bool {
-	text.split(|c: char| !c.is_ascii_alphanumeric() && c != '_').any(|w| w == name)
+	let word = |name: &str| text.split(|c: char| !c.is_ascii_alphanumeric() && c != '_').any(|w| w == name);
+	// That header derives the names for the other types from the one for double.
+	let suffixes = ["f", "l", "f32", "f32x", "f64", "f64x", "f128"];
+	word(name) || text.contains("#include \"all_types.h\"") && suffixes.iter().any(|x| name.strip_suffix(x).is_some_and(word))
 }
 
 fn sources(dir: &Path) -> Result<Vec<(String, String)>> {

@@ -24,6 +24,8 @@ pub struct Symbol {
 	pub test: String,
 	pub arch: Option<Vec<String>>,
 	pub limits: Option<String>,
+	/// Architectures where a forward is written in Rust instead.
+	pub rust: Vec<String>,
 }
 
 pub type Manifest = BTreeMap<String, Symbol>;
@@ -50,7 +52,7 @@ pub fn load() -> Result<Manifest> {
 			let allowed: &[&str] = match section.as_str() {
 				"implemented" => &["since", "test", "arch", "limits"],
 				"override" => &["since", "test", "arch", "limits", "why"],
-				"forward" => &["since", "test", "arch", "limits", "to"],
+				"forward" => &["since", "test", "arch", "limits", "to", "rust"],
 				"failing" => &["since", "test", "arch", "why"],
 				"unsupported" => &["since", "why"],
 				_ => return Err(format!("symbols.toml: unknown section [{section}]")),
@@ -68,8 +70,10 @@ pub fn load() -> Result<Manifest> {
 				_ => Kind::Unsupported(need("why")?),
 			};
 			let test = if matches!(kind, Kind::Unsupported(_)) { String::new() } else { need("test")? };
-			let arch = t.get("arch").and_then(|v| v.as_array()).map(|a| a.iter().filter_map(|v| v.as_str()).map(String::from).collect());
-			let s = Symbol { kind, since: need("since")?, test, arch, limits: get("limits") };
+			let list =
+				|k: &str| t.get(k).and_then(|v| v.as_array()).map(|a| a.iter().filter_map(|v| v.as_str()).map(String::from).collect());
+			let (arch, rust) = (list("arch"), list("rust").unwrap_or_default());
+			let s = Symbol { kind, since: need("since")?, test, arch, limits: get("limits"), rust };
 			if out.insert(name.clone(), s).is_some() {
 				return Err(at("listed twice"));
 			}
