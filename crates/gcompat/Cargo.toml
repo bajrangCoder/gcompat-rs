@@ -1,0 +1,20 @@
+[package]
+name = "gcompat-rs"
+description = "glibc compatibility library for musl"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "gcompat_rs"
+crate-type = ["cdylib"]
+test = false
+doctest = false
+
+[build-dependencies]
+toml = "0.9"
+
+[lints]
+workspace = true
