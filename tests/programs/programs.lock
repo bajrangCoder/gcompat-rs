@@ -1,0 +1,8 @@
+# name  sha256  url
+marksman 63ee15f8e766cdc1dc9546a15755077af7adf02b46777eb3b579e9ad1b79e7d0 https://github.com/artempyanykh/marksman/releases/download/2026-12-18/marksman-linux-arm64
+luau-lsp 840f1a91119fccf677bedebc695bc7ec74cb72be130cab890d7dcc733517036b https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.71.0/luau-lsp-linux-arm64.zip
+rust-analyzer 4f541d0f7a0d2960bceb84429d4bf572ae50bc5aca9dc05034cb5529e3ab257d https://github.com/rust-lang/rust-analyzer/releases/download/2026-12-21/rust-analyzer-aarch64-unknown-linux-gnu.gz
+deno 1bd35139f9c0834e9b79d251584109cbe645954262f6378de313dae527d98e2c https://github.com/denoland/deno/releases/download/v2.9.10/deno-aarch64-unknown-linux-gnu.zip
+node 445cbe20f8dd106dabd470c81bcb0f7758684dac81dc2b68dffcb8af6de927b5 https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-arm64.tar.gz
+dart-sdk 7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5 https://storage.googleapis.com/dart-archive/channels/stable/release/3.14.5/sdk/dartsdk-linux-arm64-release.zip
+lua-language-server daf2d6378fb77f33276918503e2bef365c68f5b53961e0a6a66ae22657340e6d https://github.com/LuaLS/lua-language-server/releases/download/3.19.4/lua-language-server-3.19.4-linux-arm64.tar.gz
