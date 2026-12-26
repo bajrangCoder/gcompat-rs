@@ -10,7 +10,6 @@ type File = c_void;
 type Dir = c_void;
 type Wchar = i32;
 type Wint = u32;
-type Start = unsafe extern "C" fn(*mut c_void) -> *mut c_void;
 
 unsafe extern "C" {
 	// Memory
@@ -45,25 +44,34 @@ unsafe extern "C" {
 	pub fn getdomainname(d: *mut c_char, n: usize) -> c_int;
 	pub fn getlogin_r(d: *mut c_char, n: usize) -> c_int;
 	pub fn syscall(n: c_long, ...) -> c_long;
+	pub fn setrlimit(what: c_int, l: *const [u64; 2]) -> c_int;
+	pub fn sigprocmask(how: c_int, new: *const c_void, old: *mut c_void) -> c_int;
+	pub fn sigaction(sig: c_int, new: *const c_void, old: *mut c_void) -> c_int;
+	pub fn qsort(p: *mut c_void, n: usize, size: usize, f: unsafe extern "C" fn(*const c_void, *const c_void) -> c_int);
 	pub fn sigpause(sig: c_int) -> c_int;
 	pub fn sigsuspend(set: *const c_void) -> c_int;
 	pub fn clock_gettime(clock: c_int, t: *mut Timespec) -> c_int;
-	pub fn posix_spawn(
-		pid: *mut c_int,
-		path: *const c_char,
-		fa: *const c_void,
-		attr: *const c_void,
-		argv: *const *mut c_char,
-		envp: *const *mut c_char,
-	) -> c_int;
-	pub fn posix_spawnp(
-		pid: *mut c_int,
-		file: *const c_char,
-		fa: *const c_void,
-		attr: *const c_void,
-		argv: *const *mut c_char,
-		envp: *const *mut c_char,
-	) -> c_int;
+	pub fn clock_getres(clock: c_int, t: *mut Timespec) -> c_int;
+	pub fn adjtimex(t: *mut c_void) -> c_int;
+	pub fn getdate(s: *const c_char) -> *mut c_void;
+	pub static getdate_err: c_int;
+	pub fn posix_spawnattr_getsigdefault(a: *const c_void, set: *mut c_void) -> c_int;
+	pub fn posix_spawnattr_getsigmask(a: *const c_void, set: *mut c_void) -> c_int;
+	pub fn posix_spawnattr_getpgroup(a: *const c_void, group: *mut c_int) -> c_int;
+	pub fn execve(path: *const c_char, argv: *const *mut c_char, envp: *const *mut c_char) -> c_int;
+	pub fn execvpe(file: *const c_char, argv: *const *mut c_char, envp: *const *mut c_char) -> c_int;
+	pub fn waitpid(pid: c_int, status: *mut c_int, flags: c_int) -> c_int;
+	pub fn _exit(status: c_int) -> !;
+	pub fn setsid() -> c_int;
+	pub fn setpgid(pid: c_int, group: c_int) -> c_int;
+	pub fn getpgid(pid: c_int) -> c_int;
+	pub fn tcsetpgrp(fd: c_int, group: c_int) -> c_int;
+	pub fn chdir(path: *const c_char) -> c_int;
+	pub fn fchdir(fd: c_int) -> c_int;
+	pub fn dup2(from: c_int, to: c_int) -> c_int;
+	pub fn fcntl(fd: c_int, what: c_int, ...) -> c_int;
+	pub fn mmap(at: *mut c_void, n: usize, prot: c_int, flags: c_int, fd: c_int, off: i64) -> *mut c_void;
+	pub fn munmap(at: *mut c_void, n: usize) -> c_int;
 	pub fn __cxa_atexit(f: Option<unsafe extern "C" fn(*mut c_void)>, arg: *mut c_void, dso: *mut c_void) -> c_int;
 	pub fn __assert_fail(expr: *const c_char, file: *const c_char, line: c_int, func: *const c_char) -> !;
 	pub fn __errno_location() -> *mut c_int;
@@ -87,6 +95,9 @@ unsafe extern "C" {
 	pub fn pread(fd: c_int, p: *mut c_void, n: usize, at: i64) -> isize;
 	pub fn write(fd: c_int, p: *const c_void, n: usize) -> isize;
 	pub fn lseek(fd: c_int, at: i64, from: c_int) -> i64;
+	pub fn ioctl(fd: c_int, what: c_int, ...) -> c_int;
+	pub fn posix_openpt(flags: c_int) -> c_int;
+	pub fn fstat(fd: c_int, out: *mut Stat) -> c_int;
 	pub fn stat(path: *const c_char, out: *mut Stat) -> c_int;
 	pub fn lstat(path: *const c_char, out: *mut Stat) -> c_int;
 	pub fn readlink(path: *const c_char, d: *mut c_char, n: usize) -> isize;
@@ -97,11 +108,12 @@ unsafe extern "C" {
 	pub fn ptsname_r(fd: c_int, d: *mut c_char, n: usize) -> c_int;
 	pub fn tmpnam(d: *mut c_char) -> *mut c_char;
 	pub fn opendir(path: *const c_char) -> *mut Dir;
+	pub fn fdopendir(fd: c_int) -> *mut Dir;
 	pub fn readdir(d: *mut Dir) -> *mut Dirent;
 	pub fn closedir(d: *mut Dir) -> c_int;
-	pub fn dirfd(d: *mut Dir) -> c_int;
 	pub fn getdents(fd: c_int, p: *mut c_void, n: usize) -> c_int;
 	pub fn socket(family: c_int, kind: c_int, proto: c_int) -> c_int;
+	pub fn bind(fd: c_int, to: *const c_void, len: c_uint) -> c_int;
 	pub fn connect(fd: c_int, to: *const c_void, len: c_uint) -> c_int;
 	pub fn poll(fds: *mut c_void, n: usize, ms: c_int) -> c_int;
 	pub fn ppoll(fds: *mut c_void, n: usize, t: *const c_void, mask: *const c_void) -> c_int;
@@ -111,7 +123,6 @@ unsafe extern "C" {
 	pub static stdin: *mut File;
 	pub static stdout: *mut File;
 	pub static stderr: *mut File;
-	pub fn fopen(path: *const c_char, mode: *const c_char) -> *mut File;
 	pub fn fclose(f: *mut File) -> c_int;
 	pub fn fflush(f: *mut File) -> c_int;
 	pub fn ferror(f: *mut File) -> c_int;
@@ -168,6 +179,7 @@ unsafe extern "C" {
 	pub fn wcscat(d: *mut Wchar, s: *const Wchar) -> *mut Wchar;
 	pub fn wcsncat(d: *mut Wchar, s: *const Wchar, n: usize) -> *mut Wchar;
 	pub fn wcrtomb(d: *mut c_char, c: Wchar, st: *mut c_void) -> usize;
+	pub fn mbrtowc(d: *mut Wchar, s: *const c_char, n: usize, st: *mut c_void) -> usize;
 	pub fn wctomb(d: *mut c_char, c: Wchar) -> c_int;
 	pub fn mbstowcs(d: *mut Wchar, s: *const c_char, n: usize) -> usize;
 	pub fn wcstombs(d: *mut c_char, s: *const Wchar, n: usize) -> usize;
@@ -200,10 +212,12 @@ unsafe extern "C" {
 	pub fn pthread_getspecific(k: u32) -> *mut c_void;
 	pub fn pthread_setspecific(k: u32, v: *const c_void) -> c_int;
 	pub fn pthread_attr_init(a: *mut PthreadAttr) -> c_int;
-	pub fn pthread_attr_destroy(a: *mut PthreadAttr) -> c_int;
+	pub fn pthread_attr_getdetachstate(a: *const PthreadAttr, out: *mut c_int) -> c_int;
+	pub fn pthread_sigmask(how: c_int, new: *const c_void, old: *mut c_void) -> c_int;
+	pub fn pthread_setcanceltype(new: c_int, old: *mut c_int) -> c_int;
+	pub fn sched_setaffinity(pid: c_int, n: usize, set: *const c_void) -> c_int;
 	pub fn pthread_attr_setstacksize(a: *mut PthreadAttr, n: usize) -> c_int;
 	pub fn pthread_setattr_default_np(a: *const PthreadAttr) -> c_int;
-	pub fn pthread_create(t: *mut *mut c_void, a: *const PthreadAttr, f: Start, arg: *mut c_void) -> c_int;
 	pub fn pthread_detach(t: *mut c_void) -> c_int;
 	pub fn pthread_join(t: *mut c_void, r: *mut *mut c_void) -> c_int;
 	pub fn pthread_timedjoin_np(t: *mut c_void, r: *mut *mut c_void, at: *const Timespec) -> c_int;
@@ -235,6 +249,16 @@ unsafe extern "C" {
 		n: c_int,
 	) -> c_int;
 	pub fn res_send(msg: *const u8, len: c_int, out: *mut u8, n: c_int) -> c_int;
+	pub fn gethostbyname2_r(
+		name: *const c_char,
+		family: c_int,
+		h: *mut c_void,
+		buf: *mut c_char,
+		n: usize,
+		out: *mut *mut c_void,
+		e: *mut c_int,
+	) -> c_int;
+	pub fn getpwuid_r(uid: c_uint, p: *mut c_void, buf: *mut c_char, n: usize, out: *mut *mut c_void) -> c_int;
 	pub fn getpwent() -> *mut c_void;
 	pub fn getgrent() -> *mut c_void;
 	pub fn getprotoent() -> *mut c_void;

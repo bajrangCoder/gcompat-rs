@@ -157,7 +157,27 @@ pub struct Dirent {
 	pub name: [u8; 256],
 }
 
+/// `siginfo_t` of a signal that a program sent with a value.
+#[repr(C)]
+pub struct Siginfo {
+	signo: c_int,
+	errno: c_int,
+	code: c_int,
+	pad: c_int,
+	pid: c_int,
+	uid: u32,
+	value: *mut c_void,
+	rest: [u64; 12],
+}
+
+impl Siginfo {
+	pub fn queued(signo: c_int, code: c_int, pid: c_int, uid: u32, value: *mut c_void) -> Siginfo {
+		Siginfo { signo, errno: 0, code, pad: 0, pid, uid, value, rest: [0; 12] }
+	}
+}
+
 layout! {
+	Siginfo = "siginfo_t" { code = "si_code", pid = "si_pid", value = "si_value" };
 	Timespec = "struct timespec" {};
 	PthreadAttr = "pthread_attr_t" {};
 	PthreadMutex = "pthread_mutex_t" {};
@@ -182,6 +202,13 @@ syscalls! {
 	SYS_SCHED_SETSCHEDULER = 119, 144;
 	SYS_SCHED_GETSCHEDULER = 120, 145;
 	SYS_SCHED_GETPARAM = 121, 143;
+	SYS_TGKILL = 131, 234;
+	SYS_RT_SIGQUEUEINFO = 138, 129;
+	SYS_SETRESGID = 149, 119;
+	SYS_SETRESUID = 147, 117;
+	SYS_CLONE = 220, 56;
+	SYS_RT_TGSIGQUEUEINFO = 240, 297;
+	SYS_CLONE3 = 435, 435;
 	SYS_GETCPU = 168, 309;
 	SYS_SCHED_SETATTR = 274, 314;
 	SYS_SCHED_GETATTR = 275, 315;

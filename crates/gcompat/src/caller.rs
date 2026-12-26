@@ -27,6 +27,7 @@ macro_rules! with_caller {
 			core::arch::naked_asm!(crate::caller::with_caller!(@x86 $index), "jmp {f}", f = sym $imp, options(att_syntax));
 		}
 	};
+	(@x86 1) => { "mov (%rsp), %rsi" };
 	(@x86 2) => { "mov (%rsp), %rdx" };
 	(@x86 3) => { "mov (%rsp), %rcx" };
 	(@x86 4) => { "mov (%rsp), %r8" };
@@ -37,9 +38,12 @@ pub(crate) use with_caller;
 // musl never unmaps a library, so an answer for a page stays right.
 static CACHE: [AtomicUsize; 64] = [const { AtomicUsize::new(0) }; 64];
 
-struct Query {
+struct Query<'a> {
 	addr: usize,
-	glibc: bool,
+	/// A version, or the beginning of one.
+	version: &'a [u8],
+	whole: bool,
+	found: bool,
 }
 
 /// True when `addr` lies in an object linked against glibc symbol versions.
@@ -52,15 +56,24 @@ pub fn is_glibc(addr: usize) -> bool {
 	}
 	// JIT-generated code belongs to no object; it can only follow glibc's rules,
 	// because the program that wrote it does.
-	let mut q = Query { addr, glibc: true };
+	let mut q = Query { addr, version: b"GLIBC_", whole: false, found: true };
 	// SAFETY: the callback matches the C signature and gets `q` back.
 	unsafe { musl::dl_iterate_phdr(visit, (&raw mut q).cast()) };
-	slot.store(page << 1 | q.glibc as usize, Relaxed);
-	q.glibc
+	slot.store(page << 1 | q.found as usize, Relaxed);
+	q.found
+}
+
+/// Whether the object at `addr` was linked against this very version, which
+/// tells which of two versions of a symbol it wants.
+pub fn needs(addr: usize, version: &CStr) -> bool {
+	let mut q = Query { addr, version: version.to_bytes(), whole: true, found: false };
+	// SAFETY: as above.
+	unsafe { musl::dl_iterate_phdr(visit, (&raw mut q).cast()) };
+	q.found
 }
 
 unsafe extern "C" fn visit(info: *mut abi::DlPhdrInfo, _: usize, q: *mut c_void) -> c_int {
-	// SAFETY: musl passes a valid record; `q` is the Query of `is_glibc`. The
+	// SAFETY: musl passes a valid record; `q` is the Query of the functions above. The
 	// dynamic section and version list of a loaded object stay mapped, and musl
 	// leaves the addresses in it unrelocated.
 	unsafe {
@@ -71,7 +84,7 @@ unsafe extern "C" fn visit(info: *mut abi::DlPhdrInfo, _: usize, q: *mut c_void)
 		if !ph.iter().any(|p| p.kind == PT_LOAD && (base + p.vaddr..base + p.vaddr + p.memsz).contains(&q.addr)) {
 			return 0;
 		}
-		q.glibc = false;
+		q.found = false;
 		let Some(d) = ph.iter().find(|p| p.kind == PT_DYNAMIC) else { return 1 };
 		let (mut strings, mut need) = (0, 0);
 		let mut d = (base + d.vaddr) as *const [usize; 2];
@@ -94,8 +107,9 @@ unsafe extern "C" fn visit(info: *mut abi::DlPhdrInfo, _: usize, q: *mut c_void)
 			loop {
 				// Elf_Vernaux: hash u32, flags u16, other u16, name, next.
 				let [_, _, name, step] = *a.cast::<[u32; 4]>();
-				if CStr::from_ptr((base + strings + name as usize) as *const _).to_bytes().starts_with(b"GLIBC_") {
-					q.glibc = true;
+				let v = CStr::from_ptr((base + strings + name as usize) as *const _).to_bytes();
+				if if q.whole { v == q.version } else { v.starts_with(q.version) } {
+					q.found = true;
 					return 1;
 				}
 				if step == 0 {

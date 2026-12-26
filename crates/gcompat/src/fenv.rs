@@ -80,3 +80,105 @@ extern "C" fn fedisableexcept(e: c_int) -> c_int {
 	imp::set(old & !e);
 	old
 }
+
+// ---- C23: modes and single flags -------------------------------------------------
+
+/// `femode_t`: everything of the environment except the raised flags.
+#[cfg(target_arch = "aarch64")]
+mod modes {
+	use super::*;
+	pub type Modes = u32;
+	pub const DEFAULT: Modes = 0;
+
+	pub fn get() -> Modes {
+		let v: u64;
+		// SAFETY: reads a control register.
+		unsafe { asm!("mrs {}, fpcr", out(reg) v, options(nomem, nostack)) };
+		v as u32
+	}
+	pub fn set(m: Modes) {
+		// SAFETY: the caller asked for these modes.
+		unsafe { asm!("msr fpcr, {}", in(reg) m as u64, options(nomem, nostack)) };
+	}
+	pub fn raise(e: c_int) {
+		// SAFETY: sets status bits, which never traps.
+		unsafe {
+			asm!("mrs {t}, fpsr", "orr {t}, {t}, {e}", "msr fpsr, {t}", t = out(reg) _, e = in(reg) (e & imp::ALL) as u64, options(nomem, nostack))
+		}
+	}
+}
+
+#[cfg(target_arch = "x86_64")]
+mod modes {
+	use super::*;
+	#[repr(C)]
+	#[derive(Clone, Copy)]
+	pub struct Modes {
+		control: u16,
+		reserved: u16,
+		sse: u32,
+	}
+	pub const DEFAULT: Modes = Modes { control: 0x37f, reserved: 0, sse: 0x1f80 };
+	const FLAGS: u32 = 0x3f;
+
+	fn sse() -> u32 {
+		let mut v = 0u32;
+		// SAFETY: stores the register in the given variable.
+		unsafe { asm!("stmxcsr [{}]", in(reg) &mut v, options(nostack)) };
+		v
+	}
+	fn set_sse(v: u32) {
+		// SAFETY: only valid bits: they come from `sse` or a saved Modes.
+		unsafe { asm!("ldmxcsr [{}]", in(reg) &v, options(nostack)) };
+	}
+	pub fn get() -> Modes {
+		let mut control = 0u16;
+		// SAFETY: stores the control word in the given variable.
+		unsafe { asm!("fnstcw [{}]", in(reg) &mut control, options(nostack)) };
+		Modes { control, reserved: 0, sse: sse() & !FLAGS }
+	}
+	pub fn set(m: Modes) {
+		// SAFETY: the caller asked for these modes.
+		unsafe { asm!("fldcw [{}]", in(reg) &m.control, options(nostack)) };
+		set_sse(sse() & FLAGS | m.sse & !FLAGS);
+	}
+	pub fn raise(e: c_int) {
+		set_sse(sse() | (e & imp::ALL) as u32);
+	}
+}
+use modes::Modes;
+crate::abi::layout! { Modes = "femode_t" {}; }
+
+#[unsafe(no_mangle)]
+unsafe extern "C" fn fegetmode(m: *mut Modes) -> c_int {
+	// SAFETY: `m` is writable by contract.
+	unsafe { *m = modes::get() };
+	0
+}
+
+/// The address -1 is FE_DFL_MODE.
+#[unsafe(no_mangle)]
+unsafe extern "C" fn fesetmode(m: *const Modes) -> c_int {
+	// SAFETY: any other address is valid by contract.
+	modes::set(if m as usize == usize::MAX { modes::DEFAULT } else { unsafe { *m } });
+	0
+}
+
+/// Sets flags without a trap.
+#[unsafe(no_mangle)]
+extern "C" fn fesetexcept(e: c_int) -> c_int {
+	modes::raise(e);
+	0
+}
+
+#[cfg(target_arch = "aarch64")]
+type Flags = u32;
+#[cfg(target_arch = "x86_64")]
+type Flags = u16;
+crate::abi::layout! { Flags = "fexcept_t" {}; }
+
+#[unsafe(no_mangle)]
+unsafe extern "C" fn fetestexceptflag(saved: *const Flags, e: c_int) -> c_int {
+	// SAFETY: fegetexceptflag filled it in.
+	unsafe { *saved as c_int & e & imp::ALL }
+}

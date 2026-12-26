@@ -14,10 +14,14 @@
 __asprintf_chk = { since = "2.17", test = "fortify_printf" }
 __assert = { since = "2.17", test = "assert_h" }
 __assert_perror_fail = { since = "2.17", test = "assert_h" }
+__b64_ntop = { since = "2.17", test = "public_misc" }
+__b64_pton = { since = "2.17", test = "public_misc" }
 __chk_fail = { since = "2.17", test = "fortify_fail" }
 __cmsg_nxthdr = { since = "2.17", test = "misc_system" }
 __confstr_chk = { since = "2.17", test = "fortify_io" }
 __cxa_thread_atexit_impl = { since = "2.18", test = "cxa_thread_atexit" }
+__cyg_profile_func_enter = { since = "2.17", test = "public_misc" }
+__cyg_profile_func_exit = { since = "2.17", test = "public_misc" }
 __dprintf_chk = { since = "2.17", test = "fortify_printf" }
 __explicit_bzero_chk = { since = "2.25", test = "fortify_string" }
 __fdelt_chk = { since = "2.17", test = "fortify_io" }
@@ -30,6 +34,7 @@ __finitef128 = { since = "2.26", test = "math_quad", arch = ["x86_64"] }
 __finitel = { since = "2.17", test = "math_classify" }
 __fpclassifyf128 = { since = "2.26", test = "math_quad", arch = ["x86_64"] }
 __fprintf_chk = { since = "2.17", test = "fortify_printf" }
+__fpu_control = { since = "2.17", test = "public_misc", limits = "a changed value has no effect" }
 __fread_chk = { since = "2.17", test = "fortify_io" }
 __fread_unlocked_chk = { since = "2.17", test = "fortify_io" }
 __fwprintf_chk = { since = "2.17", test = "fortify_printf" }
@@ -45,6 +50,7 @@ __gets_chk = { since = "2.17", test = "fortify_io" }
 __getwd_chk = { since = "2.17", test = "fortify_io" }
 __inet_ntop_chk = { since = "2.42", test = "glibc_2_44" }
 __inet_pton_chk = { since = "2.42", test = "glibc_2_44" }
+__isascii_l = { since = "2.17", test = "public_misc" }
 __iscanonicall = { since = "2.25", test = "math_quad", arch = ["x86_64"] }
 __isctype = { since = "2.17", test = "old_names" }
 __iseqsig = { since = "2.25", test = "math_order" }
@@ -86,6 +92,7 @@ __issignalingl = { since = "2.18", test = "math_order" }
 __j0l_finite = { since = "2.17", test = "math_long_double" }
 __j1l_finite = { since = "2.17", test = "math_long_double" }
 __jnl_finite = { since = "2.17", test = "math_long_double" }
+__libc_freeres = { since = "2.17", test = "public_misc", limits = "frees nothing" }
 __libc_sa_len = { since = "2.17", test = "misc_system" }
 __libc_single_threaded = { since = "2.32", test = "misc_system", limits = "always 0, which only costs an atomic operation" }
 __libc_stack_end = { since = "2.17", test = "start_main" }
@@ -109,8 +116,11 @@ __ppoll_chk = { since = "2.17", test = "fortify_io" }
 __pread64_chk = { since = "2.17", test = "fortify_io" }
 __pread_chk = { since = "2.17", test = "fortify_io" }
 __printf_chk = { since = "2.17", test = "fortify_printf" }
+__pthread_cleanup_routine = { since = "2.17", test = "thread_attributes" }
 __pthread_register_cancel = { since = "2.17", test = "thread_cancel" }
+__pthread_register_cancel_defer = { since = "2.17", test = "cleanup_defer" }
 __pthread_unregister_cancel = { since = "2.17", test = "thread_cancel" }
+__pthread_unregister_cancel_restore = { since = "2.17", test = "cleanup_defer" }
 __pthread_unwind_next = { since = "2.17", test = "thread_cancel" }
 __ptsname_r_chk = { since = "2.17", test = "fortify_io" }
 __read_chk = { since = "2.17", test = "fortify_io" }
@@ -142,6 +152,7 @@ __strtod_internal = { since = "2.17", test = "strto_internal" }
 __strtof_internal = { since = "2.17", test = "strto_internal" }
 __swprintf_chk = { since = "2.17", test = "fortify_printf" }
 __syslog_chk = { since = "2.17", test = "fortify_printf" }
+__toascii_l = { since = "2.17", test = "public_misc" }
 __ttyname_r_chk = { since = "2.17", test = "fortify_io" }
 __vasprintf_chk = { since = "2.17", test = "fortify_printf" }
 __vdprintf_chk = { since = "2.17", test = "fortify_printf" }
@@ -181,6 +192,9 @@ __y0l_finite = { since = "2.17", test = "math_long_double" }
 __y1l_finite = { since = "2.17", test = "math_long_double" }
 __ynl_finite = { since = "2.17", test = "math_long_double" }
 _dl_find_object = { since = "2.35", test = "dl_lookup" }
+_libc_intl_domainname = { since = "2.17", test = "public_misc" }
+_nl_default_dirname = { since = "2.17", test = "public_misc" }
+_nl_msg_cat_cntr = { since = "2.17", test = "public_misc" }
 _obstack_allocated_p = { since = "2.17", test = "obstack" }
 _obstack_begin = { since = "2.17", test = "obstack" }
 _obstack_begin_1 = { since = "2.17", test = "obstack" }
@@ -189,6 +203,8 @@ _obstack_newchunk = { since = "2.17", test = "obstack" }
 acospi = { since = "2.41", test = "math_c23" }
 acospif = { since = "2.41", test = "math_c23" }
 acospil = { since = "2.41", test = "math_c23" }
+addseverity = { since = "2.17", test = "public_misc" }
+aio_init = { since = "2.17", test = "public_misc", limits = "the hints are ignored" }
 arc4random = { since = "2.36", test = "arc4random" }
 arc4random_buf = { since = "2.36", test = "arc4random" }
 arc4random_uniform = { since = "2.36", test = "arc4random" }
@@ -226,10 +242,18 @@ atanpil = { since = "2.41", test = "math_c23" }
 backtrace = { since = "2.17", test = "backtrace" }
 backtrace_symbols = { since = "2.17", test = "backtrace" }
 backtrace_symbols_fd = { since = "2.17", test = "backtrace" }
+bindresvport = { since = "2.17", test = "public_misc" }
+c8rtomb = { since = "2.36", test = "public_misc" }
 canonicalize = { since = "2.25", test = "math_order" }
 canonicalize_file_name = { since = "2.17", test = "misc_system" }
 canonicalizef = { since = "2.25", test = "math_order" }
 canonicalizel = { since = "2.25", test = "math_order" }
+cfgetibaud = { since = "2.42", test = "termios_speed" }
+cfgetobaud = { since = "2.42", test = "termios_speed" }
+cfsetbaud = { since = "2.42", test = "termios_speed" }
+cfsetibaud = { since = "2.42", test = "termios_speed" }
+cfsetobaud = { since = "2.42", test = "termios_speed" }
+chflags = { since = "2.17", test = "public_misc" }
 clog10 = { since = "2.17", test = "math_c23" }
 clog10f = { since = "2.17", test = "math_c23" }
 clog10l = { since = "2.17", test = "math_c23" }
@@ -250,7 +274,13 @@ dmull = { since = "2.28", test = "math_narrow" }
 drand48_r = { since = "2.17", test = "random_r" }
 dsqrtl = { since = "2.35", test = "math_narrow" }
 dsubl = { since = "2.28", test = "math_narrow" }
+dysize = { since = "2.17", test = "public_misc" }
 ecvt_r = { since = "2.17", test = "number_format" }
+endaliasent = { since = "2.17", test = "databases" }
+endfsent = { since = "2.17", test = "databases" }
+endnetgrent = { since = "2.17", test = "databases" }
+endrpcent = { since = "2.17", test = "databases" }
+endsgent = { since = "2.17", test = "databases" }
 envz_add = { since = "2.17", test = "argz" }
 envz_entry = { since = "2.17", test = "argz" }
 envz_get = { since = "2.17", test = "argz" }
@@ -285,16 +315,24 @@ f64xsqrtf128 = { since = "2.35", test = "math_narrow" }
 f64xsubf128 = { since = "2.28", test = "math_narrow" }
 fadd = { since = "2.28", test = "math_narrow" }
 faddl = { since = "2.28", test = "math_narrow" }
+fchflags = { since = "2.17", test = "public_misc" }
+fcloseall = { since = "2.17", test = "public_misc", limits = "writes the streams out but leaves them open" }
 fcvt_r = { since = "2.17", test = "number_format" }
 fdiv = { since = "2.28", test = "math_narrow" }
 fdivl = { since = "2.28", test = "math_narrow" }
 fedisableexcept = { since = "2.17", test = "fenv_bessel" }
 feenableexcept = { since = "2.17", test = "fenv_bessel" }
 fegetexcept = { since = "2.17", test = "fenv_bessel" }
+fegetmode = { since = "2.25", test = "fenv_modes" }
+fesetexcept = { since = "2.25", test = "fenv_modes" }
+fesetmode = { since = "2.25", test = "fenv_modes" }
+fetestexceptflag = { since = "2.25", test = "fenv_modes" }
 ffma = { since = "2.35", test = "math_narrow" }
 ffmal = { since = "2.35", test = "math_narrow" }
 fgetgrent_r = { since = "2.17", test = "databases_r" }
 fgetpwent_r = { since = "2.17", test = "databases_r" }
+fgetsgent = { since = "2.17", test = "databases" }
+fgetsgent_r = { since = "2.17", test = "databases" }
 fgetspent_r = { since = "2.17", test = "databases_r" }
 finitel = { since = "2.17", test = "math_classify" }
 fmaximum = { since = "2.35", test = "math_order" }
@@ -352,22 +390,49 @@ gai_cancel = { since = "2.17", test = "getaddrinfo_a", limits = "running lookups
 gai_error = { since = "2.17", test = "getaddrinfo_a" }
 gai_suspend = { since = "2.17", test = "getaddrinfo_a" }
 getaddrinfo_a = { since = "2.17", test = "getaddrinfo_a" }
+getaliasbyname = { since = "2.17", test = "databases" }
+getaliasbyname_r = { since = "2.17", test = "databases" }
+getaliasent = { since = "2.17", test = "databases" }
+getaliasent_r = { since = "2.17", test = "databases" }
 getcontext = { since = "2.17", test = "ucontext" }
 getcpu = { since = "2.29", test = "syscalls" }
+getdate_r = { since = "2.17", test = "public_misc" }
 getdirentries = { since = "2.17", test = "syscalls" }
+getfsent = { since = "2.17", test = "databases" }
+getfsfile = { since = "2.17", test = "databases" }
+getfsspec = { since = "2.17", test = "databases" }
 getgrent_r = { since = "2.17", test = "databases_r" }
+gethostent_r = { since = "2.17", test = "databases" }
+getnetbyaddr_r = { since = "2.17", test = "databases" }
+getnetbyname_r = { since = "2.17", test = "databases" }
+getnetent_r = { since = "2.17", test = "databases" }
+getnetgrent = { since = "2.17", test = "databases" }
+getnetgrent_r = { since = "2.17", test = "databases" }
 getpayload = { since = "2.25", test = "math_order" }
 getpayloadf = { since = "2.25", test = "math_order" }
 getpayloadl = { since = "2.25", test = "math_order" }
 getprotobyname_r = { since = "2.17", test = "databases_r" }
 getprotobynumber_r = { since = "2.17", test = "databases_r" }
 getprotoent_r = { since = "2.17", test = "databases_r" }
+getpt = { since = "2.17", test = "public_misc" }
+getpw = { since = "2.17", test = "public_misc" }
 getpwent_r = { since = "2.17", test = "databases_r" }
+getrpcbyname = { since = "2.17", test = "databases" }
+getrpcbyname_r = { since = "2.17", test = "databases" }
+getrpcbynumber = { since = "2.17", test = "databases" }
+getrpcbynumber_r = { since = "2.17", test = "databases" }
+getrpcent = { since = "2.17", test = "databases" }
+getrpcent_r = { since = "2.17", test = "databases" }
 getservent_r = { since = "2.17", test = "databases_r" }
+getsgent = { since = "2.17", test = "databases" }
+getsgent_r = { since = "2.17", test = "databases" }
+getsgnam = { since = "2.17", test = "databases" }
+getsgnam_r = { since = "2.17", test = "databases" }
 getspent_r = { since = "2.17", test = "databases_r" }
 getutent_r = { since = "2.17", test = "databases_r", limits = "musl keeps no login records, so there is never an entry" }
 getutid_r = { since = "2.17", test = "databases_r", limits = "as getutent_r" }
 getutline_r = { since = "2.17", test = "databases_r", limits = "as getutent_r" }
+getutmp = { since = "2.17", test = "public_misc" }
 getwd = { since = "2.17", test = "misc_system" }
 glob_pattern_p = { since = "2.17", test = "glob_flags" }
 gnu_dev_major = { since = "2.17", test = "misc_system" }
@@ -376,7 +441,12 @@ gnu_dev_minor = { since = "2.17", test = "misc_system" }
 gnu_get_libc_release = { since = "2.17", test = "misc_system" }
 gnu_get_libc_version = { since = "2.17", test = "misc_system" }
 group_member = { since = "2.17", test = "misc_system" }
+gtty = { since = "2.17", test = "public_misc" }
+h_errlist = { since = "2.17", test = "public_misc" }
+h_nerr = { since = "2.17", test = "public_misc" }
 initstate_r = { since = "2.17", test = "random_r" }
+innetgr = { since = "2.17", test = "databases" }
+isfdtype = { since = "2.17", test = "public_misc" }
 isinf = { since = "2.17", test = "math_classify" }
 isinff = { since = "2.17", test = "math_classify" }
 isinfl = { since = "2.17", test = "math_classify" }
@@ -403,6 +473,7 @@ mallinfo = { since = "2.17", test = "mallinfo", limits = "only arena is filled i
 mallinfo2 = { since = "2.33", test = "mallinfo", limits = "only arena is filled in, from the size of the data segment" }
 malloc_trim = { since = "2.17", test = "mallinfo", limits = "always answers 0, nothing released" }
 mallopt = { since = "2.17", test = "mallinfo", limits = "always answers 0, not accepted" }
+mbrtoc8 = { since = "2.36", test = "public_misc" }
 memalignment = { since = "2.43", test = "glibc_2_44" }
 memfrob = { since = "2.17", test = "misc_strings" }
 mount_setattr = { since = "2.36", test = "mount_api" }
@@ -418,6 +489,8 @@ nextup = { since = "2.24", test = "math_order" }
 nextupf = { since = "2.24", test = "math_order" }
 nextupl = { since = "2.24", test = "math_order" }
 nrand48_r = { since = "2.17", test = "random_r" }
+ntp_gettime = { since = "2.17", test = "public_misc" }
+ntp_gettimex = { since = "2.17", test = "public_misc" }
 obstack_alloc_failed_handler = { since = "2.17", test = "obstack" }
 obstack_exit_failure = { since = "2.17", test = "obstack" }
 obstack_free = { since = "2.17", test = "obstack" }
@@ -435,7 +508,13 @@ pidfd_spawn = { since = "2.39", test = "pidfd_spawn" }
 pidfd_spawnp = { since = "2.39", test = "pidfd_spawn" }
 pkey_alloc = { since = "2.27", test = "syscalls" }
 pkey_free = { since = "2.27", test = "syscalls" }
+pkey_get = { since = "2.27", test = "pkey", limits = "always ENOSYS on arm64" }
 pkey_mprotect = { since = "2.27", test = "syscalls" }
+pkey_set = { since = "2.27", test = "pkey", limits = "always ENOSYS on arm64" }
+posix_spawn_file_actions_addclosefrom_np = { since = "2.34", test = "spawn_actions" }
+posix_spawn_file_actions_addtcsetpgrp_np = { since = "2.35", test = "spawn_actions" }
+posix_spawnattr_getcgroup_np = { since = "2.39", test = "spawn_actions" }
+posix_spawnattr_setcgroup_np = { since = "2.39", test = "spawn_actions" }
 pown = { since = "2.42", test = "math_powers" }
 pownf = { since = "2.42", test = "math_powers" }
 pownl = { since = "2.42", test = "math_powers" }
@@ -446,6 +525,12 @@ printf_size = { since = "2.17", test = "number_format" }
 printf_size_info = { since = "2.17", test = "number_format" }
 process_madvise = { since = "2.36", test = "syscalls" }
 process_mrelease = { since = "2.36", test = "syscalls" }
+pthread_attr_getaffinity_np = { since = "2.17", test = "thread_attributes" }
+pthread_attr_getsigmask_np = { since = "2.32", test = "thread_attributes" }
+pthread_attr_getstackaddr = { since = "2.17", test = "thread_attributes" }
+pthread_attr_setaffinity_np = { since = "2.17", test = "thread_attributes" }
+pthread_attr_setsigmask_np = { since = "2.32", test = "thread_attributes" }
+pthread_attr_setstackaddr = { since = "2.17", test = "thread_attributes" }
 pthread_clockjoin_np = { since = "2.31", test = "cond_clock" }
 pthread_cond_clockwait = { since = "2.30", test = "cond_clock" }
 pthread_gettid_np = { since = "2.42", test = "glibc_2_44" }
@@ -454,6 +539,8 @@ pthread_rwlock_clockrdlock = { since = "2.30", test = "cond_clock" }
 pthread_rwlock_clockwrlock = { since = "2.30", test = "cond_clock" }
 pthread_rwlockattr_getkind_np = { since = "2.17", test = "pthread_ext" }
 pthread_rwlockattr_setkind_np = { since = "2.17", test = "pthread_ext", limits = "writer preference fails with ENOTSUP" }
+pthread_sigqueue = { since = "2.17", test = "thread_attributes" }
+putsgent = { since = "2.17", test = "databases" }
 pvalloc = { since = "2.17", test = "mallinfo" }
 qecvt = { since = "2.17", test = "number_format" }
 qecvt_r = { since = "2.17", test = "number_format" }
@@ -481,6 +568,7 @@ res_nquery = { since = "2.34", test = "resolver" }
 res_nquerydomain = { since = "2.34", test = "resolver" }
 res_nsearch = { since = "2.34", test = "resolver" }
 res_nsend = { since = "2.34", test = "resolver" }
+revoke = { since = "2.17", test = "public_misc" }
 rootn = { since = "2.42", test = "math_powers" }
 rootnf = { since = "2.42", test = "math_powers" }
 rootnl = { since = "2.42", test = "math_powers" }
@@ -492,21 +580,37 @@ rsqrt = { since = "2.42", test = "math_powers" }
 rsqrtf = { since = "2.42", test = "math_powers" }
 rsqrtl = { since = "2.42", test = "math_powers" }
 scalbl = { since = "2.17", test = "math_long_double" }
+scandirat = { since = "2.17", test = "public_misc" }
 sched_getattr = { since = "2.41", test = "sched" }
 sched_setattr = { since = "2.41", test = "sched" }
 seed48_r = { since = "2.17", test = "random_r" }
 sem_clockwait = { since = "2.30", test = "cond_clock" }
+setaliasent = { since = "2.17", test = "databases" }
 setcontext = { since = "2.17", test = "ucontext" }
+setfsent = { since = "2.17", test = "databases" }
+sethostid = { since = "2.17", test = "host_id" }
+setlogin = { since = "2.17", test = "public_misc" }
+setnetgrent = { since = "2.17", test = "databases" }
 setpayload = { since = "2.25", test = "math_order" }
 setpayloadf = { since = "2.25", test = "math_order" }
 setpayloadl = { since = "2.25", test = "math_order" }
 setpayloadsig = { since = "2.25", test = "math_order" }
 setpayloadsigf = { since = "2.25", test = "math_order" }
 setpayloadsigl = { since = "2.25", test = "math_order" }
+setrpcent = { since = "2.17", test = "databases" }
+setsgent = { since = "2.17", test = "databases" }
 setstate_r = { since = "2.17", test = "random_r" }
+sgetsgent = { since = "2.17", test = "databases" }
+sgetsgent_r = { since = "2.17", test = "databases" }
+sgetspent = { since = "2.17", test = "databases" }
+sgetspent_r = { since = "2.17", test = "databases" }
 sigabbrev_np = { since = "2.32", test = "error_names" }
+sigblock = { since = "2.17", test = "public_misc" }
 sigdescr_np = { since = "2.32", test = "error_names" }
+siggetmask = { since = "2.17", test = "public_misc" }
 significandl = { since = "2.17", test = "math_long_double" }
+sigreturn = { since = "2.17", test = "public_misc" }
+sigsetmask = { since = "2.17", test = "public_misc" }
 sinpi = { since = "2.41", test = "math_c23" }
 sinpif = { since = "2.41", test = "math_c23" }
 sinpil = { since = "2.41", test = "math_c23" }
@@ -588,10 +692,14 @@ strfromd = { since = "2.25", test = "number_format" }
 strfromf = { since = "2.25", test = "number_format" }
 strfroml = { since = "2.25", test = "number_format" }
 strfry = { since = "2.17", test = "misc_strings" }
+stty = { since = "2.17", test = "public_misc" }
 swapcontext = { since = "2.17", test = "ucontext" }
+sysv_signal = { since = "2.17", test = "public_misc" }
 tanpi = { since = "2.41", test = "math_c23" }
 tanpif = { since = "2.41", test = "math_c23" }
 tanpil = { since = "2.41", test = "math_c23" }
+tgkill = { since = "2.30", test = "public_misc" }
+timespec_getres = { since = "2.34", test = "public_misc" }
 tmpnam_r = { since = "2.17", test = "misc_system" }
 totalorder = { since = "2.25", test = "math_order" }
 totalorderf = { since = "2.25", test = "math_order" }
@@ -610,6 +718,8 @@ ufromfpxl = { since = "2.25", test = "math_order" }
 ulabs = { since = "2.42", test = "glibc_2_44" }
 ullabs = { since = "2.42", test = "glibc_2_44" }
 umaxabs = { since = "2.43", test = "glibc_2_44" }
+vlimit = { since = "2.17", test = "public_misc" }
+wcschrnul = { since = "2.17", test = "public_misc" }
 wcslcat = { since = "2.38", test = "misc_strings" }
 wcslcpy = { since = "2.38", test = "misc_strings" }
 wmempcpy = { since = "2.17", test = "misc_strings" }
@@ -626,11 +736,20 @@ acoshl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = 
 asinhl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
 asprintf = { since = "2.17", test = "printf_plain", why = "lets conversions from register_printf_specifier take part; plain musl until one is registered" }
 atanhl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
+cfgetispeed = { since = "2.17", test = "termios_speed", why = "from glibc 2.42 on a speed is a rate and not a constant" }
+cfgetospeed = { since = "2.17", test = "termios_speed", why = "from glibc 2.42 on a speed is a rate and not a constant" }
+cfsetispeed = { since = "2.17", test = "termios_speed", why = "from glibc 2.42 on a speed is a rate and not a constant" }
+cfsetospeed = { since = "2.17", test = "termios_speed", why = "from glibc 2.42 on a speed is a rate and not a constant" }
+cfsetspeed = { since = "2.17", test = "termios_speed", why = "from glibc 2.42 on a speed is a rate and not a constant" }
 coshl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
 dlopen = { since = "2.17", test = "dl_lookup", why = "glibc library names such as libm.so.6 resolve to what is already loaded" }
 dprintf = { since = "2.17", test = "printf_plain", why = "lets conversions from register_printf_specifier take part; plain musl until one is registered" }
 duplocale = { since = "2.17", test = "locale_object", why = "as newlocale" }
 ecvt = { since = "2.17", test = "number_format", why = "musl stops at 15 digits, glibc at 17" }
+endhostent = { since = "2.17", test = "databases", why = "musl's never finds anything" }
+endnetent = { since = "2.17", test = "databases", why = "musl's never finds anything" }
+endservent = { since = "2.17", test = "databases", why = "musl's never finds anything" }
+endspent = { since = "2.17", test = "databases", why = "musl's never finds anything" }
 erfcl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
 erfl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
 exit = { since = "2.17", test = "start_main", why = "makes the exit status available to on_exit handlers" }
@@ -638,10 +757,18 @@ exp10l = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = 
 expl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
 expm1l = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
 fcvt = { since = "2.17", test = "number_format", why = "musl stops at 15 digits, glibc at 17" }
+fmtmsg = { since = "2.17", test = "public_misc", why = "musl does not know the severities of addseverity" }
 fprintf = { since = "2.17", test = "printf_plain", why = "lets conversions from register_printf_specifier take part; plain musl until one is registered" }
 freelocale = { since = "2.17", test = "locale_object", why = "as newlocale" }
 ftw = { since = "2.17", test = "ftw", why = "the type flags have other values" }
+gethostent = { since = "2.17", test = "databases", why = "musl's never finds anything" }
+gethostid = { since = "2.17", test = "host_id", why = "musl always returns 0" }
+getnetbyaddr = { since = "2.17", test = "databases", why = "musl's never finds anything" }
+getnetbyname = { since = "2.17", test = "databases", why = "musl's never finds anything" }
+getnetent = { since = "2.17", test = "databases", why = "musl's never finds anything" }
 getopt = { since = "2.17", test = "getopt", why = "glibc moves operands behind the options" }
+getservent = { since = "2.17", test = "databases", why = "musl's never finds anything" }
+getspent = { since = "2.17", test = "databases", why = "musl's never finds anything" }
 glob = { since = "2.17", test = "glob_flags", why = "adds GLOB_BRACE, GLOB_NOMAGIC and other GNU flags", limits = "GLOB_ALTDIRFUNC fails with GLOB_NOSYS; GLOB_ONLYDIR is taken as a hint" }
 iconv = { since = "2.17", test = "iconv_translit", why = "characters the target lacks: EILSEQ, //TRANSLIT and //IGNORE instead of an asterisk", limits = "//TRANSLIT knows Latin ligatures, quotes, dashes and a few signs; others become ?" }
 iconv_close = { since = "2.17", test = "iconv_translit", why = "belongs to iconv_open" }
@@ -654,8 +781,25 @@ log2l = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "
 logl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
 newlocale = { since = "2.17", test = "locale_object", why = "programs read character tables straight from the object" }
 nftw = { since = "2.17", test = "ftw", why = "the type flags have other values" }
+posix_spawn = { since = "2.17", test = "spawn_actions", why = "musl has no room for glibc's newer actions and flags" }
+posix_spawn_file_actions_addchdir_np = { since = "2.29", test = "spawn_actions", why = "musl has no room for glibc's newer actions and flags" }
+posix_spawn_file_actions_addclose = { since = "2.17", test = "spawn_actions", why = "musl has no room for glibc's newer actions and flags" }
+posix_spawn_file_actions_adddup2 = { since = "2.17", test = "spawn_actions", why = "musl has no room for glibc's newer actions and flags" }
+posix_spawn_file_actions_addfchdir_np = { since = "2.29", test = "spawn_actions", why = "musl has no room for glibc's newer actions and flags" }
+posix_spawn_file_actions_addopen = { since = "2.17", test = "spawn_actions", why = "musl has no room for glibc's newer actions and flags" }
+posix_spawn_file_actions_destroy = { since = "2.17", test = "spawn_actions", why = "musl has no room for glibc's newer actions and flags" }
+posix_spawn_file_actions_init = { since = "2.17", test = "spawn_actions", why = "musl has no room for glibc's newer actions and flags" }
+posix_spawnattr_getflags = { since = "2.17", test = "spawn_actions", why = "musl has no room for glibc's newer actions and flags" }
+posix_spawnattr_getschedparam = { since = "2.17", test = "spawn_actions", why = "musl fails with ENOSYS" }
+posix_spawnattr_getschedpolicy = { since = "2.17", test = "spawn_actions", why = "musl fails with ENOSYS" }
+posix_spawnattr_setflags = { since = "2.17", test = "spawn_actions", why = "musl has no room for glibc's newer actions and flags" }
+posix_spawnattr_setschedparam = { since = "2.17", test = "spawn_actions", why = "musl fails with ENOSYS" }
+posix_spawnattr_setschedpolicy = { since = "2.17", test = "spawn_actions", why = "musl fails with ENOSYS" }
+posix_spawnp = { since = "2.17", test = "spawn_actions", why = "musl has no room for glibc's newer actions and flags" }
 powl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
 printf = { since = "2.17", test = "printf_plain", why = "lets conversions from register_printf_specifier take part; plain musl until one is registered" }
+pthread_attr_destroy = { since = "2.17", test = "thread_attributes", why = "frees what this library adds to the attribute" }
+pthread_create = { since = "2.17", test = "thread_attributes", why = "applies the processors and the signal mask of the attribute" }
 pthread_exit = { since = "2.17", test = "thread_cancel", why = "runs cleanup handlers that C++ and -fexceptions code registers through the unwinder" }
 pthread_mutex_lock = { since = "2.17", test = "mutex_static", why = "honours the type that glibc's static recursive and error-checking initialisers store" }
 pthread_mutex_timedlock = { since = "2.17", test = "mutex_static", why = "honours the type that glibc's static recursive and error-checking initialisers store" }
@@ -667,11 +811,17 @@ sched_getparam = { since = "2.17", test = "sched", why = "musl's version always 
 sched_getscheduler = { since = "2.17", test = "sched", why = "musl's version always fails with ENOSYS" }
 sched_setparam = { since = "2.17", test = "sched", why = "musl's version always fails with ENOSYS" }
 sched_setscheduler = { since = "2.17", test = "sched", why = "musl's version always fails with ENOSYS" }
+sethostent = { since = "2.17", test = "databases", why = "musl's never finds anything" }
+setnetent = { since = "2.17", test = "databases", why = "musl's never finds anything" }
+setservent = { since = "2.17", test = "databases", why = "musl's never finds anything" }
+setspent = { since = "2.17", test = "databases", why = "musl's never finds anything" }
 sinhl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
 snprintf = { since = "2.17", test = "printf_plain", why = "lets conversions from register_printf_specifier take part; plain musl until one is registered" }
 sprintf = { since = "2.17", test = "printf_plain", why = "lets conversions from register_printf_specifier take part; plain musl until one is registered" }
 strerror_r = { since = "2.17", test = "strerror_r", why = "the GNU version returns the message, musl's returns an error number" }
 tanhl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
+tcgetattr = { since = "2.17", test = "termios_speed", why = "from glibc 2.42 on a speed is a rate and not a constant" }
+tcsetattr = { since = "2.17", test = "termios_speed", why = "from glibc 2.42 on a speed is a rate and not a constant" }
 tgammal = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
 vasprintf = { since = "2.17", test = "printf_plain", why = "lets conversions from register_printf_specifier take part; plain musl until one is registered" }
 vdprintf = { since = "2.17", test = "printf_plain", why = "lets conversions from register_printf_specifier take part; plain musl until one is registered" }
@@ -734,6 +884,7 @@ __atanhl_finite = { to = "atanhl", since = "2.17", test = "math_finite" }
 __backtrace = { to = "backtrace", since = "2.17", test = "underscore_aliases" }
 __backtrace_symbols = { to = "backtrace_symbols", since = "2.17", test = "underscore_aliases" }
 __backtrace_symbols_fd = { to = "backtrace_symbols_fd", since = "2.17", test = "underscore_aliases" }
+__bsd_getpgrp = { to = "getpgid", since = "2.17", test = "public_misc" }
 __bzero = { to = "bzero", since = "2.17", test = "underscore_aliases" }
 __clog10 = { to = "clog10", since = "2.17", test = "math_c23" }
 __clog10f = { to = "clog10f", since = "2.17", test = "math_c23" }
@@ -907,6 +1058,7 @@ __strcasecmp = { to = "strcasecmp", since = "2.17", test = "underscore_aliases" 
 __strcasestr = { to = "strcasestr", since = "2.17", test = "underscore_aliases" }
 __strdup = { to = "strdup", since = "2.17", test = "underscore_aliases" }
 __strerror_r = { to = "strerror_r", since = "2.17", test = "underscore_aliases" }
+__strfmon_l = { to = "strfmon_l", since = "2.17", test = "public_misc" }
 __strftime_l = { to = "strftime_l", since = "2.17", test = "strto_locale" }
 __strndup = { to = "strndup", since = "2.17", test = "underscore_aliases" }
 __strtok_r = { to = "strtok_r", since = "2.17", test = "underscore_aliases" }
@@ -924,6 +1076,7 @@ __vsnprintf = { to = "vsnprintf", since = "2.17", test = "underscore_aliases" }
 __vsscanf = { to = "vsscanf", since = "2.17", test = "underscore_aliases" }
 __wait = { to = "wait", since = "2.17", test = "underscore_aliases" }
 __waitpid = { to = "waitpid", since = "2.17", test = "underscore_aliases" }
+__wcscasecmp_l = { to = "wcscasecmp_l", since = "2.17", test = "public_misc" }
 __wcsncasecmp_l = { to = "wcsncasecmp_l", since = "2.17", test = "underscore_aliases" }
 __wcstod_l = { to = "wcstod", since = "2.17", test = "strto_locale", limits = "the locale argument is ignored; musl only knows the C format" }
 __wcstof_l = { to = "wcstof", since = "2.17", test = "strto_locale", limits = "the locale argument is ignored; musl only knows the C format" }
@@ -1388,6 +1541,7 @@ getpayloadf32x = { to = "getpayload", since = "2.27", test = "math_order" }
 getpayloadf64 = { to = "getpayload", since = "2.27", test = "math_order" }
 getpayloadf64x = { to = "getpayloadl", since = "2.27", test = "math_order" }
 getrlimit64 = { to = "getrlimit", since = "2.17", test = "lfs64" }
+getutmpx = { to = "getutmp", since = "2.17", test = "public_misc" }
 glob64 = { to = "glob", since = "2.17", test = "lfs64" }
 globfree64 = { to = "globfree", since = "2.17", test = "lfs64" }
 gsignal = { to = "raise", since = "2.17", test = "old_names" }
@@ -1540,6 +1694,7 @@ nextupf32x = { to = "nextup", since = "2.27", test = "math_order" }
 nextupf64 = { to = "nextup", since = "2.27", test = "math_order" }
 nextupf64x = { to = "nextupl", since = "2.27", test = "math_order" }
 nftw64 = { to = "nftw", since = "2.17", test = "lfs64" }
+ntp_adjtime = { to = "adjtimex", since = "2.17", test = "public_misc" }
 open64 = { to = "open", since = "2.17", test = "lfs64" }
 openat64 = { to = "openat", since = "2.17", test = "lfs64" }
 posix_fadvise64 = { to = "posix_fadvise", since = "2.17", test = "lfs64" }
@@ -1617,6 +1772,7 @@ scalbnf32x = { to = "scalbn", since = "2.27", test = "float_n" }
 scalbnf64 = { to = "scalbn", since = "2.27", test = "float_n" }
 scalbnf64x = { to = "scalbnl", since = "2.27", test = "float_n" }
 scandir64 = { to = "scandir", since = "2.17", test = "lfs64" }
+scandirat64 = { to = "scandirat", since = "2.17", test = "public_misc" }
 sendfile64 = { to = "sendfile", since = "2.17", test = "lfs64" }
 setpayloadf128 = { to = "setpayloadl", since = "2.27", test = "math_order", rust = ["x86_64"] }
 setpayloadf32 = { to = "setpayloadf", since = "2.27", test = "math_order" }
@@ -1767,7 +1923,8 @@ ynf64x = { to = "ynl", since = "2.27", test = "math_long_double" }
 # Exported because programs do not start without the name, but every call fails
 # in the way `why` says.
 [failing]
-
+pthread_mutexattr_getprioceiling = { since = "2.17", test = "thread_attributes", why = "EINVAL: musl has no mutexes with a priority ceiling" }
+pthread_mutexattr_setprioceiling = { since = "2.17", test = "thread_attributes", why = "EINVAL: musl has no mutexes with a priority ceiling" }
 
 [unsupported]
 _IO_2_1_stderr_ = { since = "2.17", why = "works on the inside of glibc's FILE, which musl's streams do not have" }
@@ -1808,19 +1965,6 @@ _mcleanup = { since = "2.17", why = "needs profiling support in the C library" }
 callrpc = { since = "2.17", why = "ONC RPC left glibc in 2.32; use libtirpc" }
 clnt_create = { since = "2.17", why = "ONC RPC left glibc in 2.32; use libtirpc" }
 clnt_sperror = { since = "2.17", why = "ONC RPC left glibc in 2.32; use libtirpc" }
-endnetgrent = { since = "2.17", why = "musl has no NSS and no netgroup, alias or shadow group database" }
-getaliasbyname = { since = "2.17", why = "musl has no NSS and no netgroup, alias or shadow group database" }
-getaliasent = { since = "2.17", why = "musl has no NSS and no netgroup, alias or shadow group database" }
-getnetgrent = { since = "2.17", why = "musl has no NSS and no netgroup, alias or shadow group database" }
-getnetgrent_r = { since = "2.17", why = "musl has no NSS and no netgroup, alias or shadow group database" }
-getrpcbyname = { since = "2.17", why = "ONC RPC left glibc in 2.32; use libtirpc" }
-getrpcbynumber = { since = "2.17", why = "ONC RPC left glibc in 2.32; use libtirpc" }
-getrpcent = { since = "2.17", why = "ONC RPC left glibc in 2.32; use libtirpc" }
-getsgent = { since = "2.17", why = "musl has no NSS and no netgroup, alias or shadow group database" }
-getsgent_r = { since = "2.17", why = "musl has no NSS and no netgroup, alias or shadow group database" }
-getsgnam = { since = "2.17", why = "musl has no NSS and no netgroup, alias or shadow group database" }
-getsgnam_r = { since = "2.17", why = "musl has no NSS and no netgroup, alias or shadow group database" }
-innetgr = { since = "2.17", why = "musl has no NSS and no netgroup, alias or shadow group database" }
 iruserok = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
 iruserok_af = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
 malloc_info = { since = "2.17", why = "needs hooks inside musl's allocator" }
@@ -1832,15 +1976,7 @@ moncontrol = { since = "2.17", why = "needs profiling support in the C library" 
 monstartup = { since = "2.17", why = "needs profiling support in the C library" }
 mprobe = { since = "2.17", why = "needs hooks inside musl's allocator" }
 pmap_getport = { since = "2.17", why = "ONC RPC left glibc in 2.32; use libtirpc" }
-posix_spawn_file_actions_addclosefrom_np = { since = "2.34", why = "musl's posix_spawn has no room for it, and dropping it silently would leak descriptors or miss a cgroup" }
-posix_spawn_file_actions_addtcsetpgrp_np = { since = "2.35", why = "musl's posix_spawn has no room for it, and dropping it silently would leak descriptors or miss a cgroup" }
-posix_spawnattr_getcgroup_np = { since = "2.39", why = "musl's posix_spawn has no room for it, and dropping it silently would leak descriptors or miss a cgroup" }
-posix_spawnattr_setcgroup_np = { since = "2.39", why = "musl's posix_spawn has no room for it, and dropping it silently would leak descriptors or miss a cgroup" }
 profil = { since = "2.17", why = "needs profiling support in the C library" }
-pthread_attr_getaffinity_np = { since = "2.17", why = "musl stores no affinity or signal mask in the attribute" }
-pthread_attr_getsigmask_np = { since = "2.32", why = "musl stores no affinity or signal mask in the attribute" }
-pthread_attr_setaffinity_np = { since = "2.17", why = "musl stores no affinity or signal mask in the attribute" }
-pthread_attr_setsigmask_np = { since = "2.32", why = "musl stores no affinity or signal mask in the attribute" }
 rcmd = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
 rcmd_af = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
 rexec = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
@@ -1850,7 +1986,6 @@ rresvport_af = { since = "2.17", why = "rlogin-style trust in host names; not wa
 ruserok = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
 ruserok_af = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
 ruserpass = { since = "2.17", why = "rlogin-style trust in host names; not wanted on any system" }
-setnetgrent = { since = "2.17", why = "musl has no NSS and no netgroup, alias or shadow group database" }
 sprofil = { since = "2.17", why = "needs profiling support in the C library" }
 svc_register = { since = "2.17", why = "ONC RPC left glibc in 2.32; use libtirpc" }
 svc_run = { since = "2.17", why = "ONC RPC left glibc in 2.32; use libtirpc" }
