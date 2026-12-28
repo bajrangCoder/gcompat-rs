@@ -8,29 +8,41 @@ supported. If you need full compatibility, install a real glibc next to musl ins
 
 ## Install
 
-You need Rust 1.99 or newer, but no C compiler. Building works on Linux and macOS.
+On Alpine, as root (in Acode, simply in its terminal):
 
 ```bash
-rustup target add aarch64-unknown-linux-musl
+wget -qO- https://raw.githubusercontent.com/bajrangCoder/gcompat-rs/main/install.sh | sh
 ```
+
+This downloads the latest [release](https://github.com/bajrangCoder/gcompat-rs/releases) for arm64 or x86_64, checks
+its checksum and copies it to `/lib`. Alpine's `gcompat` is removed, because both use the same loader path. Run the
+command again to update.
+
+To remove it:
 
 ```bash
-cargo xtask build
+wget -qO- https://raw.githubusercontent.com/bajrangCoder/gcompat-rs/main/install.sh | sh -s -- --uninstall
 ```
 
-On the Alpine system, remove `gcompat` if it is installed (both use the same loader path), then copy the files:
+In a Dockerfile:
 
-```bash
-cp -a dist/aarch64/lib/* /lib/
+```dockerfile
+FROM alpine:3.21
+RUN apk add --no-cache libstdc++ \
+ && wget -qO- https://raw.githubusercontent.com/bajrangCoder/gcompat-rs/main/install.sh | sh
 ```
-
-For x86_64, add the target `x86_64-unknown-linux-musl`, build with `--arch x86_64`, and copy
-`dist/x86_64/lib/` to `/lib/` and `dist/x86_64/lib64/` to `/lib64/`.
 
 ## Use
 
-glibc programs now start as usual. C++ programs that use the system's `libstdc++` may also need one built for
-glibc, see [libstdc++](docs/architecture.md#libstdc).
+There is nothing to set up: programs built for glibc now start as usual. Download the `linux-gnu`, `linux-arm64` or
+`linux-x64` build of a program and run it.
+
+| Error | What to do |
+| --- | --- |
+| `Error loading shared library libstdc++.so.6` | `apk add libstdc++` |
+| `Error loading shared library NAME` | install the Alpine package that has it: `apk search so:NAME` |
+| `Error relocating ...: NAME: symbol not found` | a function is missing here; please open an issue with the message |
+| a C++ program crashes in file streams | it needs a libstdc++ built for glibc, see [libstdc++](docs/architecture.md#libstdc) |
 
 To load a glibc-only add-on into a musl program, such as a `.node` file into Alpine's own node:
 
@@ -58,7 +70,8 @@ glibc 2.41.
 Compare by the first two rows. The third set was written around what this library exports, so gcompat is bound to
 do badly there. Skipped tests need x86_64, a newer glibc or a processor with protection keys.
 
-The programs are luau-lsp, Marksman, rust-analyzer, lua-language-server, Node.js, npm, Deno and Dart. Marksman
+The programs are luau-lsp, Marksman, rust-analyzer, lua-language-server, Node.js, npm, Deno and Dart. Tried by hand
+in Acode on Android 13: PHPantom, the Temurin JDK 21 and 25, the Eclipse Java language server and Flutter. Marksman
 hangs on gcompat in some runs and answers in others.
 
 glibc-only add-ons loaded into Alpine's own node and python (`tests/addons`):
@@ -93,6 +106,24 @@ These could be improved:
   accurate but slow: roughly 2 to 25 microseconds a call.
 - Some functions work only in part, for example `getaddrinfo_a`, `register_printf_specifier` and `mallinfo2`. The
   `limits` texts in `symbols.toml` say how.
+
+## Build from source
+
+You need Rust 1.99 or newer, but no C compiler. Building works on Linux and macOS.
+
+```bash
+rustup target add aarch64-unknown-linux-musl
+```
+
+```bash
+cargo xtask build && tools/package.sh
+```
+
+Copy `dist/gcompat-rs-aarch64.tar.gz` and `install.sh` to the Alpine system and run
+`sh install.sh --archive gcompat-rs-aarch64.tar.gz`. For x86_64, add the target `x86_64-unknown-linux-musl`, build
+with `--arch x86_64` and package with `tools/package.sh x86_64`.
+
+A pushed tag `v*` builds both architectures and publishes them as a release.
 
 ## Contributing
 
