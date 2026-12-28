@@ -14,6 +14,8 @@ const ESRCH: c_int = 3;
 const SIG_SETMASK: c_int = 2;
 /// musl uses the first 40 bytes of its attribute and clears the rest.
 const EXTRA: usize = 5;
+/// musl's `_a_guardsize`.
+const GUARD: usize = 1;
 /// musl's `_a_stackaddr`: the upper end of the stack.
 const STACK: usize = 2;
 const _: () = assert!(size_of::<PthreadAttr>() >= (EXTRA + 1) * size_of::<usize>());
@@ -168,8 +170,22 @@ unsafe extern "C" fn launched(l: *mut c_void) -> *mut c_void {
 pub unsafe extern "C" fn pthread_create(t: *mut *mut c_void, a: *const PthreadAttr, start: Start, arg: *mut c_void) -> c_int {
 	type Create = unsafe extern "C" fn(*mut *mut c_void, *const PthreadAttr, Start, *mut c_void) -> c_int;
 	let create = next!(pthread_create: Create);
-	// SAFETY: `a` is null or a valid attribute; the rest goes to musl.
+	// SAFETY: `a` is null or a valid attribute; the rest goes to musl. The copy
+	// only shares what `extra` points to and is never destroyed.
 	unsafe {
+		// Without a guard the kernel merges musl's stacks with a mapping next to
+		// them, which does not happen with glibc's. SELinux then takes that
+		// mapping for a stack and forbids making it executable; the JVM, which
+		// asks for no guard, cannot start on Android. musl rounds up to a page.
+		let guarded;
+		let a = if !a.is_null() && *a.cast::<usize>().add(GUARD) == 0 && *a.cast::<usize>().add(STACK) == 0 {
+			let mut copy = a.read();
+			*(&raw mut copy).cast::<usize>().add(GUARD) = 1;
+			guarded = copy;
+			&raw const guarded
+		} else {
+			a
+		};
 		let e = if a.is_null() { None } else { extra(a) };
 		let Some(e) = e.filter(|e| !e.cpus.is_empty() || e.mask.is_some()) else { return create(t, a, start, arg) };
 		// No signal may reach the thread before it has its mask.

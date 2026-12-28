@@ -871,7 +871,7 @@ posix_spawnp = { since = "2.17", test = "spawn_actions", why = "musl has no room
 powl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
 printf = { since = "2.17", test = "printf_plain", why = "lets conversions from register_printf_specifier take part; plain musl until one is registered" }
 pthread_attr_destroy = { since = "2.17", test = "thread_attributes", why = "frees what this library adds to the attribute" }
-pthread_create = { since = "2.17", test = "thread_attributes", why = "applies the processors and the signal mask of the attribute" }
+pthread_create = { since = "2.17", test = "thread_attributes", why = "applies the processors and the signal mask of the attribute, and keeps stacks without a guard apart from their neighbours", limits = "a thread that asked for no guard gets one page, and pthread_getattr_np reports it" }
 pthread_exit = { since = "2.17", test = "thread_cancel", why = "runs cleanup handlers that C++ and -fexceptions code registers through the unwinder" }
 pthread_mutex_lock = { since = "2.17", test = "mutex_static", why = "honours the type that glibc's static recursive and error-checking initialisers store" }
 pthread_mutex_timedlock = { since = "2.17", test = "mutex_static", why = "honours the type that glibc's static recursive and error-checking initialisers store" }
