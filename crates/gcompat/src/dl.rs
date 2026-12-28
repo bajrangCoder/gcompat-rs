@@ -1,8 +1,8 @@
 //! Loader functions and stack traces.
 
 use crate::next::next;
-use crate::util::bytes;
-use crate::{abi, musl};
+use crate::util::{Lock, bytes};
+use crate::{abi, musl, start};
 use core::ffi::{CStr, c_char, c_int, c_long, c_ulonglong, c_void};
 use core::sync::atomic::{AtomicUsize, Ordering::Relaxed};
 
@@ -79,13 +79,66 @@ unsafe extern "C" fn dlopen(file: *const c_char, flags: c_int) -> *mut c_void {
 		b"libanl.so.1",
 		b"libcrypt.so.1",
 	];
-	let dlopen = next!(dlopen: unsafe extern "C" fn(*const c_char, c_int) -> *mut c_void);
+	let dlopen = next!(dlopen: Open);
 	// SAFETY: `file` is null or a C string.
 	unsafe {
-		if !file.is_null() && OURS.contains(&bytes(file)) {
+		if file.is_null() {
+			return dlopen(file, flags);
+		}
+		if OURS.contains(&bytes(file)) {
 			return dlopen(LIBRARY.as_ptr(), flags);
 		}
-		dlopen(file, flags)
+		let handle = dlopen(file, flags);
+		if !handle.is_null() && bytes(file).contains(&b'/') {
+			learn_name(handle, dlopen);
+		}
+		handle
+	}
+}
+
+type Open = unsafe extern "C" fn(*const c_char, c_int) -> *mut c_void;
+
+/// glibc lets a library that is already loaded satisfy a dependency on its
+/// SONAME. musl knows a library that was loaded by path under no name until a
+/// search finds the same file, so make it search in that directory once.
+///
+/// # Safety
+/// `handle` comes from musl's dlopen, which is `dlopen`.
+unsafe fn learn_name(handle: *mut c_void, dlopen: Open) {
+	const DT_STRTAB: usize = 5;
+	const DT_SONAME: usize = 14;
+	const RTLD_LAZY: c_int = 1;
+	const RTLD_NOLOAD: c_int = 4;
+	const RTLD_DI_LINKMAP: c_int = 2;
+	static LOCK: Lock = Lock::new();
+	let room = start::SEARCH.load(Relaxed);
+	let mut map: *mut LinkMap = core::ptr::null_mut();
+	// SAFETY: musl never unloads the entry. `room` has ROOM writable bytes that
+	// only this function changes, under the lock, and what follows them ends the
+	// string. A search in another thread meanwhile sees at most one more
+	// directory that does not have its file. RTLD_NOLOAD loads nothing and runs
+	// no constructors, so nothing in there comes back for the lock.
+	unsafe {
+		if room.is_null() || musl::dlinfo(handle, RTLD_DI_LINKMAP, (&raw mut map).cast()) != 0 {
+			return;
+		}
+		let map = &*map;
+		let (Some(names), Some(soname)) = (map.tag(DT_STRTAB), map.tag(DT_SONAME)) else { return };
+		// tag() takes the entry for an address; this one is an offset.
+		let soname = (names + (soname - map.addr)) as *const c_char;
+		let path = bytes(map.name);
+		let Some(slash) = path.iter().rposition(|b| *b == b'/') else { return };
+		let dir = if slash == 0 { &path[..1] } else { &path[..slash] };
+		if path[slash + 1..] != *bytes(soname) || dir.len() >= start::ROOM || dir.iter().any(|b| matches!(b, b':' | b'\n')) {
+			return;
+		}
+		let _held = LOCK.lock();
+		room.copy_from_nonoverlapping(dir.as_ptr(), dir.len());
+		if dlopen(soname, RTLD_LAZY | RTLD_NOLOAD).is_null() {
+			// The caller's dlopen worked; leave it no error.
+			musl::dlerror();
+		}
+		room.write_bytes(b':', dir.len());
 	}
 }
 

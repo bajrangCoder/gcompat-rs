@@ -814,7 +814,7 @@ cfsetispeed = { since = "2.17", test = "termios_speed", why = "from glibc 2.42 o
 cfsetospeed = { since = "2.17", test = "termios_speed", why = "from glibc 2.42 on a speed is a rate and not a constant" }
 cfsetspeed = { since = "2.17", test = "termios_speed", why = "from glibc 2.42 on a speed is a rate and not a constant" }
 coshl = { since = "2.17", test = "math_long_double", arch = ["aarch64"], why = "musl computes it with the precision of double only" }
-dlopen = { since = "2.17", test = "dl_lookup", why = "glibc library names such as libm.so.6 resolve to what is already loaded" }
+dlopen = { since = "2.17", test = "dl_lookup", why = "glibc library names such as libm.so.6 resolve to what is already loaded, and a library loaded by path satisfies later dependencies on its SONAME", limits = "the SONAME of a library loaded by path counts only if the file has the same name, and only in programs that the glibc loader started" }
 dprintf = { since = "2.17", test = "printf_plain", why = "lets conversions from register_printf_specifier take part; plain musl until one is registered" }
 duplocale = { since = "2.17", test = "locale_object", why = "as newlocale" }
 ecvt = { since = "2.17", test = "number_format", why = "musl stops at 15 digits, glibc at 17" }
