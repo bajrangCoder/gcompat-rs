@@ -53,7 +53,7 @@ glibc 2.41.
 | --- | --- | --- | --- |
 | Behaviour tests (`tests/baseline`) | 15 of 28 | 26 of 28 | 28 of 28 |
 | Real-program checks (`tests/programs`) | 3 to 4 of 11 | 11 of 11 | 11 of 11 |
-| Tests of our own functions (`tests/conformance`) | 4 of 88 | 81 of 88, 4 skipped | 82 of 88, 6 skipped |
+| Tests of our own functions (`tests/conformance`) | 4 of 91 | 84 of 91, 4 skipped | 85 of 91, 6 skipped |
 
 Compare by the first two rows. The third set was written around what this library exports, so gcompat is bound to
 do badly there. Skipped tests need x86_64, a newer glibc or a processor with protection keys.
@@ -67,7 +67,7 @@ glibc-only add-ons loaded into Alpine's own node and python (`tests/addons`):
 | --- | --- | --- | --- |
 | 7 `.node` add-ons, 9 Python wheels | 13 of 16 | 15 of 16 | 16 of 16 |
 
-x86_64 passes 80 of the 88 conformance tests under emulation, and so does real glibc. Real programs have not been
+x86_64 passes 86 of the 91 conformance tests under emulation, real glibc 87. Real programs have not been
 tried there. Details are in [docs/porting.md](docs/porting.md).
 
 ## Known limits

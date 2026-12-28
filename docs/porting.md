@@ -11,11 +11,10 @@ conformance` runs its tests.
 
 ## State of x86_64
 
-80 of 88 conformance tests pass, one is skipped. Real glibc passes 80 in the same place. Of the failures
+86 of 91 conformance tests pass, one is skipped. Real glibc passes 87 in the same place. Of the failures
 
-- 4 (`close_range`, `mount_api`, `pidfd_spawn`, `syscalls`) fail with real glibc too: the emulator lacks the system
-  calls. They have to be repeated on a real x86_64 machine. One baseline test, `close_range`, fails for the same
-  reason, and `dlvsym` names an arm64 version, so it fails on glibc.
+- 1 (`syscalls`) fails with real glibc too, at `epoll_pwait2` under the emulator. It has to be repeated on a real
+  x86_64 machine. The baseline test `dlvsym` names an arm64 version, so it fails on glibc.
 - 3 (`cancel_unwind`, `constructor_args`, `cxx_streams`) are the accepted ones from arm64.
 
 `cxx_streams` passes with a `libstdc++.so.6` built for glibc, as on arm64. Debian's `libgcc_s.so.1` refers to its
