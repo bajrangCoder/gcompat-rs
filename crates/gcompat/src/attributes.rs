@@ -3,10 +3,11 @@
 
 use crate::abi::{self, PthreadAttr};
 use crate::next::next;
-use crate::{musl, util};
+use crate::util::bytes;
+use crate::{musl, start, util};
 use alloc::boxed::Box;
 use alloc::vec::Vec;
-use core::ffi::{c_int, c_void};
+use core::ffi::{c_char, c_int, c_ulong, c_void};
 use core::sync::atomic::{AtomicU32, Ordering::*};
 
 const EINVAL: c_int = 22;
@@ -209,6 +210,46 @@ pub unsafe extern "C" fn pthread_create(t: *mut *mut c_void, a: *const PthreadAt
 		}
 		musl::pthread_sigmask(SIG_SETMASK, inherited.as_ptr().cast(), core::ptr::null_mut());
 		r
+	}
+}
+
+/// musl reports only the part of the main thread's stack that is mapped so far,
+/// at first about 130 KB. glibc reports what the soft limit allows. Runtimes
+/// such as Dart's take the end of the stack from here.
+#[unsafe(no_mangle)]
+unsafe extern "C" fn pthread_getattr_np(t: *mut c_void, a: *mut PthreadAttr) -> c_int {
+	const RLIMIT_STACK: c_int = 3;
+	const AT_PAGESZ: c_ulong = 6;
+	const AT_EXECFN: c_ulong = 31;
+	const UNLIMITED: u64 = 8 << 20;
+	// SAFETY: `t` is a live thread and `a` is writable by contract. musl fills in
+	// the size and the upper end.
+	unsafe {
+		let r = next!(pthread_getattr_np: unsafe extern "C" fn(*mut c_void, *mut PthreadAttr) -> c_int)(t, a);
+		let words = a.cast::<usize>();
+		let mut limit = [0u64; 2];
+		if r != 0 || musl::getrlimit(RLIMIT_STACK, &mut limit) != 0 {
+			return r;
+		}
+		let (size, end) = (*words, *words.add(STACK));
+		// Another thread's stack never holds the arguments, not even in a child
+		// that such a thread forked.
+		if !(end.saturating_sub(size)..end).contains(&start::ARGUMENTS.load(Relaxed)) {
+			return 0;
+		}
+		let limit = if limit[0] == u64::MAX { UNLIMITED } else { limit[0] } as usize;
+		// The limit counts from the real end, above the strings of the arguments
+		// and the environment. The program's file name is the last of them.
+		let page = musl::getauxval(AT_PAGESZ) as usize;
+		let last = musl::getauxval(AT_EXECFN) as usize;
+		let above = match last.checked_sub(end) {
+			Some(n) if n < limit / 2 => (n + bytes(last as *const c_char).len()) / page * page + page,
+			_ => 0,
+		};
+		if limit > above {
+			*words = (limit - above) & !(page - 1);
+		}
+		0
 	}
 }
 

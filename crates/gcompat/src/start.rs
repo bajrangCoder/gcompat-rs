@@ -25,6 +25,9 @@ const PRELOAD: &[u8] = b"LD_PRELOAD=/lib/libgcompat-rs.so.0";
 const PATH: &[u8] = b"LD_LIBRARY_PATH=";
 const DIRECTORY: &[u8] = b"/usr/lib/gcompat-rs";
 
+/// The program's arguments, which lie in the main thread's stack.
+pub static ARGUMENTS: AtomicUsize = AtomicUsize::new(0);
+
 #[unsafe(no_mangle)]
 unsafe extern "C" fn __libc_start_main(
 	main: Main,
@@ -36,6 +39,7 @@ unsafe extern "C" fn __libc_start_main(
 	stack_end: *mut c_void,
 ) -> c_int {
 	set_stack_end(stack_end);
+	ARGUMENTS.store(argv as usize, Relaxed);
 	let next = next!(__libc_start_main: Start);
 	if !is_glibc(main as usize) {
 		// SAFETY: the arguments are the program's own.

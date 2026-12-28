@@ -873,6 +873,7 @@ printf = { since = "2.17", test = "printf_plain", why = "lets conversions from r
 pthread_attr_destroy = { since = "2.17", test = "thread_attributes", why = "frees what this library adds to the attribute" }
 pthread_create = { since = "2.17", test = "thread_attributes", why = "applies the processors and the signal mask of the attribute, and keeps stacks without a guard apart from their neighbours", limits = "a thread that asked for no guard gets one page, and pthread_getattr_np reports it" }
 pthread_exit = { since = "2.17", test = "thread_cancel", why = "runs cleanup handlers that C++ and -fexceptions code registers through the unwinder" }
+pthread_getattr_np = { since = "2.17", test = "main_stack", why = "reports the main stack up to its limit and not only the mapped part", limits = "reports 8 MB for an unlimited main stack" }
 pthread_mutex_lock = { since = "2.17", test = "mutex_static", why = "honours the type that glibc's static recursive and error-checking initialisers store" }
 pthread_mutex_timedlock = { since = "2.17", test = "mutex_static", why = "honours the type that glibc's static recursive and error-checking initialisers store" }
 pthread_mutex_trylock = { since = "2.17", test = "mutex_static", why = "honours the type that glibc's static recursive and error-checking initialisers store" }
