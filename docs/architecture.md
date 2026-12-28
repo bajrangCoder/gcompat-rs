@@ -14,7 +14,7 @@ disk. musl's own loader answers those names itself.
 1. The kernel maps the program and our loader and jumps to our `_start`.
 2. The loader relocates itself, maps `/lib/ld-musl-ARCH.so.1` as the kernel would, and copies the start block
    (arguments, environment, auxiliary vector) with two entries put in front of the environment:
-   `LD_PRELOAD=/lib/libgcompat-rs.so.0` and `LD_LIBRARY_PATH=...:/usr/lib/gcompat-rs`. The original entries stay
+   `LD_PRELOAD=/lib/libgcompat-rs.so.0` and `LD_LIBRARY_PATH=:::...:/usr/lib/gcompat-rs`. The original entries stay
    behind them; musl takes the first of each.
 3. It jumps to musl's loader, which loads the program with our library in front of libc, so our symbols win.
 4. The program calls `__libc_start_main`, which is ours. It takes the two entries out again, so children start
@@ -53,6 +53,22 @@ pool thread and waits, which answers no again. glibc sizes thread stacks by `uli
 
 `__libc_start_main` now does the same through `pthread_setattr_default_np`: the soft limit, at most 8 MB (the
 most musl allows), 2 MB when unlimited. This is address space, not memory; pages count when touched.
+
+## Stacks
+
+Two more differences stop programs, both found with Acode on Android:
+
+- musl reports only the mapped part of the main thread's stack, about 130 KB at first. Dart's overflow check
+  uses that, so every Flutter widget test failed. `pthread_getattr_np` reports the soft limit, as glibc does.
+- The JVM starts its threads without a guard page. The kernel then merges musl's stack with a mapping next to it,
+  and SELinux does not let anybody make a part of a stack executable. `pthread_create` keeps one guard page.
+
+## Libraries loaded by path
+
+The JVM loads `libjvm.so` by its full path, and other libraries then depend on `libjvm.so`. glibc finds the loaded
+one by its SONAME. musl does so only after a search has led it to the same file. The loader therefore puts 1,024
+colons, which musl skips, in front of the search path. After loading a library by path, `dlopen` writes its
+directory there, looks the SONAME up without loading anything, and restores the colons.
 
 ## Forwards, overrides and the caller
 

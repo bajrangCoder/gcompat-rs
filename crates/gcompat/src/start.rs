@@ -20,10 +20,17 @@ static MAIN: AtomicUsize = AtomicUsize::new(0);
 #[unsafe(no_mangle)]
 static __libc_stack_end: AtomicPtr<c_void> = AtomicPtr::new(core::ptr::null_mut());
 
-/// The entries that the loader adds; must match its LIBRARY and DIRECTORY.
+/// The entries that the loader adds; must match its LIBRARY, ROOM and DIRECTORY.
 const PRELOAD: &[u8] = b"LD_PRELOAD=/lib/libgcompat-rs.so.0";
 const PATH: &[u8] = b"LD_LIBRARY_PATH=";
 const DIRECTORY: &[u8] = b"/usr/lib/gcompat-rs";
+pub const ROOM: usize = 1024;
+
+/// The room at the front of the search path that musl uses, or null when our
+/// loader did not start the program.
+pub static SEARCH: AtomicPtr<u8> = AtomicPtr::new(core::ptr::null_mut());
+/// The program's arguments, which lie in the main thread's stack.
+pub static ARGUMENTS: AtomicUsize = AtomicUsize::new(0);
 
 #[unsafe(no_mangle)]
 unsafe extern "C" fn __libc_start_main(
@@ -36,6 +43,7 @@ unsafe extern "C" fn __libc_start_main(
 	stack_end: *mut c_void,
 ) -> c_int {
 	set_stack_end(stack_end);
+	ARGUMENTS.store(argv as usize, Relaxed);
 	let next = next!(__libc_start_main: Start);
 	if !is_glibc(main as usize) {
 		// SAFETY: the arguments are the program's own.
@@ -119,6 +127,11 @@ unsafe fn restore_environment(envp: *mut *mut c_char) {
 	unsafe {
 		let begins = |s: *mut c_char, key: &[u8]| !s.is_null() && crate::util::bytes(s).starts_with(key);
 		if begins(*envp, PRELOAD) && begins(*envp.add(1), PATH) && crate::util::bytes(*envp.add(1)).ends_with(DIRECTORY) {
+			// musl keeps using the text of the entry after it is gone from the list.
+			let path = (*envp.add(1)).cast::<u8>().add(PATH.len());
+			if (0..ROOM).all(|i| *path.add(i) == b':') {
+				SEARCH.store(path, Relaxed);
+			}
 			close_gap(envp);
 			close_gap(envp);
 		}

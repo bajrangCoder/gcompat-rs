@@ -82,6 +82,7 @@ unsafe extern "C" {
 	pub fn getopt_long(argc: c_int, argv: *const *mut c_char, short: *const c_char, long: *const c_void, index: *mut c_int) -> c_int;
 
 	// Loader
+	pub fn dlerror() -> *mut c_char;
 	pub fn dlsym(h: *mut c_void, name: *const c_char) -> *mut c_void;
 	pub fn dladdr(p: *const c_void, info: *mut c_void) -> c_int;
 	pub fn dlinfo(h: *mut c_void, what: c_int, out: *mut c_void) -> c_int;

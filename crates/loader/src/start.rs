@@ -11,6 +11,9 @@ const PRELOAD: &[u8] = b"LD_PRELOAD=";
 /// first of all libstdc++.so.6.
 const DIRECTORY: &[u8] = b"/usr/lib/gcompat-rs";
 const PATH: &[u8] = b"LD_LIBRARY_PATH=";
+/// Room at the front of the search path, where the library's `dlopen` names a
+/// directory for a moment. musl skips empty entries.
+const ROOM: &[u8] = &[b':'; 1024];
 
 const AT_PAGESZ: usize = 6;
 const AT_BASE: usize = 7;
@@ -112,16 +115,16 @@ impl Args {
 	/// The two entries we put in front of the environment, in pieces. musl takes
 	/// the first entry of a name. The library removes both again at start, which
 	/// leaves the program with the environment it was given.
-	unsafe fn added(&self) -> [[&'static [u8]; 5]; 2] {
+	unsafe fn added(&self) -> [[&'static [u8]; 6]; 2] {
 		// SAFETY: `self` was read from a valid block.
 		let (libs, path) = unsafe { (self.env(PRELOAD), self.env(PATH)) };
 		added(libs, path)
 	}
 }
 
-fn added<'a>(libs: &'a [u8], path: &'a [u8]) -> [[&'a [u8]; 5]; 2] {
+fn added<'a>(libs: &'a [u8], path: &'a [u8]) -> [[&'a [u8]; 6]; 2] {
 	let colon = |s: &[u8]| -> &'static [u8] { if s.is_empty() { b"" } else { b":" } };
-	[[PRELOAD, LIBRARY, colon(libs), libs, b"\0"], [PATH, path, colon(path), DIRECTORY, b"\0"]]
+	[[PRELOAD, LIBRARY, colon(libs), libs, b"", b"\0"], [PATH, ROOM, path, colon(path), DIRECTORY, b"\0"]]
 }
 
 /// First call from `_start`: relocate ourselves, then size the new stack block.
@@ -324,7 +327,7 @@ unsafe fn run_as_command(a: &Args) -> ! {
 	}
 	let mut argv = List([core::ptr::null(); 1024], 0);
 	let mut envp = List([core::ptr::null(); 1024], 0);
-	let mut text = [0u8; 4096];
+	let mut text = [0u8; 4096 + ROOM.len()];
 	let mut len = 0;
 	// SAFETY: `a` was read from a valid block.
 	let (old, mut path) = unsafe { (a.env(PRELOAD), a.env(PATH)) };
