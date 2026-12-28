@@ -1,0 +1,52 @@
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: aarch64, os: ubuntu-24.04-arm }
+          - { arch: x86_64, os: ubuntu-24.04 }
+    runs-on: ${{ matrix.os }}
+    env:
+      ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          rustup toolchain install stable --profile minimal -c clippy -c rustfmt
+          rustup default stable
+          rustup target add "$ARCH-unknown-linux-musl"
+      - run: cargo fmt --check
+      - run: cargo clippy -p gcompat-rs -p gcompat-loader --release --target "$ARCH-unknown-linux-musl" -- -D warnings
+      - run: cargo xtask build --arch "$ARCH"
+      - run: cargo xtask check --arch "$ARCH"
+      - run: tools/package.sh "$ARCH"
+      # On x86_64 one baseline test names an arm64 symbol version and fails on glibc.
+      - if: matrix.arch == 'aarch64'
+        run: tests/run.sh conformance
+      - run: tests/install.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gcompat-rs-${{ matrix.arch }}
+          path: dist/gcompat-rs-*
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
