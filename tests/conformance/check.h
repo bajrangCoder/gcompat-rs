@@ -11,6 +11,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/prctl.h>
 #include <sys/wait.h>
 #include <unistd.h>
 
@@ -68,4 +69,6 @@ __attribute__((unused)) static void *need(const char *name) {
 		waitpid(pid_, &status_, 0);               \
 		status_;                                  \
 	})
-#define ABORTS(...) CHECK(WTERMSIG(CHILD(__VA_ARGS__)) == 6)
+// Without a core dump: some systems pipe it to a handler, and waiting for that
+// a few dozen times takes longer than a test may run.
+#define ABORTS(...) CHECK(WTERMSIG(CHILD(prctl(PR_SET_DUMPABLE, 0); __VA_ARGS__)) == 6)
